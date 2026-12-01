@@ -1,6 +1,6 @@
-/* Display personalizer: theme, font, icons, code font and the neutral ramp for each mode.
+/* Display personalizer: theme, font, icons and code font.
    Shared by the docs site and the sandboxes. It builds its own menu at the bottom right, keeps the
-   choices in localStorage ("enviolo-display"), and points --light-* and --dark-* (tokens.css) at the chosen ramps on <html>.
+   choices in localStorage ("enviolo-display"), and sets the theme, fonts and icons on <html>.
 
    Optional config, set before this script loads:
      window.EnvioloDisplayConfig = { hide: ['icons', 'mono'] }   // groups that don't apply to the page
@@ -40,14 +40,7 @@
       <button class="menu-item" role="menuitemradio" aria-checked="false" data-group="mono" data-value="sourcecode"><svg class="ic check" data-icon="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><span style="font-family:'Source Code Pro',monospace;font-size:.86rem">Source Code Pro</span><span class="def">Default</span></button>
       <button class="menu-item" role="menuitemradio" aria-checked="false" data-group="mono" data-value="system"><svg class="ic check" data-icon="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><span style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86rem">System mono</span></button>
     </div>
-    <div class="menu-sep" role="separator"></div>
-    <div class="menu-label" id="lbl-ramp">Neutrals</div>
-    <div role="group" aria-labelledby="lbl-ramp">
-      <button class="menu-item has-sub" role="menuitem" aria-haspopup="menu" aria-expanded="false" aria-controls="subMenu" data-sub="light"><svg class="ic sub-chev" data-icon="chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><span>Light mode</span><span class="sample sub-val" data-val="light"></span></button>
-      <button class="menu-item has-sub" role="menuitem" aria-haspopup="menu" aria-expanded="false" aria-controls="subMenu" data-sub="dark"><svg class="ic sub-chev" data-icon="chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><span>Dark mode</span><span class="sample sub-val" data-val="dark"></span></button>
-    </div>
   </div>
-  <div class="menu submenu" id="subMenu" role="menu" aria-labelledby="subLabel" hidden></div>
   <button class="btn settings-trigger" data-variant="outline" data-size="icon-sm" id="modeToggle" type="button" aria-label="Switch to dark mode"><svg class="ic" data-icon="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></button>
   <button class="btn settings-trigger" data-variant="outline" data-size="sm" id="settingsTrigger" aria-haspopup="menu" aria-expanded="false" aria-controls="settingsMenu">
     <svg class="ic" data-icon="sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>Display
@@ -68,13 +61,13 @@
   /* Ramps are read from the loaded CSS (tokens/tokens.css = decided, tokens/explore.css = exploring), so the values live in one place.
      A ramp shows up in the menu when its --name-500 token is defined. Decided ramps come first. */
   var STEPS=[50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
-  var RAMP_ORDER=['dawn','nocturne','taupe','mist','slate','gray','zinc','neutral','stone','mauve','olive'];
+  var RAMP_ORDER=['dawn','nocturne'];
   var rootStyle=getComputedStyle(document.documentElement), RAMPS={};
   RAMP_ORDER.forEach(function(r){
     if(!rootStyle.getPropertyValue('--'+r+'-500').trim()) return;
     RAMPS[r]=STEPS.map(function(st){return rootStyle.getPropertyValue('--'+r+'-'+st).trim();});
   });
-  var RAMP_LABELS={"slate": "Slate", "gray": "Gray", "zinc": "Zinc", "neutral": "Neutral", "stone": "Stone", "mauve": "Mauve", "olive": "Olive", "mist": "Mist", "taupe": "Taupe", "nocturne": "Nocturne", "dawn": "Dawn"};
+  var RAMP_LABELS={"dawn": "Dawn", "nocturne": "Nocturne"};
   var ICONS={
     lucide:{
       'chevron-down':'<path d="m6 9 6 6 6-6"/>',
@@ -131,15 +124,12 @@
   }
 
 
-  var state={theme:'system',font:'source',icons:'tabler',mono:'sourcecode',rampLight:'dawn',rampDark:'nocturne'};
-  try{var saved=JSON.parse(localStorage.getItem('enviolo-display')||'{}'); if(saved.theme) state.theme=saved.theme; if(saved.font&&FONTS[saved.font]) state.font=saved.font; if(saved.icons==='lucide'||saved.icons==='tabler') state.icons=saved.icons; if(saved.mono&&MONO[saved.mono]) state.mono=saved.mono; if(saved.rampLight&&RAMPS[saved.rampLight]) state.rampLight=saved.rampLight; if(saved.rampDark&&RAMPS[saved.rampDark]) state.rampDark=saved.rampDark; }catch(e){}
+  var state={theme:'system',font:'source',icons:'tabler',mono:'sourcecode'};
+  try{var saved=JSON.parse(localStorage.getItem('enviolo-display')||'{}'); if(saved.theme) state.theme=saved.theme; if(saved.font&&FONTS[saved.font]) state.font=saved.font; if(saved.icons==='lucide'||saved.icons==='tabler') state.icons=saved.icons; if(saved.mono&&MONO[saved.mono]) state.mono=saved.mono; }catch(e){}
   var settings=document.getElementById('settings');
-  var trigger=document.getElementById('settingsTrigger'), menu=document.getElementById('settingsMenu'), sub=document.getElementById('subMenu');
+  var trigger=document.getElementById('settingsTrigger'), menu=document.getElementById('settingsMenu');
   var radios=[].slice.call(menu.querySelectorAll('.menu-item[data-group]'));
-  var subTriggers=[].slice.call(menu.querySelectorAll('.has-sub'));
-  var openSubFor=null;
 
-  function swatch(r){var v=RAMPS[r];return '<i style="background:'+v[1]+'"></i><i style="background:'+v[5]+'"></i><i style="background:'+v[9]+'"></i>';}
   function iconSvg(n,c){return '<svg class="'+(c||'ic')+'" data-icon="'+n+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>';}
 
   var modeToggle=document.getElementById('modeToggle');
@@ -157,78 +147,18 @@
     root.classList.toggle('dark',isDark()); /* sandboxes use the .dark class (tokens.css) */
     root.style.setProperty('--font',FONTS[state.font]+', ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif');
     root.style.setProperty('--font-mono',MONO[state.mono]);
-    STEPS.forEach(function(st){root.style.setProperty('--light-'+st,'var(--'+state.rampLight+'-'+st+')');});
-    STEPS.forEach(function(st){root.style.setProperty('--dark-'+st,'var(--'+state.rampDark+'-'+st+')');});
     radios.forEach(function(i){i.setAttribute('aria-checked',String(state[i.dataset.group]===i.dataset.value));});
-    menu.querySelectorAll('.sub-val').forEach(function(el){
-      var m=el.dataset.val, r=m==='light'?state.rampLight:state.rampDark;
-      el.innerHTML='<span>'+RAMP_LABELS[r]+'</span><span class="swatch" style="display:inline-flex">'+swatch(r)+'</span>';
-    });
-    if(openSubFor) buildSub(openSubFor,false);
     syncModeToggle();
     runHooks();
     renderIcons();
     try{localStorage.setItem('enviolo-display',JSON.stringify(state));}catch(e){}
   }
 
-  function buildSub(mode,focus){
-    var sfx=mode==='light'?'Light':'Dark';
-    var DEF={rampLight:'dawn',rampDark:'nocturne'};
-    function defFirst(keys,key){return keys.slice().sort(function(a,b){return (b===DEF[key])-(a===DEF[key]);});} /* default option always first */
-    function item(key,val,label,sw,checked){return '<button class="menu-item" role="menuitemradio" aria-checked="'+checked+'" data-key="'+key+'" data-value="'+val+'">'+iconSvg('check','ic check')+'<span>'+label+'</span>'+(DEF[key]===val?'<span class="def">Default</span>':'')+'<span class="sample swatch">'+sw+'</span></button>';}
-    var html='<button class="menu-item back" role="menuitem" data-back="1">'+iconSvg('chevron-left')+'<span>Back</span></button>'+
-      '<div class="menu-label" id="subLabel">'+sfx+' mode · Neutrals</div>';
-    defFirst(Object.keys(RAMPS),'ramp'+sfx).forEach(function(r){html+=item('ramp'+sfx,r,RAMP_LABELS[r],swatch(r),state['ramp'+sfx]===r);});
-    var ae=document.activeElement, prev=ae&&sub.contains(ae)?[ae.dataset.key,ae.dataset.value]:null;
-    sub.innerHTML=html;
-    renderIcons();
-    if(prev){var f=sub.querySelector('[data-key="'+prev[0]+'"][data-value="'+prev[1]+'"]');if(f)f.focus();}
-    if(focus){(sub.querySelector('[aria-checked="true"]')||sub.querySelector('[data-key]')).focus();}
-  }
-  function openSub(btn,focus){
-    var mode=btn.dataset.sub; openSubFor=mode;
-    subTriggers.forEach(function(t){t.setAttribute('aria-expanded',String(t===btn));});
-    buildSub(mode,false);
-    sub.hidden=false;
-    sub.style.minHeight=window.matchMedia('(max-width:560px)').matches?menu.offsetHeight+'px':'';
-    // align submenu bottom with the trigger item's bottom, kept inside viewport
-    var sRect=settings.getBoundingClientRect(), bRect=btn.getBoundingClientRect();
-    sub.style.top='auto';
-    var bottom=sRect.bottom-bRect.bottom-6;
-    sub.style.bottom=bottom+'px';
-    var r=sub.getBoundingClientRect();
-    if(r.top<8){sub.style.bottom=(bottom-(8-r.top))+'px';}
-    if(focus)(sub.querySelector('[aria-checked="true"]')||sub.querySelector('[data-ramp]')).focus();
-  }
-  function closeSub(focusBack){
-    if(sub.hidden) return;
-    sub.hidden=true;
-    var t=menu.querySelector('.has-sub[aria-expanded="true"]');
-    subTriggers.forEach(function(x){x.setAttribute('aria-expanded','false');});
-    openSubFor=null;
-    if(focusBack&&t)t.focus();
-  }
   function open(){menu.hidden=false;trigger.setAttribute('aria-expanded','true');(menu.querySelector('[aria-checked="true"]')||radios[0]).focus();}
-  function close(focus){closeSub(false);menu.hidden=true;trigger.setAttribute('aria-expanded','false');if(focus)trigger.focus();}
+  function close(focus){menu.hidden=true;trigger.setAttribute('aria-expanded','false');if(focus)trigger.focus();}
 
   trigger.addEventListener('click',function(){menu.hidden?open():close(false);});
-  radios.forEach(function(i){i.addEventListener('click',function(){state[i.dataset.group]=i.dataset.value;closeSub(false);apply();});});
-  subTriggers.forEach(function(t){
-    t.addEventListener('click',function(){ if(!sub.hidden&&openSubFor===t.dataset.sub) closeSub(false); else openSub(t,true); });
-    t.addEventListener('mouseenter',function(){ if(window.matchMedia('(hover:hover) and (min-width:561px)').matches) openSub(t,false); });
-  });
-  radios.forEach(function(i){i.addEventListener('mouseenter',function(){ if(window.matchMedia('(hover:hover)').matches) closeSub(false); });});
-  sub.addEventListener('click',function(e){
-    var b=e.target.closest('.menu-item'); if(!b) return;
-    if(b.dataset.back){closeSub(true);return;}
-    if(!b.dataset.key) return;
-    state[b.dataset.key]=b.dataset.value;
-    // preview the mode being edited
-    if(state.theme==='system'){var dark=window.matchMedia('(prefers-color-scheme: dark)').matches; if((openSubFor==='dark')!==dark){state.theme=openSubFor;}}
-    else if(state.theme!==openSubFor){state.theme=openSubFor;}
-    apply();
-  });
-
+  radios.forEach(function(i){i.addEventListener('click',function(){state[i.dataset.group]=i.dataset.value;apply();});});
   function navKeys(container,e,onLeft,onRight){
     var list=[].slice.call(container.querySelectorAll('.menu-item')).filter(function(x){return x.offsetParent!==null;});
     var idx=list.indexOf(document.activeElement);
@@ -240,15 +170,9 @@
     else if(e.key==='ArrowRight'&&onRight){e.preventDefault();onRight();}
   }
   menu.addEventListener('keydown',function(e){
-    var cur=document.activeElement;
     if(e.key==='Escape'){close(true);return;}
     if(e.key==='Tab'){close(false);return;}
-    navKeys(menu,e,function(){ if(cur.classList.contains('has-sub')) openSub(cur,true); },null);
-  });
-  sub.addEventListener('keydown',function(e){
-    if(e.key==='Escape'){e.stopPropagation();closeSub(true);return;}
-    if(e.key==='Tab'){close(false);return;}
-    navKeys(sub,e,null,function(){closeSub(true);});
+    navKeys(menu,e,null,null);
   });
   document.addEventListener('click',function(e){if(!menu.hidden&&e.composedPath().indexOf(settings)===-1)close(false);});
   apply();

@@ -3,13 +3,14 @@
    Framework-agnostic: works with Enviolo CSS (components.css, web) and shadcn/ui (React).
    Load BEFORE components.css, and AFTER Tailwind base styles if used. Dark mode = `.dark` on <html>.
    Decided tokens only. Ramps still being explored live in explore.css, which products don't copy.
-   Layers: 1 primitives -> 2 mode layer -> 3 semantic -> 4 Tailwind mapping.
-   Components only use layer 3 (semantic) tokens.
+   Layers: 1 primitives -> 2 semantic -> 3 Tailwind mapping.
+   Light mode reads Dawn and dark mode reads Nocturne, written straight into the semantic tokens.
+   Components only use layer 2 (semantic) tokens.
    ========================================================================== */
 
 /* 1. Primitives ------------------------------------------------------------ */
 :root {
-  /* Brand ramp: sunset -> midnight. Named steps are aliases of the numbered ones. */
+  /* Brand ramp: sunset -> midnight. Step names (Ivory 50 … Pearl Black 950) are labels in the docs, not tokens. */
   --brand-50: #FAEAC0;
   --brand-100: #F9C1A3;
   --brand-200: #ED9B85;
@@ -21,17 +22,6 @@
   --brand-800: #272D32;
   --brand-900: #0B1D22;
   --brand-950: #020D12;
-  --brand-ivory: var(--brand-50);
-  --brand-orange: var(--brand-100);
-  --brand-coral: var(--brand-200);
-  --brand-copper: var(--brand-300);
-  --brand-clay: var(--brand-400);
-  --brand-dusk: var(--brand-500);
-  --brand-twilight: var(--brand-600);
-  --brand-coffee: var(--brand-700);
-  --brand-nightfall: var(--brand-800);
-  --brand-midnight: var(--brand-900);
-  --brand-pearl-black: var(--brand-950);
 
   /* Neutrals: Dawn is the light ramp, Nocturne the dark one (Enviolo-made, tinted from the brand ramp) */
   --dawn-50: oklch(98.6% 0.006 44);
@@ -104,77 +94,26 @@
   --blue-950: oklch(28.2% 0.091 267.935);
 }
 
-/* 2. Mode layer: --light-* feeds light mode (Dawn), --dark-* feeds dark mode (Nocturne). Swap a ramp here
-      by pointing these at another ramp (the docs Display menu does it at runtime). --n-* is the active mode. */
-:root {
-  --light-50: var(--dawn-50);
-  --light-100: var(--dawn-100);
-  --light-200: var(--dawn-200);
-  --light-300: var(--dawn-300);
-  --light-400: var(--dawn-400);
-  --light-500: var(--dawn-500);
-  --light-600: var(--dawn-600);
-  --light-700: var(--dawn-700);
-  --light-800: var(--dawn-800);
-  --light-900: var(--dawn-900);
-  --light-950: var(--dawn-950);
-  --dark-50: var(--nocturne-50);
-  --dark-100: var(--nocturne-100);
-  --dark-200: var(--nocturne-200);
-  --dark-300: var(--nocturne-300);
-  --dark-400: var(--nocturne-400);
-  --dark-500: var(--nocturne-500);
-  --dark-600: var(--nocturne-600);
-  --dark-700: var(--nocturne-700);
-  --dark-800: var(--nocturne-800);
-  --dark-900: var(--nocturne-900);
-  --dark-950: var(--nocturne-950);
-  --n-50: var(--light-50);
-  --n-100: var(--light-100);
-  --n-200: var(--light-200);
-  --n-300: var(--light-300);
-  --n-400: var(--light-400);
-  --n-500: var(--light-500);
-  --n-600: var(--light-600);
-  --n-700: var(--light-700);
-  --n-800: var(--light-800);
-  --n-900: var(--light-900);
-  --n-950: var(--light-950);
-}
-.dark {
-  --n-50: var(--dark-50);
-  --n-100: var(--dark-100);
-  --n-200: var(--dark-200);
-  --n-300: var(--dark-300);
-  --n-400: var(--dark-400);
-  --n-500: var(--dark-500);
-  --n-600: var(--dark-600);
-  --n-700: var(--dark-700);
-  --n-800: var(--dark-800);
-  --n-900: var(--dark-900);
-  --n-950: var(--dark-950);
-}
-
-/* 3. Semantic tokens (shadcn names + Enviolo additions) --------------------
+/* 2. Semantic tokens (shadcn names + Enviolo additions) --------------------
    Optional per-mode overrides: --light-bg, --dark-bg, --light-accent,
    --dark-accent, --light-ring, --dark-ring. Unset = default.            */
 :root {
   --background: var(--light-bg, #ffffff);
-  --foreground: var(--n-950);
+  --foreground: var(--dawn-950);
   --card: var(--background);
-  --muted: var(--n-100);
-  --muted-foreground: var(--n-500);
-  --border: var(--n-200);
-  --primary: var(--n-950);
-  --primary-foreground: var(--n-50);
-  --secondary: var(--n-100);
-  --secondary-foreground: var(--n-900);
-  --accent: var(--light-accent, var(--n-100));
+  --muted: var(--dawn-100);
+  --muted-foreground: var(--dawn-500);
+  --border: var(--dawn-200);
+  --primary: var(--dawn-950);
+  --primary-foreground: var(--dawn-50);
+  --secondary: var(--dawn-100);
+  --secondary-foreground: var(--dawn-900);
+  --accent: var(--light-accent, var(--dawn-100));
   --accent-foreground: var(--foreground);
   --card-foreground: var(--foreground);
   --popover: var(--background);
   --popover-foreground: var(--foreground);
-  --input: var(--n-200);
+  --input: var(--dawn-200);
   --ring: var(--light-ring, var(--brand-300)); /* Copper, 3.1:1 on white */
 
   --destructive: var(--red-600);  --destructive-foreground: #ffffff;
@@ -182,7 +121,7 @@
   --warning: var(--amber-500);    --warning-foreground: var(--amber-950);
   --info: var(--blue-600);        --info-foreground: #ffffff;
   /* Button hover fills: one step along the ramp, away from the resting fill */
-  --primary-hover: var(--n-800);  --secondary-hover: var(--n-200);  --destructive-hover: var(--red-100);
+  --primary-hover: var(--dawn-800);  --secondary-hover: var(--dawn-200);  --destructive-hover: var(--red-100);
   --destructive-bg: var(--red-50);   --destructive-text: var(--red-700);
   --success-bg: var(--green-50);     --success-text: var(--green-700);
   --warning-bg: var(--amber-50);     --warning-text: var(--amber-700);
@@ -202,29 +141,29 @@
 }
 
 .dark {
-  --background: var(--dark-bg, var(--n-950));
-  --foreground: var(--n-50);
-  --card: var(--n-900);
-  --muted: var(--n-900);
-  --muted-foreground: var(--n-400);
-  --border: var(--n-800);
-  --primary: var(--n-50);
-  --primary-foreground: var(--n-900);
-  --secondary: var(--n-800);
-  --secondary-foreground: var(--n-50);
-  --accent: var(--dark-accent, var(--n-800));
+  --background: var(--dark-bg, var(--nocturne-950));
+  --foreground: var(--nocturne-50);
+  --card: var(--nocturne-900);
+  --muted: var(--nocturne-900);
+  --muted-foreground: var(--nocturne-400);
+  --border: var(--nocturne-800);
+  --primary: var(--nocturne-50);
+  --primary-foreground: var(--nocturne-900);
+  --secondary: var(--nocturne-800);
+  --secondary-foreground: var(--nocturne-50);
+  --accent: var(--dark-accent, var(--nocturne-800));
   --accent-foreground: var(--foreground);
   --card-foreground: var(--foreground);
-  --popover: var(--n-900);
+  --popover: var(--nocturne-900);
   --popover-foreground: var(--foreground);
-  --input: var(--n-800);
+  --input: var(--nocturne-800);
   --ring: var(--dark-ring, var(--brand-200)); /* Coral, 9.0:1 on Neutral 950 */
 
   --destructive: var(--red-500);
   --success: var(--green-400);    --success-foreground: var(--green-950);
   --warning: var(--amber-400);
   --info: var(--blue-400);        --info-foreground: var(--blue-950);
-  --primary-hover: var(--n-200);  --secondary-hover: var(--n-700);  --destructive-hover: var(--red-900);
+  --primary-hover: var(--nocturne-200);  --secondary-hover: var(--nocturne-700);  --destructive-hover: var(--red-900);
   --destructive-bg: var(--red-950);  --destructive-text: var(--red-300);
   --success-bg: var(--green-950);    --success-text: var(--green-300);
   --warning-bg: var(--amber-950);    --warning-text: var(--amber-300);
@@ -235,7 +174,7 @@
   --chart-5: var(--brand-600);
 }
 
-/* 4. Tailwind v4 mapping (Tailwind projects only) ------------------------- */
+/* 3. Tailwind v4 mapping (Tailwind projects only) ------------------------- */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);

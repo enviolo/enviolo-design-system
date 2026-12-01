@@ -68,7 +68,7 @@ Each layer only changes values in the layer below it, never names.
 
 ### 2.1 Flow
 
-Primitives (brand, neutral and status ramps) feed a per-mode layer (light reads `--light-*`, set to Dawn; dark reads `--dark-*`, set to Nocturne), which feeds the semantic tokens. **Components only ever read semantic tokens.** Per-mode overrides (`--light-bg`, `--dark-accent`, …) are optional variables with fallbacks; removing one restores the default. Definitions and a full Tailwind v4 `@theme` example: `tokens/tokens.css`.
+Primitives (brand, neutral and status ramps) feed the semantic tokens directly: light mode reads Dawn steps (`--dawn-100`) and dark mode reads Nocturne steps (`--nocturne-800`), written into each token, with no layer in between. **Components only ever read semantic tokens.** Per-mode overrides (`--light-bg`, `--dark-accent`, …) are optional variables with fallbacks; removing one restores the default. Definitions and a full Tailwind v4 `@theme` example: `tokens/tokens.css`.
 
 ### 2.2 Semantic tokens
 
@@ -113,7 +113,7 @@ For gradients, chart bars and volumetric effects. It imitates the sky, so the hu
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Name | Ivory | Orange | Coral | Copper | Clay | Dusk | Twilight | Coffee | Nightfall | Midnight | Pearl Black |
 
-Tokens: `--brand-50…950` and name aliases (`--brand-coral`, …). Hex values: `tokens/tokens.css`.
+Tokens: `--brand-50…950`. The names are labels only, there is no `--brand-coral`. Hex values: `tokens/tokens.css`.
 
 **Gradient recipes** (numbers are ramp steps)
 

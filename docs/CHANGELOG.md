@@ -6,6 +6,17 @@ The spec-level history for v0.3.1 to v0.3.11 used to live in `design.md` and is 
 
 Planned work is in [BACKLOG.md](BACKLOG.md).
 
+## v0.6.3
+
+Draft, not released.
+
+- **Colour page: the ramp names sit beside the headings, muted.** "Brand ramp" carries a muted "Sunset", matching the neutrals' "Light mode Dawn" and "Dark mode Nocturne". `site/foundations/colour.html`, `site/assets/docs.css`.
+- **Overview, Default setup: neutrals and brand ramp use the ramp names.** Neutrals read "Dawn" with a `light` pill and "Nocturne" with a `dark` pill; The Brand ramp row is now labelled "Colours" and reads "Sunset" with a `brand` pill. Theme moves to the last cell. Each name and pill stays together when the line wraps. `index.html`, `site/assets/docs.css`.
+- **Brand name aliases removed.** `--brand-ivory`, `--brand-orange`, `--brand-coral`, `--brand-copper`, `--brand-clay`, `--brand-dusk`, `--brand-twilight`, `--brand-coffee`, `--brand-nightfall`, `--brand-midnight` and `--brand-pearl-black` are gone from `tokens.css`. Nothing in the system used them. **Breaking only if you referenced one:** use the numbered step (`--brand-coral` is `--brand-200`). The names stay as labels on the Colour page. `tokens/tokens.css`, design.md.
+- **Token layers collapsed: the semantic tokens read Dawn and Nocturne directly, as in shadcn.** With the ramp picker gone, the `--light-*`, `--dark-*` and `--n-*` steps (a mode layer and an "active mode" alias that only existed so Display could swap ramps) are removed from `tokens.css`. Light mode now reads `--dawn-*` and dark mode `--nocturne-*`, written into each semantic token (for example `--muted: var(--dawn-100)`, and `--muted: var(--nocturne-900)` in `.dark`). Values are unchanged, so nothing looks different. **Breaking only if you referenced `--light-<step>`, `--dark-<step>` or `--n-<step>`:** use the ramp steps. The per-mode overrides (`--light-bg`, `--dark-accent`, `--light-ring` and the like) are unchanged. The Colour page's token cards name the Dawn and Nocturne steps (`dawn-950`, `nocturne-50`). `tokens/tokens.css`, `site/foundations/colour.html`, `index.html`, `CLAUDE.md`, design.md 2.1.
+- **Display menu: the neutral ramp picker is removed.** Dawn and Nocturne are decided, so the Neutrals choice (and its submenus) are gone; Display is theme, font, icons and code font. `tokens/explore.css` is no longer loaded by any docs page (the file stays for future colour experiments). Also removed the submenu CSS, and the "(draft)" tag on the Overview's Brand ramp setting; the Default setup intro now says only theme, fonts and icons can be changed. `site/assets/display.js`, `site/assets/display.css`, `index.html`, every docs page, `CLAUDE.md`, `README.md`.
+- **Colour page: the semantic token cards show one mode at a time.** Each card used to read "light · dark" under the swatch, which was hard to read next to the colour. It now shows the mapping for the current Display mode and updates when you switch. `site/foundations/colour.html`, `site/assets/docs.js`.
+
 ## v0.6.2
 
 Released 2026-12-01.

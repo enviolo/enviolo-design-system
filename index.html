@@ -8,7 +8,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700;800&family=Urbanist:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="tokens/tokens.css">
-<link rel="stylesheet" href="tokens/explore.css">
 <link rel="stylesheet" href="site/assets/docs-base.css">
 <link rel="stylesheet" href="tokens/components.css">
 <link rel="stylesheet" href="site/assets/display.css">
@@ -66,14 +65,14 @@
   </section>
 
   <section aria-labelledby="ov-defaults">
-    <div class="section-head"><h2 id="ov-defaults">Default setup</h2><p class="small">Every setting can be changed from the Display menu to explore alternatives.</p></div>
+    <div class="section-head"><h2 id="ov-defaults">Default setup</h2><p class="small">Theme, fonts and icons can be changed from the Display menu.</p></div>
     <dl class="defaults">
-      <div><dt>Theme</dt><dd>Match system</dd></div>
       <div><dt>Font</dt><dd>Source Sans 3</dd></div>
       <div><dt>Code font</dt><dd>Source Code Pro</dd></div>
       <div><dt>Icons</dt><dd>Tabler</dd></div>
-      <div><dt>Neutrals</dt><dd>Dawn light, Nocturne dark</dd></div>
-      <div><dt>Brand ramp</dt><dd>Enviolo, 11 steps (draft)</dd></div>
+      <div><dt>Colours</dt><dd>Sunset<span class="badge">brand</span></dd></div>
+      <div><dt>Neutrals</dt><dd><span class="pair">Dawn<span class="badge">light</span></span> <span class="pair">Nocturne<span class="badge">dark</span></span></dd></div>
+      <div><dt>Theme</dt><dd>Match system</dd></div>
     </dl>
   </section>
 
@@ -83,7 +82,7 @@
       <div class="arch-tier arch-top">
         <div class="arch-label"><b>Enviolo tokens</b><span>Brand layer, on top</span></div>
         <div class="arch-body"><p>The values that make it Enviolo: the brand colour ramp, Dawn and Nocturne neutrals, status colours and hover fills, Source Sans 3 and Tabler icons. It sets values and never renames anything, so every library underneath keeps working.</p>
-        <div class="chips"><code>--brand-*</code><code>--light-* / --dark-*</code><code>--success</code><code>--primary-hover</code></div></div>
+        <div class="chips"><code>--brand-*</code><code>--dawn-* / --nocturne-*</code><code>--success</code><code>--primary-hover</code></div></div>
       </div>
       <div class="arch-tier">
         <div class="arch-label"><b>Shared contract</b><span>shadcn token names, Luma style</span></div>

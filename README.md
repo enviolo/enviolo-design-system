@@ -13,7 +13,7 @@ See [docs/changelog.md]() and github tags for versions.
 
 ## Principles
 
-- **Two layers.** Fixed brand colours, plus a swappable neutral ramp.
+- **Two layers.** Fixed brand colours, plus Enviolo's own neutral ramps, Dawn for light and Nocturne for dark.
 - **Override at the token layer.** Don't restyle individual components.
 - **No hard-coded hex values in application code.** Everything goes through a token, so a rebrand is a one-file edit.
 

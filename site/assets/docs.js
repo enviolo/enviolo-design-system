@@ -179,6 +179,11 @@
     var key=document.getElementById('brandKey');
     if(key) key.innerHTML='Labelled for <b>'+mode+' mode</b>, the steps the charts and the focus ring use: '+Object.keys(ROLES).map(function(k){return '<b>'+k+'</b> <code>'+ROLES[k][1].split(', ').join('</code> <code>')+'</code>';}).join(' \u00b7 ')+'. They follow the Display theme.';
   }
+  /* Semantic token cards: show the mapping for the current mode only */
+  function markTokens(){
+    var mode=isDark()?'dark':'light';
+    [].forEach.call(document.querySelectorAll('.token span[data-light]'),function(s){s.textContent=s.getAttribute('data-'+mode);});
+  }
   function markStatus(){
     var mode=isDark()?'dark':'light', m=mode==='dark'?{bg:950,text:300}:{bg:50,text:700}; /* --{status}-bg / -text steps, design.md 3.3 */
     document.querySelectorAll('.status-block .neutral-row button').forEach(function(b){
@@ -204,6 +209,7 @@
     markStatus();
     markNeutrals();
     markBrand();
+    markTokens();
     var fontNames={source:'Source Sans 3',urbanist:'Urbanist',plex:'IBM Plex Sans',system:'System font'};
     var monoNames={system:'System mono',sourcecode:'Source Code Pro'};
     document.querySelectorAll('[data-font-label]').forEach(function(el){el.textContent=fontNames[state.font];});
