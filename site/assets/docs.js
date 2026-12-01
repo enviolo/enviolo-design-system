@@ -15,7 +15,7 @@
   var TOPICS=[
     {key:'foundations',label:'Foundations',items:[
       {path:'foundations/colour.html',label:'Colour',desc:'Brand ramp, gradients, brand neutrals, status'},
-      {path:'foundations/typography.html',label:'Typography',desc:'Families, scale, weights, rules'},
+      {path:'foundations/typography.html',label:'Typography',desc:'Families, roles, scale, weights, rules'},
       {path:'foundations/layout.html',label:'Layout',desc:'Grid, breakpoints, spacing, radius'}]},
     {key:'components',label:'Components',items:[
       {path:'components/buttons.html',label:'Buttons',desc:'Variants, sizes, states and usage'},

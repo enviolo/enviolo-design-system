@@ -147,16 +147,33 @@ Primitives: Tailwind v4.3 `red`, `amber`, `green`, `blue`. Each status token tak
 | Interface and content | **Source Sans 3** | `ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif` |
 | Code and token names | **Source Code Pro** | `ui-monospace, SFMono-Regular, Menlo, Consolas, monospace` |
 
-| Style | Size | Weight | Line height | Tracking |
+**Sizes are steps of Tailwind's type scale, never custom values.** Tokens in `tokens/tokens.css`, same names as Tailwind v4: `--text-xs` 0.75rem, `--text-sm` 0.875, `--text-base` 1, `--text-lg` 1.125, `--text-xl` 1.25, `--text-2xl` 1.5, `--text-3xl` 1.875, `--text-4xl` 2.25, `--text-5xl` 3. Each step carries its own line height (`--text-sm--line-height`); use the pair. If a size is missing, use the nearest step. Weights use Tailwind's names (`--font-weight-normal` 400, `medium` 500, `semibold` 600, `bold` 700, `extrabold` 800) and tracking is `--tracking-tight` (-0.025em) or none.
+
+**Roles use shadcn's typography names**, so the same Tailwind classes work in React. Display is the one Enviolo addition:
+
+| Role | Step | Weight | Other |
+|---|---|---|---|
+| Display (ours) | `text-4xl`, `text-5xl` from 880px | extrabold | `tracking-tight`; the Overview hero only |
+| H1 | `text-4xl` | extrabold | `tracking-tight` |
+| H2 | `text-3xl` | semibold | `tracking-tight` |
+| H3 | `text-2xl` | semibold | `tracking-tight` |
+| H4 | `text-xl` | semibold | `tracking-tight` |
+| p | `text-base` | normal | |
+| Lead | `text-xl` | normal | `--muted-foreground` |
+| Large | `text-lg` | semibold | |
+| Small | `text-sm` | medium | |
+| Muted | `text-sm` | normal | `--muted-foreground` |
+
+**Components take a step per size**, so text scales with the control:
+
+| Component | Small | Default | Large | Weight |
 |---|---|---|---|---|
-| Display / H1 | `clamp(2.2rem, 5vw, 3.4rem)` | 800 | 1.02 | -0.03em |
-| H2 | 1.6rem | 700 | 1.15 | -0.02em |
-| H3 | 1.15rem | 700 | 1.3 | -0.01em |
-| Lede | 1.15rem | 400 | 1.5 | 0 |
-| Body | 1rem | 400 | 1.5 | 0 |
-| Small / meta | 0.875rem | 400 | 1.5 | 0 |
-| Button | 0.95rem (sm 0.85, lg 1) | 600 | 1 | 0.005em |
-| Menu / group label | 0.8rem | 600 | — | 0 |
+| Button, icon button | `text-sm` | `text-sm` | `text-base` | medium |
+| Input, search | `text-sm` | `text-sm` | n/a | normal |
+| Card title | `text-base` | `text-base` | n/a | semibold |
+| Card description, content | `text-sm` | `text-sm` | n/a | normal |
+| Status pill | `text-xs` | `text-xs` | n/a | medium |
+| Calendar: title, day, weekday | `text-base`, `text-sm`, `text-xs` (all sizes) | | | semibold, normal, medium |
 
 - Sentence case everywhere; no all-caps eyebrows. Body copy ≤ ~62 characters per line.
 - Mono only for code, hex values and token names. Table numbers use the sans with tabular figures.
@@ -255,7 +272,7 @@ Tailwind: `--breakpoint-sm: 37.5rem` (600px), `--breakpoint-md: 55rem` (880px), 
 - **Input:** pill, 40px (sm 32px), 1px `--border`, `--background` fill, 18px padding; on focus the ring replaces the border.
 - **Search:** leading icon 14px from the left, padding-left 38px.
 - **Segmented control:** pill track in `--muted`, 4px inset; the selected segment gets `--background`, foreground text and a 1px shadow (`aria-pressed` or `aria-current`). For view switches and filters, not actions. Segments share width evenly when tight, or the track scrolls.
-- **Status pill:** `<span class="pill" data-variant="success">` (also `warning`, `info`, `error`); pill radius (`--radius-4xl`), 0.8rem, weight 600; `--{status}-bg` with `--{status}-text` (3.3).
+- **Status pill:** `<span class="pill" data-variant="success">` (also `warning`, `info`, `error`); pill radius (`--radius-4xl`), `text-xs`, medium; `--{status}-bg` with `--{status}-text` (3.3).
 - **Card:** see 7.5.
 
 ### 7.3 Navigation and menus
