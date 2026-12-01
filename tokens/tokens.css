@@ -165,7 +165,7 @@
   --muted: var(--n-100);
   --muted-foreground: var(--n-500);
   --border: var(--n-200);
-  --primary: var(--n-900);
+  --primary: var(--n-950);
   --primary-foreground: var(--n-50);
   --secondary: var(--n-100);
   --secondary-foreground: var(--n-900);
@@ -182,7 +182,7 @@
   --warning: var(--amber-500);    --warning-foreground: var(--amber-950);
   --info: var(--blue-600);        --info-foreground: #ffffff;
   /* Button hover fills: one step along the ramp, away from the resting fill */
-  --primary-hover: var(--n-700);  --secondary-hover: var(--n-200);  --destructive-hover: var(--red-100);
+  --primary-hover: var(--n-800);  --secondary-hover: var(--n-200);  --destructive-hover: var(--red-100);
   --destructive-bg: var(--red-50);   --destructive-text: var(--red-700);
   --success-bg: var(--green-50);     --success-text: var(--green-700);
   --warning-bg: var(--amber-50);     --warning-text: var(--amber-700);

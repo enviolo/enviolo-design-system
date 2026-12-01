@@ -6,6 +6,14 @@ The spec-level history for v0.3.1 to v0.3.11 used to live in `design.md` and is 
 
 Planned work is in [BACKLOG.md](BACKLOG.md).
 
+## v0.6.2
+
+Draft, not released. Patch.
+
+- **Colour page: the Semantic tokens section lists every semantic colour token** (41, grouped: surfaces and text, actions, focus, status, charts), generated from `tokens/tokens.css` with each token's light and dark mapping. It had 15, and showed `--primary` as 900. `site/foundations/colour.html`, `site/assets/docs.css`.
+- **Light mode: primary is Dawn 950 and its hover is Dawn 800.** `--primary` moves from `--n-900` to `--n-950` (the text, `--foreground`, was already 950) and `--primary-hover` from `--n-700` to `--n-800`. Dark mode is unchanged. The Colour page's neutral labels follow. `tokens/tokens.css`, `site/assets/docs.js`.
+- **Colour page: a step used by two tokens is easy to tell from one token on two lines.** The labels on the Neutrals swatches ("Muted" and "Accent" on 100, "Border" and "Accent" on 800) now have a short rule between the two tokens, and a token with a two-word name ("Primary hover", "Secondary hover") is one label that wraps by itself, with no rule. `site/assets/docs.js`, `site/assets/docs.css`.
+
 ## v0.6.1
 
 Released 2026-11-27.

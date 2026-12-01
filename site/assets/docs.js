@@ -138,8 +138,8 @@
   function markNeutrals(){
     var mode=isDark()?'dark':'light';
     var ROLES={
-      light:{50:[['Card'],'--card, --primary-foreground'],100:[['Muted','Accent'],'--muted, --secondary, --accent'],200:[['Border'],'--border, --input, --secondary-hover'],500:[['Muted text'],'--muted-foreground'],700:[['Primary','hover'],'--primary-hover'],900:[['Primary'],'--primary, --secondary-foreground'],950:[['Text'],'--foreground']},
-      dark:{50:[['Text','Primary'],'--foreground, --primary, --secondary-foreground'],200:[['Primary','hover'],'--primary-hover'],400:[['Muted text'],'--muted-foreground'],700:[['Secondary','hover'],'--secondary-hover'],800:[['Border','Accent'],'--border, --input, --secondary, --accent'],900:[['Card','Muted'],'--card, --muted, --popover, --primary-foreground'],950:[['Background'],'--background']}
+      light:{50:[['Card'],'--card, --primary-foreground'],100:[['Muted','Accent'],'--muted, --secondary, --accent'],200:[['Border'],'--border, --input, --secondary-hover'],500:[['Muted text'],'--muted-foreground'],800:[['Primary hover'],'--primary-hover'],900:[[],'--secondary-foreground'],950:[['Text','Primary'],'--foreground, --primary']},
+      dark:{50:[['Text','Primary'],'--foreground, --primary, --secondary-foreground'],200:[['Primary hover'],'--primary-hover'],400:[['Muted text'],'--muted-foreground'],700:[['Secondary hover'],'--secondary-hover'],800:[['Border','Accent'],'--border, --input, --secondary, --accent'],900:[['Card','Muted'],'--card, --muted, --popover, --primary-foreground'],950:[['Background'],'--background']}
     }[mode];
     [['neutralLight','light'],['neutralDark','dark']].forEach(function(r){
       var row=document.getElementById(r[0]); if(!row) return;
