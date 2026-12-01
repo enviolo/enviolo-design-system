@@ -91,8 +91,8 @@
       <table>
         <thead><tr><th>Variant</th><th>Enviolo CSS</th><th>What it is</th></tr></thead>
         <tbody>
-          <tr><td>Default</td><td><code>class="card"</code></td><td>The <code>--card</code> fill with a 1px <code>--border</code></td></tr>
-          <tr><td>Secondary</td><td><code>data-variant="secondary"</code></td><td>The same fill with no border, for grouped or linked content</td></tr>
+          <tr><td>Default</td><td><code>class="card"</code></td><td>The <code>--card</code> surface (white in light mode, a step lifted in dark mode) with a 1px <code>--border</code></td></tr>
+          <tr><td>Secondary</td><td><code>data-variant="secondary"</code></td><td>A subtle <code>--muted</code> fill with no border, for grouped or linked content</td></tr>
         </tbody>
       </table>
     </div>
@@ -126,7 +126,7 @@
     &lt;Button size=&quot;sm&quot;&gt;Install&lt;/Button&gt;
   &lt;/CardFooter&gt;
 &lt;/Card&gt;</code></pre>
-    <p class="small">To get the Secondary look in React, remove the border with a class on <code>Card</code> (<code>border-transparent</code>).</p>
+    <p class="small">To get the Secondary look in React, remove the border and add the fill with classes on <code>Card</code> (<code>border-transparent bg-muted</code>).</p>
 
     <h3>Accessibility</h3>
     <ul class="impl-list">

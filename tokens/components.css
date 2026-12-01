@@ -1,5 +1,5 @@
 /*
-  Enviolo components.css (v0.6.1, draft)
+  Enviolo components.css (v0.6.2, draft)
   Plain-HTML component styles for websites and CMS templates: buttons, inputs, search, status pills, cards, segmented control, calendar.
   Uses semantic tokens only (tokens/tokens.css). No hard-coded colours except the inverted
   `.on-dark` variants, which sit on imagery.
@@ -69,7 +69,7 @@
    <div class="card"><header><h3 class="card-title">…</h3><p class="card-description">…</p><div class="card-action">…</div></header>
    <section>…</section><footer>…</footer></div>
    data-variant="secondary" drops the border; data-size="sm" is denser. */
-.card:where([data-variant="secondary"]){border-color:transparent}
+.card:where([data-variant="secondary"]){border-color:transparent;background:var(--muted)}
 .card:where([data-size="sm"]){gap:12px;padding:16px}
 .card > header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:start}
 .card > header > *{grid-column:1}

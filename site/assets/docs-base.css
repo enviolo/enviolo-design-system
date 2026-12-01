@@ -1,6 +1,8 @@
 /* Docs-site base styles. Loaded after tokens/tokens.css and tokens/explore.css, which hold every token (the docs site no longer keeps its own copy). */
 /* ---------- Base ---------- */
 *,*::before,*::after{box-sizing:border-box}
+/* Anything without its own focus style gets the brand ring, not the browser's blue one */
+:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 80px)}
 body{margin:0;background:var(--background);color:var(--foreground);font-family:var(--font);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}

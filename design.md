@@ -2,7 +2,7 @@
 
 The single reference for designing and building Enviolo interfaces across **web, app and AI-assisted development**. Written for people and for AI tools (Claude, Cursor, Claude Code). When generating UI, follow this file before any default habit.
 
-- **Version:** v0.6.1, November 2026
+- **Version:** v0.6.2, December 2026
 - **Repository:** [github.com/enviolo/enviolo-design-system](https://github.com/enviolo/enviolo-design-system). Latest tokens, components, docs site and changelog; released versions are git tags.
 
 Values (token definitions, hex, ramps) live in `tokens/tokens.css`, the only token file products copy, and are not repeated here. Visual examples are on the docs site in the repository (see section 12).
@@ -279,8 +279,8 @@ Tailwind: `--breakpoint-sm: 37.5rem` (600px), `--breakpoint-md: 55rem` (880px), 
 ### 7.5 Card
 
 - **Structure** (Basecoat's, in shadcn's vocabulary): `<div class="card">` with an optional `<header>` (`.card-title`, `.card-description`, and a `.card-action` at the top right, a link button), a `<section>` for the content and an optional `<footer>`. shadcn/ui: `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardAction`, `CardContent`, `CardFooter`. A card with only a title and description still works.
-- **Look:** `--card` fill, 1px `--border`, `--radius-xl` (14px), 22px padding, 16px between parts. `data-size="sm"` is 16px padding with 12px between parts.
-- **Variants:** the default, and **Secondary** (`data-variant="secondary"`): the same fill with no border, for grouped or linked content. Secondary has no shadcn/ui or Basecoat equivalent.
+- **Look:** the `--card` surface (white in light mode, so no visible fill; lifted a step in dark mode), 1px `--border`, `--radius-xl` (14px), 22px padding, 16px between parts. `data-size="sm"` is 16px padding with 12px between parts.
+- **Variants:** the default, and **Secondary** (`data-variant="secondary"`): a subtle `--muted` fill with no border, for grouped or linked content. A subtle fill is for specific situations; the default card has none. Secondary has no shadcn/ui or Basecoat equivalent.
 - **Actions:** footer actions are right-aligned with the primary last. Use outline buttons on a card (7.1). A card isn't interactive itself: to link a whole card, make the title the one link and stretch it over the card.
 ---
 
