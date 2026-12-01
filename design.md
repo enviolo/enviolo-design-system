@@ -233,7 +233,7 @@ Tailwind: `--breakpoint-sm: 37.5rem` (600px), `--breakpoint-md: 55rem` (880px), 
 
 **Sizes** (`data-size`): sm 32px / 14px padding · default 40px / 18px · lg 48px / 22px · icon, icon-sm, icon-lg square at the same heights. Icons 18px (16px in sm). Mobile stacks use lg; tablet may step lg down to default.
 
-**States.** Hover is a solid fill from a token, never an opacity change or a computed mix: primary `--primary-hover`, secondary `--secondary-hover`, outline and ghost `--accent`, destructive `--destructive-hover`, link fades to 70%. Focus-visible is `2px solid var(--ring)` with a 2px offset. Disabled is 45% opacity.
+**States.** Hover is a solid fill from a token, never an opacity change or a computed mix: primary `--primary-hover`, secondary `--secondary-hover`, outline and ghost `--accent`, destructive `--destructive-hover`, link underlines on hover (no underline at rest, no colour change). Focus-visible is `2px solid var(--ring)` with a 2px offset. Disabled is 45% opacity.
 
 **Focus ring.** A solid ring with an offset, not shadcn's border plus 50% halo. Copper only clears 3:1 on white at full opacity (3.05:1, against about 1.7:1 as a halo), and the gap keeps the ring clear of the button's fill. This is a deliberate deviation; don't "fix" it to match shadcn.
 
@@ -278,7 +278,7 @@ Tailwind: `--breakpoint-sm: 37.5rem` (600px), `--breakpoint-md: 55rem` (880px), 
 
 ### 7.5 Card
 
-- **Structure** (Basecoat's, in shadcn's vocabulary): `<div class="card">` with an optional `<header>` (`.card-title`, `.card-description`, and a `.card-action` at the top right), a `<section>` for the content and an optional `<footer>`. shadcn/ui: `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardAction`, `CardContent`, `CardFooter`. A card with only a title and description still works.
+- **Structure** (Basecoat's, in shadcn's vocabulary): `<div class="card">` with an optional `<header>` (`.card-title`, `.card-description`, and a `.card-action` at the top right, a link button), a `<section>` for the content and an optional `<footer>`. shadcn/ui: `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardAction`, `CardContent`, `CardFooter`. A card with only a title and description still works.
 - **Look:** `--card` fill, 1px `--border`, `--radius-xl` (14px), 22px padding, 16px between parts. `data-size="sm"` is 16px padding with 12px between parts.
 - **Variants:** the default, and **Secondary** (`data-variant="secondary"`): the same fill with no border, for grouped or linked content. Secondary has no shadcn/ui or Basecoat equivalent.
 - **Actions:** footer actions are right-aligned with the primary last. Use outline buttons on a card (7.1). A card isn't interactive itself: to link a whole card, make the title the one link and stretch it over the card.

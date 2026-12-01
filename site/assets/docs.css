@@ -160,7 +160,7 @@ a.ghost-card:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
 .states th[scope="row"]{font-weight:600;color:var(--foreground);background:transparent}
 .states td{padding:14px}
 .btn.is-hover{background:var(--btn-hover)}
-.btn:where([data-variant="link"]).is-hover{opacity:.7}
+.btn:where([data-variant="link"]).is-hover{text-decoration:underline}
 .btn.is-focus{outline:2px solid var(--ring);outline-offset:2px}
 
 /* ---------- Site navigation ---------- */
@@ -250,17 +250,13 @@ body.has-sidenav>.topnav{grid-column:1/-1}
 @media (max-width:880px){.arch-tier{grid-template-columns:1fr;gap:10px}}
 @media (max-width:600px){.arch-split{grid-template-columns:1fr}}
 .explore{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.explore .card{padding:22px;gap:8px}
-.explore .card p{font-size:.95rem;color:var(--muted-foreground);margin:0}
-.explore .card .row{margin:8px 0 0;gap:6px;align-self:end}
-.explore .card{position:relative;cursor:pointer;grid-template-rows:auto auto 1fr;transition:border-color .15s,background-color .15s}
-.explore .card:hover{border-color:color-mix(in srgb,var(--foreground) 22%,var(--border));background:var(--accent)}
-.card-link{color:inherit;text-decoration:none}
-.card-link::after{content:"";position:absolute;inset:0;border-radius:inherit}
-.card-link:focus-visible{outline:none}
-.explore .card:has(.card-link:focus-visible){outline:2px solid var(--ring);outline-offset:2px}
-.explore .card .row a{position:relative;z-index:1}
-.explore .card .row a:hover{background:var(--background)}
+/* The Explore cards are Secondary cards, not links: a See all link in the header, buttons to specific pages below */
+.explore .card{padding:22px;gap:12px;grid-template-rows:auto 1fr;border-color:transparent}
+.explore .card > header{row-gap:12px}
+.explore .card > header > .card-action{grid-row:1}
+.explore .card > header > .card-description{grid-column:1 / -1;font-size:.95rem;line-height:1.5}
+.explore .card > section{align-self:end}
+.explore .card .row{margin:0;gap:6px}
 @media (max-width:880px){.explore{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.explore{grid-template-columns:1fr}}
 .defaults{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--border);border-radius:var(--radius-xl);overflow:hidden}
