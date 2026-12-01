@@ -60,7 +60,7 @@ Each layer only changes values in the layer below it, never names.
 | Icons | Tabler (outline) |
 | Style | Luma |
 | Light mode | Background White · Accent Neutral 100 · Focus Copper · Neutrals Dawn |
-| Dark mode | Background Neutral 950 · Accent Neutral 800 · Focus Orange · Neutrals Nocturne |
+| Dark mode | Background Neutral 950 · Accent Neutral 800 · Focus Coral · Neutrals Nocturne |
 
 ---
 
@@ -128,7 +128,7 @@ Tokens: `--brand-50…950` and name aliases (`--brand-coral`, …). Hex values: 
 - Never on buttons, text, borders or UI chrome. Primary buttons stay neutral (ink in light, near-white in dark).
 - The cool end (Nightfall, Midnight, Pearl Black) pairs with Nocturne in dark mode.
 
-**Charts.** Series follow the ramp, lightest first, up to five: light 100 / 200 / 400 / 600 / 900, dark 50 / 100 / 200 / 400 / 500. The pale steps have weak contrast and sit close together in dark mode, so label every bar and don't rely on colour alone. A single series uses `--chart-3`, the first step that clears 3:1 in both modes. Bars are flat fills. **Sparklines** in stat cards are the exception: one smooth line stroked `--chart-4` to `--chart-3` over a fade from `--chart-3` to transparent. They are decorative; the value is always in text beside them.
+**Charts.** Series follow the ramp, lightest first, up to five: light 100 / 200 / 400 / 600 / 900, dark 50 / 100 / 200 / 400 / 600. The pale steps have weak contrast and sit close together in dark mode, so label every bar and don't rely on colour alone. A single series uses `--chart-3`, the first step that clears 3:1 in both modes. Bars are flat fills. **Sparklines** in stat cards are the exception: one smooth line stroked `--chart-4` to `--chart-3` over a fade from `--chart-3` to transparent. They are decorative; the value is always in text beside them.
 
 ### 3.3 Status colours
 
@@ -256,7 +256,7 @@ Tailwind: `--breakpoint-sm: 37.5rem` (600px), `--breakpoint-md: 55rem` (880px), 
 - **Search:** leading icon 14px from the left, padding-left 38px.
 - **Segmented control:** pill track in `--muted`, 4px inset; the selected segment gets `--background`, foreground text and a 1px shadow (`aria-pressed` or `aria-current`). For view switches and filters, not actions. Segments share width evenly when tight, or the track scrolls.
 - **Status pill:** `<span class="pill" data-variant="success">` (also `warning`, `info`, `error`); pill radius (`--radius-4xl`), 0.8rem, weight 600; `--{status}-bg` with `--{status}-text` (3.3).
-- **Card:** `class="card"` with optional `card-title` and `card-description`; `--card` fill, 1px `--border`, `--radius-xl` (14px), 22px padding, 16px between parts.
+- **Card:** see 7.5.
 
 ### 7.3 Navigation and menus
 
@@ -268,13 +268,20 @@ Tailwind: `--breakpoint-sm: 37.5rem` (600px), `--breakpoint-md: 55rem` (880px), 
 
 ### 7.4 Calendar
 
-- `<enviolo-calendar>`**:** a dependency-free range-calendar web component (`tokens/enviolo-calendar.js`), styled in `tokens/components.css`. Attributes: `months` (1 or 2, default 2), `week-start` (0 Sun / 1 Mon, default 1), `locale`, `min` / `max` (ISO dates; days outside are disabled), `today`. Property `range = {from, to}`; fires `change` once both ends are picked.
-- **Days are pills.** The two range ends are solid `--primary` pills; the days between sit on an `--accent` band painted on the table cell, with rounded caps where a run starts or ends, so the band reads as one continuous shape across a week.
+- `<enviolo-calendar>`**:** a dependency-free calendar web component (`tokens/enviolo-calendar.js`), styled in `tokens/components.css`. Three variants: **Basic** (`mode="single"`, one month, one date), **Range** (`mode="range"`, the default, two months) and **Month and Year Selector** (`caption-layout="dropdown"`, month and year selects in place of the title, one month). Other attributes: `card` (draws it as an outline-style card: page background, border, soft corners, padding; leave it off on a card or in a popover), `months` (1 or 2), `week-start` (0 Sun / 1 Mon, default 1), `locale`, `min` / `max` (ISO dates; days outside are disabled, and they limit the year select), `today`. Properties `value` (single) and `range = {from, to}`; `change` fires with `{date}` in single mode and with `{from, to}` once a range is complete.
+- **Days are pills.** A selected day, or the two range ends, are solid `--primary` pills; the days between sit on an `--accent` band painted on the table cell, with rounded caps where a run starts or ends, so the band reads as one continuous shape across a week.
 - **Hover follows the button rules (7.1):** a solid token fill. Range ends hover like primary, band days like secondary, other days like ghost.
 - **Today** gets a quiet 1px `--border` ring, not a fill, so it never competes with the range.
-- **Keyboard** (WAI-ARIA grid): one day holds a roving tabindex. Arrows move a day or week, Home/End to the week's ends, Page Up/Down a month, Shift+Page Up/Down a year, Esc cancels a half-picked range. The first pick starts a range, the second ends it (an earlier second pick swaps the ends).
+- **Keyboard** (WAI-ARIA grid): one day holds a roving tabindex. Arrows move a day or week, Home/End to the week's ends, Page Up/Down a month, Shift+Page Up/Down a year, Esc cancels a half-picked range. In range mode the first pick starts a range and the second ends it (an earlier second pick swaps the ends); in single mode a pick selects the date.
 - React apps use shadcn's `Calendar` (react-day-picker) instead; both read the same tokens.
 
+
+### 7.5 Card
+
+- **Structure** (Basecoat's, in shadcn's vocabulary): `<div class="card">` with an optional `<header>` (`.card-title`, `.card-description`, and a `.card-action` at the top right), a `<section>` for the content and an optional `<footer>`. shadcn/ui: `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardAction`, `CardContent`, `CardFooter`. A card with only a title and description still works.
+- **Look:** `--card` fill, 1px `--border`, `--radius-xl` (14px), 22px padding, 16px between parts. `data-size="sm"` is 16px padding with 12px between parts.
+- **Variants:** the default, and **Secondary** (`data-variant="secondary"`): the same fill with no border, for grouped or linked content. Secondary has no shadcn/ui or Basecoat equivalent.
+- **Actions:** footer actions are right-aligned with the primary last. Use outline buttons on a card (7.1). A card isn't interactive itself: to link a whole card, make the title the one link and stretch it over the card.
 ---
 
 ## 8. Icons

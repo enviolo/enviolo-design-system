@@ -1,24 +1,30 @@
 /*
-  <enviolo-calendar>: a range calendar as a plain web component. No React, no dependencies.
+  <enviolo-calendar>: a date and range calendar as a plain web component. No React, no dependencies.
 
   Part of the Enviolo CSS component set (design.md 7.4). It renders into the light DOM, so the
   page's tokens apply directly (see tokens/components.css).
 
   Attributes
-    months      1 or 2 visible months (default 2)
+    mode        range (default) picks a start and an end; single picks one date
+    months      1 or 2 visible months (default 2 in range mode, 1 in single mode)
+    caption-layout  dropdown swaps the month title for month and year selects (one month only)
+    card        draws the calendar as a card: border, soft corners, padding
     week-start  0 = Sunday, 1 = Monday (default 1)
     locale      BCP 47 tag for month and weekday names (default: the page language, then en-US)
     min, max    ISO dates (yyyy-mm-dd); days outside are disabled
     today       ISO date to mark as today (default: the real today)
 
-  Property
-    range       { from: Date | null, to: Date | null }. Setting it never fires "change".
+  Properties
+    range       { from: Date | null, to: Date | null } (range mode). Setting it never fires "change".
+    value       Date | null (single mode). Setting it never fires "change".
 
   Event
-    change      fires when a complete range is picked; detail = { from: Date, to: Date }
+    change      range mode: fires when a complete range is picked; detail = { from: Date, to: Date }
+                single mode: fires when a date is picked; detail = { date: Date }
 
   Behaviour (WAI-ARIA grid pattern for a date picker)
-    Click or Enter: the first pick starts a range, the second ends it (an earlier second pick swaps).
+    Click or Enter: in range mode the first pick starts a range, the second ends it (an earlier second pick
+    swaps); in single mode a pick selects that date.
     Arrows move by a day or a week, Home / End to the week's first / last day, Page Up / Down by a
     month, Shift + Page Up / Down by a year, Esc cancels a half-picked range.
 */
@@ -59,7 +65,7 @@
 
   class EnvioloCalendar extends HTMLElement {
     static get observedAttributes() {
-      return ["months", "week-start", "locale", "min", "max", "today"];
+      return ["mode", "months", "week-start", "locale", "min", "max", "today", "caption-layout"];
     }
 
     constructor() {
@@ -77,8 +83,17 @@
 
     // ---- attributes -----------------------------------------------------------------------
 
+    get _mode() {
+      return this.getAttribute("mode") === "single" ? "single" : "range";
+    }
     get _months() {
-      return this.getAttribute("months") === "1" ? 1 : 2;
+      var m = this.getAttribute("months");
+      if (m === "1") return 1;
+      if (m === "2") return 2;
+      return this._mode === "single" ? 1 : 2;
+    }
+    get _dropdown() {
+      return this.getAttribute("caption-layout") === "dropdown" && this._months === 1;
     }
     get _weekStart() {
       return this.getAttribute("week-start") === "0" ? 0 : 1;
@@ -115,15 +130,33 @@
       if (this._ready) this._render(false);
     }
 
+    get value() {
+      return this._from;
+    }
+    set value(d) {
+      this._from = d ? atMidnight(d) : null;
+      this._to = null;
+      this._pending = false;
+      this._hover = null;
+      if (this._from) {
+        this._focus = this._from;
+        if (!this._isVisible(this._from)) this._view = startOfMonth(addMonths(this._from, -(this._months - 1)));
+      }
+      if (this._ready) this._render(false);
+    }
+
     connectedCallback() {
       if (!this.hasAttribute("role")) this.setAttribute("role", "group");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Date range calendar");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", this._mode === "single" ? "Calendar" : "Date range calendar");
       if (!this._listening) {
         this._listening = true;
         this.addEventListener("click", this._onClick.bind(this));
         this.addEventListener("keydown", this._onKeydown.bind(this));
         this.addEventListener("mouseover", this._onHover.bind(this));
         this.addEventListener("mouseleave", this._onLeave.bind(this));
+        // The month and year selects fire native "change" events. Capture and stop them here, so the host's own
+        // "change" (a picked date or range) is the only one a page ever hears.
+        this.addEventListener("change", this._onSelectChange.bind(this), true);
       }
       if (!this._view) this._view = startOfMonth(addMonths(this._to || this._from || this._today, -(this._months - 1)));
       if (!this._focus) this._focus = this._to || this._from || this._today;
@@ -225,18 +258,46 @@
         rows += "<tr>" + cells + "</tr>";
       }
 
+      var title = '<span class="ec-title" id="' + titleId + '" aria-live="polite">' + label + "</span>";
+      if (this._dropdown && firstVisible) title = this._dropdownsHtml(first) + title.replace('class="ec-title"', 'class="ec-title ec-sr"');
+
       return (
         '<div class="ec-month">' +
-        '<div class="ec-caption">' + prev + '<span class="ec-title" id="' + titleId + '" aria-live="polite">' + label + "</span>" + next + "</div>" +
+        '<div class="ec-caption">' + prev + title + next + "</div>" +
         '<table class="ec-grid" role="grid" aria-labelledby="' + titleId + '"><thead><tr>' + heads + "</tr></thead><tbody>" + rows + "</tbody></table>" +
         "</div>"
       );
     }
 
+    // Month and year selects for caption-layout="dropdown". Years run from min (or 100 years back) to max (or 10 ahead).
+    _dropdownsHtml(first) {
+      var self = this, min = this._min, max = this._max;
+      var chevron = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+      var year = first.getFullYear(), month = first.getMonth();
+      var fromYear = min ? min.getFullYear() : this._today.getFullYear() - 100;
+      var toYear = max ? max.getFullYear() : this._today.getFullYear() + 10;
+      fromYear = Math.min(fromYear, year);
+      toYear = Math.max(toYear, year);
+      var monthOptions = "";
+      for (var m = 0; m < 12; m++) {
+        var start = new Date(year, m, 1), end = new Date(year, m + 1, 0);
+        var off = (min && end < min) || (max && start > max);
+        monthOptions += '<option value="' + m + '"' + (m === month ? " selected" : "") + (off ? " disabled" : "") + ">" +
+          self._fmt(new Date(2024, m, 1), { month: "short" }) + "</option>";
+      }
+      var yearOptions = "";
+      for (var y = fromYear; y <= toYear; y++) yearOptions += '<option value="' + y + '"' + (y === year ? " selected" : "") + ">" + y + "</option>";
+      return '<span class="ec-dropdowns">' +
+        '<span class="ec-select"><select class="ec-month-select" aria-label="Month">' + monthOptions + "</select>" + chevron + "</span>" +
+        '<span class="ec-select"><select class="ec-year-select" aria-label="Year">' + yearOptions + "</select>" + chevron + "</span>" +
+        "</span>";
+    }
+
     _cellHtml(d, focusInMonth) {
-      var from = this._from, to = this._to;
+      var single = this._mode === "single";
+      var from = this._from, to = single ? null : this._to;
       var isStart = sameDay(d, from);
-      var isEnd = sameDay(d, to);
+      var isEnd = single ? isStart : sameDay(d, to);
       var inRange = !!(from && to && d > from && d < to);
       var selected = isStart || isEnd || inRange;
       var disabled = !this._inBounds(d);
@@ -244,7 +305,8 @@
       // roving tabindex: exactly one day in the whole calendar is a tab stop
       var isFocus = sameDay(d, this._focus) && !disabled;
       var label = this._fmt(d, { weekday: "long", year: "numeric", month: "long", day: "numeric" });
-      if (isStart && !to) label += ", range start";
+      if (single && isStart) label += ", selected";
+      else if (isStart && !to) label += ", range start";
       else if (isStart) label += ", range start, selected";
       else if (isEnd) label += ", range end, selected";
       else if (inRange) label += ", selected";
@@ -302,6 +364,17 @@
     // ---- interaction ---------------------------------------------------------------------
 
     _select(d) {
+      if (this._mode === "single") {
+        this._from = d;
+        this._to = null;
+        this._pending = false;
+        this._hover = null;
+        this._focus = d;
+        this._render(true);
+        this._announce("Selected " + this._fmt(d, { dateStyle: "long" }));
+        this.dispatchEvent(new CustomEvent("change", { bubbles: true, detail: { date: d } }));
+        return;
+      }
       if (!this._pending) {
         this._before = { from: this._from, to: this._to };
         this._from = d;
@@ -343,6 +416,25 @@
         : this._fmt(first, { month: "long", year: "numeric" }) + " and " + this._fmt(last, { month: "long", year: "numeric" }));
       var nav = this.querySelector('[data-nav="' + direction + '"]');
       if (nav && !nav.disabled) nav.focus(); // keep the keyboard on the button just used
+    }
+
+    _onSelectChange(e) {
+      var sel = e.target;
+      if (!(sel instanceof HTMLSelectElement) || !this.contains(sel)) return;
+      e.stopPropagation();
+      var ms = this.querySelector(".ec-month-select"), ys = this.querySelector(".ec-year-select");
+      if (!ms || !ys) return;
+      var target = new Date(Number(ys.value), Number(ms.value), 1);
+      if (this._min && target < startOfMonth(this._min)) target = startOfMonth(this._min);
+      if (this._max && target > startOfMonth(this._max)) target = startOfMonth(this._max);
+      this._view = target;
+      var daysInTarget = new Date(target.getFullYear(), target.getMonth() + 1, 0).getDate();
+      var day = this._focus ? this._focus.getDate() : 1;
+      this._focus = this._clamp(new Date(target.getFullYear(), target.getMonth(), Math.min(day, daysInTarget)));
+      this._render(false);
+      var again = this.querySelector(sel.classList.contains("ec-year-select") ? ".ec-year-select" : ".ec-month-select");
+      if (again) again.focus();
+      this._announce(this._fmt(target, { month: "long", year: "numeric" }));
     }
 
     _onClick(e) {

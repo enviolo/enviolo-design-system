@@ -19,7 +19,8 @@
       {path:'foundations/layout.html',label:'Layout',desc:'Grid, breakpoints, spacing, radius'}]},
     {key:'components',label:'Components',items:[
       {path:'components/buttons.html',label:'Buttons',desc:'Variants, sizes, states and usage'},
-      {path:'components/calendar.html',label:'Calendar',desc:'Range picker, pill days and keyboard model'}]},
+      {path:'components/calendar.html',label:'Calendar',desc:'Single date, range, and month and year selector'},
+      {path:'components/card.html',label:'Card',desc:'A bordered or secondary surface with header, content and footer'}]},
     {key:'patterns',label:'Patterns',items:[
       {path:'patterns/buttons.html',label:'Buttons',desc:'Choosing a variant, in-context examples, rules of thumb'}]}
   ];
@@ -159,6 +160,25 @@
       key.innerHTML='Labelled for <b>'+mode+' mode</b>, the steps components use: '+Object.keys(ROLES).map(function(k){return '<b>'+k+'</b> <code>'+ROLES[k][1].split(', ').join('</code> <code>')+'</code>';}).join(' · ')+(mode==='light'?' · <code>--background</code> is white by default.':'.')+' Labels follow the Display theme.';
     }
   }
+  /* Which brand ramp steps carry the chart series and the focus ring, per mode. Mirrors tokens.css (--chart-1…5, --ring defaults). */
+  function markBrand(){
+    var mode=isDark()?'dark':'light';
+    var ROLES={
+      light:{100:[['Chart 1'],'--chart-1'],200:[['Chart 2'],'--chart-2'],300:[['Ring'],'--ring'],400:[['Chart 3'],'--chart-3'],600:[['Chart 4'],'--chart-4'],900:[['Chart 5'],'--chart-5']},
+      dark:{50:[['Chart 1'],'--chart-1'],100:[['Chart 2'],'--chart-2'],200:[['Chart 3','Ring'],'--chart-3, --ring'],400:[['Chart 4'],'--chart-4'],600:[['Chart 5'],'--chart-5']}
+    }[mode];
+    [].slice.call(document.querySelectorAll('.ramp .swatch-btn')).forEach(function(b){
+      var chip=b.querySelector('.chip'); if(!chip) return;
+      if(!b.dataset.step){b.dataset.step=chip.textContent.trim();b.dataset.baseLabel=b.getAttribute('aria-label');}
+      var step=parseInt(b.dataset.step,10), role=ROLES[step];
+      b.classList.toggle('used',!!role);
+      chip.innerHTML=(role?'<span class="roles">'+role[0].map(function(t){return '<span>'+t+'</span>';}).join('')+'</span>':'')+'<span class="step">'+b.dataset.step+'</span>';
+      b.title=role?b.dataset.step+' \u00b7 '+role[1]:'';
+      b.setAttribute('aria-label',b.dataset.baseLabel+(role?', used for '+role[1]+' in '+mode+' mode':''));
+    });
+    var key=document.getElementById('brandKey');
+    if(key) key.innerHTML='Labelled for <b>'+mode+' mode</b>, the steps the charts and the focus ring use: '+Object.keys(ROLES).map(function(k){return '<b>'+k+'</b> <code>'+ROLES[k][1].split(', ').join('</code> <code>')+'</code>';}).join(' \u00b7 ')+'. They follow the Display theme.';
+  }
   function markStatus(){
     var mode=isDark()?'dark':'light', m=mode==='dark'?{bg:950,text:300}:{bg:50,text:700}; /* --{status}-bg / -text steps, design.md 3.3 */
     document.querySelectorAll('.status-block .neutral-row button').forEach(function(b){
@@ -183,6 +203,7 @@
     row('neutralDark','nd-title','nocturne','Dark mode');
     markStatus();
     markNeutrals();
+    markBrand();
     var fontNames={source:'Source Sans 3',urbanist:'Urbanist',plex:'IBM Plex Sans',system:'System font'};
     var monoNames={system:'System mono',sourcecode:'Source Code Pro'};
     document.querySelectorAll('[data-font-label]').forEach(function(el){el.textContent=fontNames[state.font];});

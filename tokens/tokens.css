@@ -218,7 +218,7 @@
   --popover: var(--n-900);
   --popover-foreground: var(--foreground);
   --input: var(--n-800);
-  --ring: var(--dark-ring, var(--brand-100)); /* Orange, 12.3:1 on Neutral 950 */
+  --ring: var(--dark-ring, var(--brand-200)); /* Coral, 9.0:1 on Neutral 950 */
 
   --destructive: var(--red-500);
   --success: var(--green-400);    --success-foreground: var(--green-950);
@@ -232,7 +232,7 @@
 
   --chart-1: var(--brand-50);  --chart-2: var(--brand-100);
   --chart-3: var(--brand-200); --chart-4: var(--brand-400);
-  --chart-5: var(--brand-500);
+  --chart-5: var(--brand-600);
 }
 
 /* 4. Tailwind v4 mapping (Tailwind projects only) ------------------------- */

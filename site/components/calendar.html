@@ -21,42 +21,62 @@
 
   <div class="view-head">
     <h1>Calendar</h1>
-    <p class="lede">A dependency-free range calendar, <code>&lt;enviolo-calendar&gt;</code>: no React, themed entirely with tokens. Days are pills; the range between them is a solid band with rounded caps.</p>
+    <p class="lede">A date and range calendar, <code>&lt;enviolo-calendar&gt;</code>: no React, themed entirely with tokens. Days are pills; a range is a solid band with rounded caps.</p>
   </div>
 
-  <section aria-labelledby="demo">
-    <div class="section-head"><h2 id="demo">Live</h2><p class="small">Click a day to start a range, click again to end it. Arrow keys move the roving focus.</p></div>
-    <div class="cal-demo">
-      <enviolo-calendar id="demo-calendar" months="2" week-start="1"></enviolo-calendar>
-    </div>
-  </section>
+  <div class="example"><div class="example-stage"><enviolo-calendar id="cal-preview" card mode="single"></enviolo-calendar></div><pre class="code-block"><code>&lt;enviolo-calendar card mode=&quot;single&quot;&gt;&lt;/enviolo-calendar&gt;</code></pre></div>
 
-  <section aria-labelledby="anatomy">
-    <div class="section-head"><h2 id="anatomy">Anatomy</h2></div>
-    <div class="rules">
-      <div class="rule"><h3>Pill days</h3><p>Each day is a 36px circular button, the same radius language as buttons. Selected ends are solid <code>--primary</code> pills.</p></div>
-      <div class="rule"><h3>Accent band</h3><p>Days between the two ends sit on an <code>--accent</code> band painted on the table cell, not the button, so it stays unbroken across a week.</p></div>
-      <div class="rule"><h3>Rounded caps</h3><p>The band gets rounded corners wherever a run of days starts or ends: at the range ends, week edges and month edges.</p></div>
-      <div class="rule"><h3>Quiet today</h3><p>Today gets a 1px <code>--border</code> ring, never a fill, so it never competes with a selected range.</p></div>
-    </div>
-  </section>
+  <section aria-labelledby="usage">
+    <div class="section-head"><h2 id="usage">Usage</h2><p class="small">A web component in plain HTML. React apps use shadcn/ui's <code>Calendar</code> with the same tokens.</p></div>
 
-  <section aria-labelledby="states">
-    <div class="section-head"><h2 id="states">Hover follows the button rules</h2><p class="small">A solid fill from a token, never an opacity change (design.md 7.1).</p></div>
+    <h3>Include CSS and script</h3>
+    <pre class="code-block"><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;tokens/tokens.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;tokens/components.css&quot;&gt;
+&lt;script src=&quot;tokens/enviolo-calendar.js&quot;&gt;&lt;/script&gt;</code></pre>
+
+    <h3>Add your calendar HTML</h3>
+    <pre class="code-block"><code>&lt;enviolo-calendar card mode=&quot;range&quot; months=&quot;2&quot;&gt;&lt;/enviolo-calendar&gt;</code></pre>
+    <p class="small">The script has no dependencies and renders into the page, so the page's tokens apply directly. Add <code>card</code> to draw it as a card (border, soft corners, padding); leave it off when the calendar already sits on a card or in a popover.</p>
+
+    <h3>Variants</h3>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Day</th><th>Hovers like</th><th>Token</th></tr></thead>
+        <thead><tr><th>Variant</th><th>Enviolo CSS</th><th>What it does</th></tr></thead>
         <tbody>
-          <tr><td>Range start / end</td><td>Primary button</td><td><code>--primary-hover</code></td></tr>
-          <tr><td>On the band</td><td>Secondary button</td><td><code>--secondary-hover</code></td></tr>
-          <tr><td>Every other day</td><td>Ghost button</td><td><code>--accent</code></td></tr>
+          <tr><td>Basic</td><td><code>mode="single"</code></td><td>One month, picks one date</td></tr>
+          <tr><td>Range</td><td><code>mode="range"</code> (default)</td><td>Two months, picks a start and an end</td></tr>
+          <tr><td>Month and Year Selector</td><td><code>caption-layout="dropdown"</code></td><td>Month and year selects in place of the title (one month)</td></tr>
         </tbody>
       </table>
     </div>
-  </section>
 
-  <section aria-labelledby="keyboard">
-    <div class="section-head"><h2 id="keyboard">Keyboard</h2><p class="small">WAI-ARIA grid pattern. One day holds a roving tabindex.</p></div>
+    <h3>Options</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Attribute</th><th>Values</th></tr></thead>
+        <tbody>
+          <tr><td><code>mode</code></td><td><code>range</code> (default) or <code>single</code></td></tr>
+          <tr><td><code>months</code></td><td>1 or 2 visible months (default 2 in range mode, 1 in single mode)</td></tr>
+          <tr><td><code>caption-layout</code></td><td><code>dropdown</code> for month and year selects (one month only)</td></tr>
+          <tr><td><code>card</code></td><td>Draws the calendar as a card</td></tr>
+          <tr><td><code>week-start</code></td><td>0 Sunday, 1 Monday (default 1)</td></tr>
+          <tr><td><code>locale</code></td><td>BCP 47 tag for month and weekday names</td></tr>
+          <tr><td><code>min</code> / <code>max</code></td><td>ISO dates; days outside are disabled, and the year select is limited to them</td></tr>
+          <tr><td><code>today</code></td><td>ISO date to mark as today (default: the real today)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin-top:14px">Properties: <code>value = Date</code> in single mode, <code>range = {from, to}</code> in range mode (setting either never fires <code>change</code>). Event <code>change</code>: <code>detail = {date}</code> in single mode, <code>detail = {from, to}</code> once a range is complete.</p>
+
+    <h3>React (shadcn/ui)</h3>
+    <pre class="code-block"><code>import { Calendar } from &quot;@/components/ui/calendar&quot;
+
+&lt;Calendar mode=&quot;single&quot; selected={date} onSelect={setDate} /&gt;
+&lt;Calendar mode=&quot;range&quot; numberOfMonths={2} selected={range} onSelect={setRange} /&gt;
+&lt;Calendar mode=&quot;single&quot; captionLayout=&quot;dropdown&quot; selected={date} onSelect={setDate} /&gt;</code></pre>
+
+    <h3>Accessibility</h3>
+    <p class="small">WAI-ARIA grid pattern. One day holds a roving tabindex, so Tab enters and leaves the calendar in one stop.</p>
     <div class="table-wrap">
       <table>
         <thead><tr><th>Key</th><th>Does</th></tr></thead>
@@ -64,34 +84,57 @@
           <tr><td><code>↑ ↓ ← →</code></td><td>Move focus by a day or a week</td></tr>
           <tr><td><code>Home</code> / <code>End</code></td><td>Jump to the week's first / last day</td></tr>
           <tr><td><code>Page Up</code> / <code>Page Down</code></td><td>Step a month; with <code>Shift</code>, a year</td></tr>
-          <tr><td><code>Enter</code> / <code>Space</code></td><td>Pick: first press starts the range, second ends it</td></tr>
+          <tr><td><code>Enter</code> / <code>Space</code></td><td>Pick. In range mode the first press starts the range and the second ends it</td></tr>
           <tr><td><code>Esc</code></td><td>Cancel a half-picked range and restore the previous one</td></tr>
         </tbody>
       </table>
     </div>
+    <ul class="impl-list">
+      <li>Changes of month, year and selection are announced in a polite live region.</li>
+      <li>The month and year selects are native <code>&lt;select&gt;</code> elements, so they keep their own keyboard and screen reader behaviour.</li>
+    </ul>
   </section>
 
-  <section aria-labelledby="api">
-    <div class="section-head"><h2 id="api">API</h2></div>
+  <section aria-labelledby="examples">
+    <div class="section-head"><h2 id="examples">Examples</h2></div>
+
+    <h3 id="basic">Basic</h3>
+    <p class="small">One month, one date. Click a day to select it.</p>
+    <div class="example"><div class="example-stage"><enviolo-calendar id="cal-basic" card mode="single"></enviolo-calendar></div><pre class="code-block"><code>&lt;enviolo-calendar card mode=&quot;single&quot;&gt;&lt;/enviolo-calendar&gt;</code></pre></div>
+
+    <h3 id="range-calendar">Range Calendar</h3>
+    <p class="small">Two months. Click a day to start a range, click again to end it.</p>
+    <div class="example"><div class="example-stage"><enviolo-calendar id="cal-range" card mode="range" months="2"></enviolo-calendar></div><pre class="code-block"><code>&lt;enviolo-calendar card mode=&quot;range&quot; months=&quot;2&quot;&gt;&lt;/enviolo-calendar&gt;</code></pre></div>
+
+    <h3 id="month-year-selector">Month and Year Selector</h3>
+    <p class="small">Use <code>caption-layout="dropdown"</code> to show month and year selects. Set <code>min</code> and <code>max</code> to limit the years.</p>
+    <div class="example"><div class="example-stage"><enviolo-calendar id="cal-dropdown" card mode="single" caption-layout="dropdown"></enviolo-calendar></div><pre class="code-block"><code>&lt;enviolo-calendar card mode=&quot;single&quot; caption-layout=&quot;dropdown&quot;&gt;&lt;/enviolo-calendar&gt;</code></pre></div>
+
+    <h3 id="states">States</h3>
+    <p class="small">Hover follows the button rules: a solid fill from a token, never an opacity change (design.md 7.1).</p>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Attribute</th><th>Values</th></tr></thead>
+        <thead><tr><th>Day</th><th>Hovers like</th><th>Token</th></tr></thead>
         <tbody>
-          <tr><td><code>months</code></td><td>1 or 2 visible months (default 2)</td></tr>
-          <tr><td><code>week-start</code></td><td>0 Sunday, 1 Monday (default 1)</td></tr>
-          <tr><td><code>locale</code></td><td>BCP 47 tag for month and weekday names</td></tr>
-          <tr><td><code>min</code> / <code>max</code></td><td>ISO dates; days outside are disabled</td></tr>
-          <tr><td><code>today</code></td><td>ISO date to mark as today (default: the real today)</td></tr>
+          <tr><td>Selected day, range start / end</td><td>Primary button</td><td><code>--primary-hover</code></td></tr>
+          <tr><td>On the band</td><td>Secondary button</td><td><code>--secondary-hover</code></td></tr>
+          <tr><td>Every other day</td><td>Ghost button</td><td><code>--accent</code></td></tr>
         </tbody>
       </table>
     </div>
-    <p class="small" style="margin-top:14px">Property <code>range = {from, to}</code> (setting it never fires <code>change</code>). Event <code>change</code> fires once a complete range is picked, with <code>detail = {from, to}</code>.</p>
-    <p class="small">React apps use shadcn's <code>Calendar</code> (react-day-picker) instead; both read the same tokens.</p>
   </section>
 
 </div>
 </main>
 <script src="../../tokens/enviolo-calendar.js"></script>
+<script>
+/* Seed the examples around today so each one shows a selection */
+customElements.whenDefined('enviolo-calendar').then(function(){
+  var t=new Date(), d=function(n){return new Date(t.getFullYear(),t.getMonth(),t.getDate()+n);};
+  ['cal-preview','cal-basic','cal-dropdown'].forEach(function(id){document.getElementById(id).value=d(0);});
+  document.getElementById('cal-range').range={from:d(0),to:d(9)};
+});
+</script>
 <script src="../assets/display.js"></script>
 <script src="../assets/docs.js"></script>
 </body>

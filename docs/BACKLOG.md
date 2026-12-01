@@ -43,7 +43,6 @@ Open questions: whether `tokens/components.css` should be downloaded too for pla
 ## Known issues
 
 - [ ] **Stat card pill wraps.** In the dashboard, a long caption such as "faster vs previous 14 days" wraps and squeezes the status pill into a taller shape (seen on Avg charge cycle at about 1100px wide). Keep the pill on one line.
-- [ ] **Display state migration.** `ringApricot` in `site/assets/display.js` moves saved Coral to Apricot once. Remove it after a release or two, when nobody has the old state left.
 
 ## Not yet verified
 

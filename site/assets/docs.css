@@ -73,7 +73,7 @@ td.actions{text-align:right;white-space:nowrap}
 
 /* cards */
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;padding:22px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-xl);padding:18px;display:grid;gap:10px;align-content:start}
+.explore .card,.cards .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-xl);padding:18px;display:grid;gap:10px;align-content:start}
 .card .meta{font-size:.85rem;color:var(--muted-foreground)}
 .card .row{margin-top:6px}
 .thumb{height:96px;border-radius:8px;background:linear-gradient(120deg,var(--brand-50),var(--brand-200) 55%,var(--brand-600))}
@@ -143,7 +143,7 @@ a.ghost-card:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
 
 
 
-.view section section{margin-top:48px}
+.view section > section{margin-top:48px}
 .view section > h3{margin:32px 0 10px}
 .view section > h3 + .small{margin-top:-4px}
 .view section > .table-wrap + .small{margin-top:12px}
@@ -278,6 +278,11 @@ body.has-sidenav>.topnav{grid-column:1/-1}
 .swatch-btn:focus-visible{outline:2px solid var(--ring);outline-offset:3px}
 .swatch-btn .chip{transition:transform .12s;height:120px;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);display:flex;align-items:flex-end;padding:8px;font:600 .78rem var(--font-mono)}
 .swatch-btn:hover .chip{transform:translateY(-2px)}
+/* A step the charts or the ring use: outlined like the neutrals, with its token roles on top of the chip */
+.swatch-btn.used .chip{flex-direction:column;align-items:flex-start;justify-content:space-between;box-shadow:inset 0 0 0 2px var(--foreground),inset 0 0 0 4px var(--background)}
+.swatch-btn .chip .roles span{display:block;font:600 .72rem/1.25 var(--font)}
+.swatch-btn .chip .roles span + span::before{content:"";display:block;width:14px;height:1px;margin:3px 0 4px;background:currentColor;opacity:.55}
+@media (max-width:600px){.swatch-btn .chip .roles{display:none}}
 .swatch-btn .nm{font-weight:700;font-size:.9rem;line-height:1.2}
 .swatch-btn .mt{font:400 .74rem var(--font-mono);color:var(--muted-foreground);line-height:1.4}
 @media (max-width:880px){.ramp{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:16px}}

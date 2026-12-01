@@ -1,7 +1,6 @@
-/* Display personalizer: theme, font, icons, code font and per-mode settings.
+/* Display personalizer: theme, font, icons, code font and the neutral ramp for each mode.
    Shared by the docs site and the sandboxes. It builds its own menu at the bottom right, keeps the
-   choices in localStorage ("enviolo-display"), and sets the optional token overrides from tokens.css
-   (--light-*, --dark-*, --light-bg, --dark-accent, --light-ring, ...) on <html>.
+   choices in localStorage ("enviolo-display"), and points --light-* and --dark-* (tokens.css) at the chosen ramps on <html>.
 
    Optional config, set before this script loads:
      window.EnvioloDisplayConfig = { hide: ['icons', 'mono'] }   // groups that don't apply to the page
@@ -42,7 +41,7 @@
       <button class="menu-item" role="menuitemradio" aria-checked="false" data-group="mono" data-value="system"><svg class="ic check" data-icon="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><span style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86rem">System mono</span></button>
     </div>
     <div class="menu-sep" role="separator"></div>
-    <div class="menu-label" id="lbl-ramp">Mode settings</div>
+    <div class="menu-label" id="lbl-ramp">Neutrals</div>
     <div role="group" aria-labelledby="lbl-ramp">
       <button class="menu-item has-sub" role="menuitem" aria-haspopup="menu" aria-expanded="false" aria-controls="subMenu" data-sub="light"><svg class="ic sub-chev" data-icon="chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><span>Light mode</span><span class="sample sub-val" data-val="light"></span></button>
       <button class="menu-item has-sub" role="menuitem" aria-haspopup="menu" aria-expanded="false" aria-controls="subMenu" data-sub="dark"><svg class="ic sub-chev" data-icon="chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><span>Dark mode</span><span class="sample sub-val" data-val="dark"></span></button>
@@ -132,20 +131,8 @@
   }
 
 
-  var MODE_OPTS={
-    light:{
-      bg:{white:['White','#FFFFFF',null],neutral:['Neutral 50','var(--light-50)','var(--light-50)'],ivory:['Ivory tint','color-mix(in srgb,var(--brand-50) 35%,#fff)','color-mix(in srgb,var(--brand-50) 35%,#fff)']},
-      accent:{neutral:['Neutral 100','var(--light-100)',null],ivory:['Ivory','color-mix(in srgb,var(--brand-50) 70%,#fff)','color-mix(in srgb,var(--brand-50) 70%,#fff)'],coral:['Coral tint','color-mix(in srgb,var(--brand-200) 18%,#fff)','color-mix(in srgb,var(--brand-200) 18%,transparent)']},
-      focus:{copper:['Copper','var(--brand-300)',null,'3.05:1'],coral:['Coral','var(--brand-200)','var(--brand-200)','2.2:1 · low'],clay:['Clay','var(--brand-400)','var(--brand-400)','4.1:1']}
-    },
-    dark:{
-      bg:{neutral:['Neutral 950','var(--dark-950)',null],pearl:['Pearl Black','var(--brand-950)','var(--brand-950)'],midnight:['Midnight','var(--brand-900)','var(--brand-900)']},
-      accent:{neutral:['Neutral 800','var(--dark-800)',null],nightfall:['Nightfall','var(--brand-800)','var(--brand-800)'],coral:['Coral tint','color-mix(in srgb,var(--brand-200) 22%,#0B1D22)','color-mix(in srgb,var(--brand-200) 20%,transparent)']},
-      focus:{orange:['Orange','var(--brand-100)',null,'12.3:1'],coral:['Coral','var(--brand-200)','var(--brand-200)','9.0:1'],ivory:['Ivory','var(--brand-50)','var(--brand-50)','16:1']}
-    }
-  };
-  var state={theme:'system',font:'source',icons:'tabler',mono:'sourcecode',rampLight:'dawn',rampDark:'nocturne',bgLight:'white',bgDark:'neutral',accentLight:'neutral',accentDark:'neutral',focusLight:'copper',focusDark:'orange',ringApricot:true};
-  try{var saved=JSON.parse(localStorage.getItem('enviolo-display')||'{}'); if(saved.theme) state.theme=saved.theme; if(saved.font&&FONTS[saved.font]) state.font=saved.font; if(saved.icons==='lucide'||saved.icons==='tabler') state.icons=saved.icons; if(saved.mono&&MONO[saved.mono]) state.mono=saved.mono; if(saved.rampLight&&RAMPS[saved.rampLight]) state.rampLight=saved.rampLight; if(saved.rampDark&&RAMPS[saved.rampDark]) state.rampDark=saved.rampDark; if(saved.darkbg==='pearl') state.bgDark='pearl'; ['bg','accent','focus'].forEach(function(t){['Light','Dark'].forEach(function(m){var k=t+m; if(saved[k]&&MODE_OPTS[m.toLowerCase()][t][saved[k]]) state[k]=saved[k];});}); if(saved.focusDark==='coral'&&!saved.ringApricot) state.focusDark='orange'; /* Coral was the old default and got saved with the rest: move it to the new default once */}catch(e){}
+  var state={theme:'system',font:'source',icons:'tabler',mono:'sourcecode',rampLight:'dawn',rampDark:'nocturne'};
+  try{var saved=JSON.parse(localStorage.getItem('enviolo-display')||'{}'); if(saved.theme) state.theme=saved.theme; if(saved.font&&FONTS[saved.font]) state.font=saved.font; if(saved.icons==='lucide'||saved.icons==='tabler') state.icons=saved.icons; if(saved.mono&&MONO[saved.mono]) state.mono=saved.mono; if(saved.rampLight&&RAMPS[saved.rampLight]) state.rampLight=saved.rampLight; if(saved.rampDark&&RAMPS[saved.rampDark]) state.rampDark=saved.rampDark; }catch(e){}
   var settings=document.getElementById('settings');
   var trigger=document.getElementById('settingsTrigger'), menu=document.getElementById('settingsMenu'), sub=document.getElementById('subMenu');
   var radios=[].slice.call(menu.querySelectorAll('.menu-item[data-group]'));
@@ -172,14 +159,10 @@
     root.style.setProperty('--font-mono',MONO[state.mono]);
     STEPS.forEach(function(st){root.style.setProperty('--light-'+st,'var(--'+state.rampLight+'-'+st+')');});
     STEPS.forEach(function(st){root.style.setProperty('--dark-'+st,'var(--'+state.rampDark+'-'+st+')');});
-    [['--light-bg','light','bg','bgLight'],['--dark-bg','dark','bg','bgDark'],['--light-accent','light','accent','accentLight'],['--dark-accent','dark','accent','accentDark'],['--light-ring','light','focus','focusLight'],['--dark-ring','dark','focus','focusDark']].forEach(function(x){
-      var v=MODE_OPTS[x[1]][x[2]][state[x[3]]][2]; if(v) root.style.setProperty(x[0],v); else root.style.removeProperty(x[0]);
-    });
     radios.forEach(function(i){i.setAttribute('aria-checked',String(state[i.dataset.group]===i.dataset.value));});
     menu.querySelectorAll('.sub-val').forEach(function(el){
       var m=el.dataset.val, r=m==='light'?state.rampLight:state.rampDark;
-      var bg=MODE_OPTS[m].bg[state[m==='light'?'bgLight':'bgDark']], ac=MODE_OPTS[m].accent[state[m==='light'?'accentLight':'accentDark']], fc=MODE_OPTS[m].focus[state[m==='light'?'focusLight':'focusDark']];
-      el.innerHTML='<span>'+RAMP_LABELS[r]+'</span><span class="swatch" style="display:inline-flex"><i style="background:'+bg[1]+'" title="Background"></i><i style="background:'+ac[1]+'" title="Accent"></i>'+swatch(r)+'</span>';
+      el.innerHTML='<span>'+RAMP_LABELS[r]+'</span><span class="swatch" style="display:inline-flex">'+swatch(r)+'</span>';
     });
     if(openSubFor) buildSub(openSubFor,false);
     syncModeToggle();
@@ -190,17 +173,11 @@
 
   function buildSub(mode,focus){
     var sfx=mode==='light'?'Light':'Dark';
-    var DEF={bgLight:'white',bgDark:'neutral',accentLight:'neutral',accentDark:'neutral',focusLight:'copper',focusDark:'orange',rampLight:'dawn',rampDark:'nocturne'};
+    var DEF={rampLight:'dawn',rampDark:'nocturne'};
     function defFirst(keys,key){return keys.slice().sort(function(a,b){return (b===DEF[key])-(a===DEF[key]);});} /* default option always first */
     function item(key,val,label,sw,checked){return '<button class="menu-item" role="menuitemradio" aria-checked="'+checked+'" data-key="'+key+'" data-value="'+val+'">'+iconSvg('check','ic check')+'<span>'+label+'</span>'+(DEF[key]===val?'<span class="def">Default</span>':'')+'<span class="sample swatch">'+sw+'</span></button>';}
     var html='<button class="menu-item back" role="menuitem" data-back="1">'+iconSvg('chevron-left')+'<span>Back</span></button>'+
-      '<div class="menu-label" id="subLabel">'+sfx+' mode · Background</div>';
-    defFirst(Object.keys(MODE_OPTS[mode].bg),'bg'+sfx).forEach(function(k){var o=MODE_OPTS[mode].bg[k];html+=item('bg'+sfx,k,o[0],'<i style="background:'+o[1]+'"></i>',state['bg'+sfx]===k);});
-    html+='<div class="menu-sep" role="separator"></div><div class="menu-label">Accent · hover and muted</div>';
-    defFirst(Object.keys(MODE_OPTS[mode].accent),'accent'+sfx).forEach(function(k){var o=MODE_OPTS[mode].accent[k];html+=item('accent'+sfx,k,o[0],'<i style="background:'+o[1]+'"></i>',state['accent'+sfx]===k);});
-    html+='<div class="menu-sep" role="separator"></div><div class="menu-label">Focus · active fields</div>';
-    defFirst(Object.keys(MODE_OPTS[mode].focus),'focus'+sfx).forEach(function(k){var o=MODE_OPTS[mode].focus[k];html+=item('focus'+sfx,k,o[0]+' <span class="def">'+o[3]+'</span>','<i style="background:'+o[1]+'"></i>',state['focus'+sfx]===k);});
-    html+='<div class="menu-sep" role="separator"></div><div class="menu-label">Neutrals</div>';
+      '<div class="menu-label" id="subLabel">'+sfx+' mode · Neutrals</div>';
     defFirst(Object.keys(RAMPS),'ramp'+sfx).forEach(function(r){html+=item('ramp'+sfx,r,RAMP_LABELS[r],swatch(r),state['ramp'+sfx]===r);});
     var ae=document.activeElement, prev=ae&&sub.contains(ae)?[ae.dataset.key,ae.dataset.value]:null;
     sub.innerHTML=html;
