@@ -10,6 +10,9 @@ Planned work in [BACKLOG.md](BACKLOG.md).
 
 Draft, not released.
 
+- **New pattern page: Hero.** Patterns › Hero documents the sunrise backdrop: live demo with Replay button, copy-paste CSS and HTML, how it is built, rules (one per page, text on dark side, contrast on mobile, play once, reduced motion, decorative), browser support. Effect now a reusable `.sunrise` class (Overview hero is `.ov-hero sunrise`). `site/patterns/hero.html`, `site/assets/docs.css`, `site/assets/docs.js`.
+- **Overview hero: sunrise background, ring removed.** One wide elliptical radial gradient (1200 × 760px), all 11 Sunset steps at even 10% intervals (50 at 0%, 100 at 10%, … 950 at 100%). On load the glow rises once from below the bottom edge to rest in the bottom right corner, dim at first then brighter (`@property`, 10s). Faint noise veil keeps dark steps from banding. CSS only; reduced motion shows the finished sunrise. `site/assets/docs.css`, `index.html`.
+- **Colour page: new gradient "Sunset, 4 steps".** `linear-gradient(90deg, 50 0%, 200 20%, 800 80%, 950 100%)`, lighter alternative to Sky. Also in `design.md` gradient recipes. `site/foundations/colour.html`.
 - **Card variant Secondary renamed Panel (breaking).** `data-variant="secondary"` on `.card` becomes `data-variant="panel"`: named for role (region that groups content), not rank or fill, since in dark mode `--card` and `--muted` are same step. Buttons keep own Secondary. Updated `tokens/components.css`, `design.md` 7, Card page, Overview Explore cards.
 - **Docs: code blocks match Panel radius.** `.code-block` radius 12px to `--radius-xl` (14px). Layout page breakpoint snippet was bare inline `<code>`, now standard `.code-block`. `site/assets/docs.css`, `site/foundations/layout.html`.
 - **Colour page: gradient cards Panel.** No outline, `--muted` fill only, like Panel card. `site/assets/docs.css`.

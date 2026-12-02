@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hero · Patterns · Enviolo Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/docs-base.css">
+<link rel="stylesheet" href="../../tokens/components.css">
+<link rel="stylesheet" href="../assets/display.css">
+<link rel="stylesheet" href="../assets/docs.css">
+<script src="../assets/theme-init.js"></script>
+</head>
+<body data-page="patterns/hero">
+<main class="wrap" id="main">
+<div class="view" data-view="patterns/hero">
+  <div class="view-head">
+    <h1>Hero</h1>
+    <p class="lede">A dark brand backdrop with a glow that rises from the bottom corner, like a sunrise. One per page, for the moment that introduces the product.</p>
+  </div>
+
+  <div class="sunrise hero-demo" id="heroDemo">
+    <h3>Warm days, cool nights</h3>
+    <p>Text sits on the dark side. The glow rises once on load, then rests in the bottom right corner.</p>
+  </div>
+  <div class="hero-actions"><button class="btn" data-variant="outline" type="button" id="heroReplay">Replay sunrise</button></div>
+
+  <section aria-labelledby="h-usage">
+    <div class="section-head"><h2 id="h-usage">Usage</h2></div>
+    <h3 id="h-css">Add the CSS</h3>
+    <p class="small">Pure CSS, no JavaScript. It reads the Sunset ramp tokens from <code>tokens/tokens.css</code>.</p>
+    <pre class="code-block"><code>/* Host: give it its own radius, padding and white text. Content goes inside as normal children. */
+.sunrise{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(160deg,var(--brand-700) 0%,var(--brand-800) 35%,var(--brand-900) 70%,var(--brand-950) 100%)}
+@property --hero-x{syntax:&quot;&lt;percentage&gt;&quot;;inherits:false;initial-value:100%}
+@property --hero-y{syntax:&quot;&lt;percentage&gt;&quot;;inherits:false;initial-value:100%}
+.sunrise::before,.sunrise::after{content:&quot;&quot;;position:absolute;inset:0;z-index:0;pointer-events:none}
+.sunrise::before{
+  background:radial-gradient(ellipse min(1200px,170vw) min(760px,110vw) at var(--hero-x) var(--hero-y),var(--brand-50) 0%,var(--brand-100) 10%,var(--brand-200) 20%,var(--brand-300) 30%,var(--brand-400) 40%,var(--brand-500) 50%,var(--brand-600) 60%,var(--brand-700) 70%,var(--brand-800) 80%,var(--brand-900) 90%,var(--brand-950) 100%);
+  animation:hero-rise 10s cubic-bezier(.25,.6,.3,1) both}
+.sunrise::after{background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; width=&#x27;200&#x27; height=&#x27;200&#x27;%3E%3Cfilter id=&#x27;n&#x27;%3E%3CfeTurbulence type=&#x27;fractalNoise&#x27; baseFrequency=&#x27;.85&#x27; numOctaves=&#x27;2&#x27; stitchTiles=&#x27;stitch&#x27;/%3E%3CfeColorMatrix values=&#x27;0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0&#x27;/%3E%3C/filter%3E%3Crect width=&#x27;100%25&#x27; height=&#x27;100%25&#x27; filter=&#x27;url(%23n)&#x27;/%3E%3C/svg%3E&quot;);opacity:.07}
+@keyframes hero-rise{from{--hero-x:92%;--hero-y:170%;opacity:.25}to{--hero-x:100%;--hero-y:100%;opacity:1}}
+@media (prefers-reduced-motion:reduce){.sunrise::before{animation:none}}
+.sunrise &gt; *{position:relative;z-index:1}</code></pre>
+    <h3 id="h-html">Add your HTML</h3>
+    <p class="small">Put <code>sunrise</code> on the container, with your own radius and padding. Children sit above the effect automatically.</p>
+    <pre class="code-block"><code>&lt;section class=&quot;sunrise&quot; style=&quot;border-radius:var(--radius-xl);padding:56px 40px;color:#fff&quot;&gt;
+  &lt;h1&gt;Enviolo Design System&lt;/h1&gt;
+  &lt;p&gt;Tokens, components and rules.&lt;/p&gt;
+&lt;/section&gt;</code></pre>
+    <h3 id="h-how">How it is built</h3>
+    <ul class="impl-list">
+      <li><b>Gradient:</b> one wide ellipse (1200 × 760px) with all 11 Sunset steps at even 10% intervals, 50 at the glow to 950 at the far edge. Even spacing avoids visible bands where the step size changes.</li>
+      <li><b>Sunrise:</b> the glow centre starts below the bottom edge and rises to the bottom right corner over 10s, from 25% to full brightness. It plays once per page load.</li>
+      <li><b>Noise:</b> a faint white noise layer (7%) dithers the dark steps so they don't band in browsers that don't dither gradients.</li>
+      <li><b>Base:</b> a dark linear gradient (700 to 950) sits under the glow, so the card is never flat while the glow is dim.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="h-rules">
+    <div class="section-head"><h2 id="h-rules">Rules</h2></div>
+    <div class="rules">
+      <div class="rule"><h3>One per page</h3><p>It is a brand moment, like any brand gradient (design.md rule 7). Never on controls, cards or lists.</p></div>
+      <div class="rule"><h3>Text on the dark side</h3><p>White text only over the left and centre, where the ramp is Twilight or darker. Keep the title and subtitle away from the bottom right corner.</p></div>
+      <div class="rule"><h3>Check contrast on mobile</h3><p>On narrow screens the glow reaches under the text. Check the subtitle is still readable, and add a padding-top so text sits high, away from the glow.</p></div>
+      <div class="rule"><h3>Play once</h3><p>The sunrise runs on load only. Don't loop it or trigger it again on scroll.</p></div>
+      <div class="rule"><h3>Reduced motion shows the end state</h3><p>With <code>prefers-reduced-motion</code>, the glow sits at its resting place with no animation.</p></div>
+      <div class="rule"><h3>Decorative only</h3><p>The effect is drawn with pseudo-elements, so screen readers ignore it. Put the meaning in the text.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-support">
+    <div class="section-head"><h2 id="h-support">Browser support</h2></div>
+    <p class="small">The rise needs <code>@property</code>: Chrome 85+, Safari 16.4+, Firefox 128+. Older browsers fade the card in and the glow jumps to its resting place, then the page works as normal. Banding is checked in Chrome only. Safari and Firefox don't dither gradients, so the noise layer is what covers them there.</p>
+    <p class="small">We don't have this as a component in <code>tokens/components.css</code>. It lives in <code>site/assets/docs.css</code> until a product needs it. Gradient recipes are on <a href="../foundations/colour.html#c-grad">Foundations › Colour</a>.</p>
+  </section>
+</div>
+</main>
+<script src="../assets/display.js"></script>
+<script src="../assets/docs.js"></script>
+<script>
+(function(){var b=document.getElementById('heroReplay');if(!b)return;b.addEventListener('click',function(){var el=document.getElementById('heroDemo');el.replaceWith(el.cloneNode(true));});})();
+</script>
+</body>
+</html>

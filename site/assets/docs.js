@@ -25,7 +25,8 @@
       {path:'components/calendar.html',label:'Calendar',desc:'Single date, range, and month and year selector'},
       {path:'components/card.html',label:'Card',desc:'A bordered card or borderless panel with header, content and footer'}]},
     {key:'patterns',label:'Patterns',items:[
-      {path:'patterns/buttons.html',label:'Buttons',desc:'Choosing a variant, in-context examples, rules of thumb'}]}
+      {path:'patterns/buttons.html',label:'Buttons',desc:'Choosing a variant, in-context examples, rules of thumb'},
+      {path:'patterns/hero.html',label:'Hero',desc:'Sunrise backdrop for the page that introduces the product'}]}
   ];
   function pageKey(i){return i.path.replace(/\.html$/,'');}
   var CHEV='<svg class="ic nav-chev" data-icon="chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>';

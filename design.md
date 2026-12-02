@@ -135,8 +135,9 @@ Tokens: `--brand-50…950`. Names = labels only, no `--brand-coral`. Hex values:
 
 **Gradient recipes** (numbers = ramp steps)
 
-- **Organic hero** (preferred): `linear-gradient(160deg, 700, 800, 900, 950)` with Coral radial glow top-right, soft Ivory light at corner, Twilight pool bottom-left. Optional hub ring: conic 50 → 200 → 400 → 600.
+- **Organic hero** (preferred): `radial-gradient(ellipse 1200px 760px at 100% 100%, 50 0%, 100 10%, 200 20%, … 900 90%, 950 100%)`: all 11 steps at even 10% intervals, glow in bottom right corner, dark far side under text. Even spacing avoids visible bands where step spacing changes. Optional one-time sunrise on load: centre rises from below the bottom edge while opacity goes .25 to 1 (CSS `@property`, ~10s; static under `prefers-reduced-motion`). Faint noise overlay (~7% white) so dark steps don't band. Spec and CSS: docs site Patterns › Hero (`site/patterns/hero.html`).
 - **Sky**: `linear-gradient(180deg, 950, 900, 800, 700, 600, 500, 300, 200, 100, 50)`
+- **Sunset, 4 steps**: `linear-gradient(90deg, 50 0%, 200 20%, 800 80%, 950 100%)`. Light alternative to Sky.
 - **Sunset glow**: `linear-gradient(120deg, 50, 100, 200)` · **Dusk**: `linear-gradient(120deg, 200, 500, 700)` · **Night**: `linear-gradient(180deg, 800, 900, 950)`
 - **Volume** (hubs, spheres, product glow): `radial-gradient(circle at 34% 30%, 50, 100, 200, 300, 400, 600, 700, 800, 900)`
 

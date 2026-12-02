@@ -221,24 +221,29 @@ body.has-sidenav>.topnav{grid-column:1/-1}
 }
 
 /* ---------- Overview ---------- */
-.ov-hero{position:relative;overflow:hidden;border-radius:18px;padding:56px 40px 64px;color:#fff;min-height:380px;display:grid;align-content:end;
-  background:
-    radial-gradient(70% 80% at 88% 8%, rgba(237,155,133,.62), transparent 60%),
-    radial-gradient(40% 45% at 96% 0%, rgba(250,234,192,.35), transparent 70%),
-    radial-gradient(85% 90% at 6% 104%, rgba(103,76,78,.9), transparent 62%),
-    linear-gradient(160deg,var(--brand-700) 0%,var(--brand-800) 35%,var(--brand-900) 70%,var(--brand-950) 100%)}
-.ov-hero > *:not(.hub){position:relative}
-.ov-hero .hub{position:absolute;right:48px;top:44px;width:210px;height:210px;border-radius:50%;
-  background:conic-gradient(from 210deg,var(--brand-50),var(--brand-200),var(--brand-400),var(--brand-600),var(--brand-50));
-  -webkit-mask:radial-gradient(circle,transparent 46%,#000 47%,#000 62%,transparent 63%,transparent 70%,#000 71%);
-          mask:radial-gradient(circle,transparent 46%,#000 47%,#000 62%,transparent 63%,transparent 70%,#000 71%);opacity:.9}
-@media (max-width:880px){.ov-hero .hub{width:150px;height:150px;right:28px;top:28px}}
-@media (max-width:600px){.ov-hero .hub{width:96px;height:96px;right:18px;top:18px}}
+.sunrise{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(160deg,var(--brand-700) 0%,var(--brand-800) 35%,var(--brand-900) 70%,var(--brand-950) 100%)}
+/* Sunrise backdrop (Patterns › Hero): one radial gradient (Sky recipe, 50 at the glow centre to 950 at the far corner). On load the glow rises from below the bottom edge to rest in the bottom right corner, darker at first and brightening as it climbs, like a sunrise. A faint noise veil dithers the dark steps so they don't band. The resting state is the default, so reduced motion or a browser without @property shows the finished sunrise. */
+@property --hero-x{syntax:"<percentage>";inherits:false;initial-value:100%}
+@property --hero-y{syntax:"<percentage>";inherits:false;initial-value:100%}
+.sunrise::before,.sunrise::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none}
+.sunrise::before{
+  background:radial-gradient(ellipse min(1200px,170vw) min(760px,110vw) at var(--hero-x) var(--hero-y),var(--brand-50) 0%,var(--brand-100) 10%,var(--brand-200) 20%,var(--brand-300) 30%,var(--brand-400) 40%,var(--brand-500) 50%,var(--brand-600) 60%,var(--brand-700) 70%,var(--brand-800) 80%,var(--brand-900) 90%,var(--brand-950) 100%);
+  animation:hero-rise 10s cubic-bezier(.25,.6,.3,1) both}
+.sunrise::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.07}
+@keyframes hero-rise{from{--hero-x:92%;--hero-y:170%;opacity:.25}to{--hero-x:100%;--hero-y:100%;opacity:1}}
+@media (prefers-reduced-motion:reduce){.sunrise::before{animation:none}}
+.sunrise > *{position:relative;z-index:1}
+.ov-hero{border-radius:18px;padding:56px 40px 64px;color:#fff;min-height:380px;display:grid;align-content:end}
 .ov-hero h1{color:#fff;max-width:14ch}
 @media (min-width:55rem){.ov-hero h1{font-size:var(--text-5xl);line-height:var(--text-5xl--line-height)}}
 .ov-hero p{color:rgba(255,255,255,.78);max-width:52ch;font-size:var(--text-xl);line-height:var(--text-xl--line-height)}
 .ov-hero .meta{font-size:var(--text-sm);color:rgba(255,255,255,.6);margin-top:18px;line-height:var(--text-sm--line-height)}
 @media (max-width:600px){.ov-hero{padding:120px 22px 32px;border-radius:var(--radius-xl);min-height:0}}
+.hero-demo{border-radius:var(--radius-xl);padding:48px 40px;min-height:300px;display:grid;align-content:end;color:#fff;margin:0 0 20px}
+.hero-demo h3{color:#fff;margin:0;font-size:var(--text-3xl);line-height:var(--text-3xl--line-height);max-width:16ch}
+.hero-demo p{margin:10px 0 0;color:rgba(255,255,255,.78);max-width:46ch}
+@media (max-width:600px){.hero-demo{padding:96px 22px 28px;min-height:0}}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 24px}
 .arch{display:grid;gap:10px}
 .arch-tier{border:1px solid var(--border);border-radius:var(--radius-xl);padding:18px 20px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px;align-items:start}
 .arch-top{border-color:color-mix(in srgb,var(--ring) 55%,var(--border))}
@@ -303,6 +308,7 @@ body.has-sidenav>.topnav{grid-column:1/-1}
 .grad code{display:block;font-weight:var(--font-weight-normal);white-space:normal;line-height:1.5;padding:8px 10px;margin-top:6px}
 .grad .info .btn{justify-self:start;margin-top:8px}
 .g-sky{background:linear-gradient(180deg,var(--brand-950) 0%,var(--brand-900) 18%,var(--brand-800) 32%,var(--brand-700) 44%,var(--brand-600) 56%,var(--brand-500) 66%,var(--brand-300) 78%,var(--brand-200) 87%,var(--brand-100) 94%,var(--brand-50) 100%)}
+.g-sunset4{background:linear-gradient(90deg,var(--brand-50) 0%,var(--brand-200) 20%,var(--brand-800) 80%,var(--brand-950) 100%)}
 .g-glow{background:linear-gradient(120deg,var(--brand-50),var(--brand-100) 45%,var(--brand-200))}
 .g-dusk{background:linear-gradient(120deg,var(--brand-200),var(--brand-500) 55%,var(--brand-700))}
 .g-night{background:linear-gradient(180deg,var(--brand-800),var(--brand-900) 60%,var(--brand-950))}
