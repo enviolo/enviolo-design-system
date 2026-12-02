@@ -8,7 +8,7 @@ Planned work in [BACKLOG.md](BACKLOG.md).
 
 Released 2026-12-02.
 
-- **README links to the published docs site.** `README.md`.
+- **README links to the published docs site.** Also fixed empty changelog link in intro (now `docs/CHANGELOG.md`). `README.md`.
 
 ## v0.7.3
 

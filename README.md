@@ -15,7 +15,7 @@ It is a token-first system and doesn't ship its own component library. It layers
 - **[shadcn/ui](https://ui.shadcn.com/)** (Luma style) for React / Tailwind projects.
 - **Enviolo CSS** ([tokens/components.css](tokens/components.css)) for plain HTML / CSS / JS projects, built on the same tokens.
 
-See [docs/changelog.md]() and github tags for versions.
+See [docs/CHANGELOG.md](docs/CHANGELOG.md) and github tags for versions.
 
 ## Principles
 
