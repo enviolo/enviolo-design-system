@@ -4,9 +4,9 @@ What changed in repo, newest first: spec, tokens, docs site, sandboxes. Versions
 
 Planned work in [BACKLOG.md](BACKLOG.md).
 
-## v0.7
+## v0.7.2
 
-Draft, not released.
+Released 2026-12-02. Includes the v0.7 and v0.7.1 drafts, which were never tagged.
 
 - **design.md 3.1: ramp table for neutrals.** Dawn and Nocturne lightness per step (OKLCH L, %) in a Step 50…950 table like the brand ramp, above the token-role table.
 - **design.md 3: ramp before neutrals, status colours in tables.** 3.1 is now Enviolo colour ramp, 3.2 Neutrals (same order as docs Colour page); neutrals intro says they carry the interface. 3.3 Status colours: fill table (primitive, token, light and dark step, text on fill) and soft table (`--{status}-bg`, `--{status}-text`, `--destructive-hover`).
