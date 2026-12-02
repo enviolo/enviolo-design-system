@@ -2,6 +2,8 @@
 
 **Docs site:** [enviolo.github.io/enviolo-design-system](https://enviolo.github.io/enviolo-design-system/)
 
+[![The Enviolo Design System docs site: Overview page](docs/images/overview.png)](https://enviolo.github.io/enviolo-design-system/)
+
 Questions, feedback or updates: **Ricardo Pereira**, [ricardo.pereira@enviolo.com](mailto:ricardo.pereira@enviolo.com)
 
 ---
