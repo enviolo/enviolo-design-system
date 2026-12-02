@@ -6,7 +6,7 @@
 <title>Layout · Enviolo Design System</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700;800&family=Urbanist:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../tokens/tokens.css">
 <link rel="stylesheet" href="../assets/docs-base.css">
 <link rel="stylesheet" href="../../tokens/components.css">
@@ -23,8 +23,8 @@
   </div>
 
   <div class="bp-now" style="margin-top:32px" aria-live="polite">
-    <span class="small">You're viewing</span><b id="bpName">Desktop</b><span class="w" id="bpWidth"></span>
-    <div class="row"><button class="btn" data-variant="secondary" data-size="sm" type="button" id="overlayToggle" aria-pressed="false">Show grid overlay</button></div>
+    <span class="small">You're viewing</span><b id="bpName">Desktop</b><span class="w" id="bpWidth"></span><span class="small" id="bpSpec"></span>
+    <div class="row"><button class="btn" type="button" id="overlayToggle" aria-pressed="false">Show grid overlay</button></div>
   </div>
 
   <section aria-labelledby="l-bp" style="margin-top:24px">
@@ -40,11 +40,11 @@
       </table>
     </div>
     <p class="small" style="margin-top:14px">Tailwind's defaults are 640, 768 and 1024px. Enviolo uses content-driven breakpoints, set as custom tokens:</p>
-    <code style="display:block;padding:12px 14px;line-height:1.6;white-space:pre-wrap">@theme {
+    <pre class="code-block"><code>@theme {
   --breakpoint-sm: 37.5rem;   /* 600px, tablet */
   --breakpoint-md: 55rem;     /* 880px, desktop */
   --container-content: 67.5rem; /* 1080px */
-}</code>
+}</code></pre>
   </section>
 
   <section aria-labelledby="l-grid">

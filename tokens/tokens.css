@@ -2,11 +2,15 @@
    Enviolo Design System: tokens.css  (v0.6.2, draft)
    Framework-agnostic: works with Enviolo CSS (components.css, web) and shadcn/ui (React).
    Load BEFORE components.css, and AFTER Tailwind base styles if used. Dark mode = `.dark` on <html>.
-   Decided tokens only. Ramps still being explored live in explore.css, which products don't copy.
+   Decided tokens only.
    Layers: 1 primitives -> 2 semantic -> 3 Tailwind mapping.
    Light mode reads Dawn and dark mode reads Nocturne, written straight into the semantic tokens.
    Components only use layer 2 (semantic) tokens.
    ========================================================================== */
+
+/* Volte Rounded (product names): web font files in tokens/fonts/. Caveat (script) is loaded from Google Fonts. */
+@font-face{font-family:"Volte Rounded";src:url("fonts/volte-rounded-regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Volte Rounded";src:url("fonts/volte-rounded-semibold.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
 
 /* 1. Primitives ------------------------------------------------------------ */
 :root {
@@ -111,11 +115,9 @@
   --tracking-tight: -0.025em;   --tracking-tighter: -0.05em;
 }
 
-/* 2. Semantic tokens (shadcn names + Enviolo additions) --------------------
-   Optional per-mode overrides: --light-bg, --dark-bg, --light-accent,
-   --dark-accent, --light-ring, --dark-ring. Unset = default.            */
+/* 2. Semantic tokens (shadcn names + Enviolo additions) -------------------- */
 :root {
-  --background: var(--light-bg, #ffffff);
+  --background: #ffffff;
   --foreground: var(--dawn-950);
   --card: var(--background);
   --muted: var(--dawn-100);
@@ -125,13 +127,13 @@
   --primary-foreground: var(--dawn-50);
   --secondary: var(--dawn-100);
   --secondary-foreground: var(--dawn-900);
-  --accent: var(--light-accent, var(--dawn-100));
+  --accent: var(--dawn-100);
   --accent-foreground: var(--foreground);
   --card-foreground: var(--foreground);
   --popover: var(--background);
   --popover-foreground: var(--foreground);
   --input: var(--dawn-200);
-  --ring: var(--light-ring, var(--brand-300)); /* Copper, 3.1:1 on white */
+  --ring: var(--brand-300); /* Copper, 3.1:1 on white */
 
   --destructive: var(--red-600);  --destructive-foreground: #ffffff;
   --success: var(--green-600);    --success-foreground: #ffffff;
@@ -153,12 +155,14 @@
   --radius-xl: calc(var(--radius) + 4px); /* 14px, cards, menus, dialogs (shadcn's rounded-xl) */
   --radius-4xl: 2rem;        /* 32px, a full pill at control heights: buttons, inputs, chips (Luma, standard Tailwind scale) */
 
-  --font: "Source Sans 3", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Source Sans 3", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-product: "Volte Rounded", ui-rounded, "SF Pro Rounded", system-ui, sans-serif;      /* product names, set in semibold (600) */
+  --font-script: "Caveat", "Segoe Script", "Bradley Hand", cursive;                        /* boutique and heritage */
 }
 
 .dark {
-  --background: var(--dark-bg, var(--nocturne-950));
+  --background: var(--nocturne-950);
   --foreground: var(--nocturne-50);
   --card: var(--nocturne-900);
   --muted: var(--nocturne-900);
@@ -168,13 +172,13 @@
   --primary-foreground: var(--nocturne-900);
   --secondary: var(--nocturne-800);
   --secondary-foreground: var(--nocturne-50);
-  --accent: var(--dark-accent, var(--nocturne-800));
+  --accent: var(--nocturne-800);
   --accent-foreground: var(--foreground);
   --card-foreground: var(--foreground);
   --popover: var(--nocturne-900);
   --popover-foreground: var(--foreground);
   --input: var(--nocturne-800);
-  --ring: var(--dark-ring, var(--brand-200)); /* Coral, 9.0:1 on Neutral 950 */
+  --ring: var(--brand-200); /* Coral, 9.0:1 on Neutral 950 */
 
   --destructive: var(--red-500);
   --success: var(--green-400);    --success-foreground: var(--green-950);
@@ -220,11 +224,11 @@
   --color-info-bg: var(--info-bg);                --color-info-text: var(--info-text);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  --font-sans: var(--font);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
 }
 
 @theme {
-  --font-mono: "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --breakpoint-sm: 37.5rem;     /* 600px, tablet */
   --breakpoint-md: 55rem;       /* 880px, desktop */
   --container-content: 67.5rem; /* 1080px */

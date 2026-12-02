@@ -6,7 +6,7 @@
 <title>Buttons · Enviolo Design System</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700;800&family=Urbanist:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../tokens/tokens.css">
 <link rel="stylesheet" href="../assets/docs-base.css">
 <link rel="stylesheet" href="../../tokens/components.css">
@@ -116,9 +116,9 @@
     <div class="example"><div class="example-stage"><button class="btn" data-variant="outline" data-size="icon" aria-label="Open"><svg class="ic" data-icon="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></button></div><pre class="code-block"><code>&lt;button class=&quot;btn&quot; data-variant=&quot;outline&quot; data-size=&quot;icon&quot; aria-label=&quot;Open&quot;&gt;&lt;svg class=&quot;ic&quot; aria-hidden=&quot;true&quot;&gt;…&lt;/svg&gt;&lt;/button&gt;</code></pre></div>
     <h3 id="with-icon">With icon</h3>
     
-    <div class="example"><div class="example-stage"><button class="btn" data-variant="outline" data-size="sm"><svg class="ic" data-icon="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>New item</button><button class="btn" data-variant="outline" data-size="sm"><svg class="ic" data-icon="download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>Manual</button></div><pre class="code-block"><code>&lt;button class=&quot;btn&quot; data-variant=&quot;outline&quot; data-size=&quot;sm&quot;&gt;&lt;svg class=&quot;ic&quot; aria-hidden=&quot;true&quot;&gt;…&lt;/svg&gt;New item&lt;/button&gt;</code></pre></div>
+    <div class="example"><div class="example-stage"><button class="btn" data-variant="outline"><svg class="ic" data-icon="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>New item</button><button class="btn" data-variant="outline"><svg class="ic" data-icon="download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>Manual</button></div><pre class="code-block"><code>&lt;button class=&quot;btn&quot; data-variant=&quot;outline&quot;&gt;&lt;svg class=&quot;ic&quot; aria-hidden=&quot;true&quot;&gt;…&lt;/svg&gt;New item&lt;/button&gt;</code></pre></div>
     <h3 id="states">States</h3>
-    <p class="small">Hover is a solid fill from a token (default moves two ramp steps, the others one), focus uses the focus colour from the Display menu, disabled drops to 45% opacity. Focus is a solid 2px ring with a 2px offset, not shadcn's border plus 3px halo: Copper only clears 3:1 on white at full opacity, and a 50% halo would drop to about 1.7:1.</p>
+    <p class="small">Hover is a solid fill from a token (default moves two ramp steps, the others one), focus uses the brand focus colour (`--ring`), disabled drops to 45% opacity. Focus is a solid 2px ring with a 2px offset, not shadcn's border plus 3px halo: Copper only clears 3:1 on white at full opacity, and a 50% halo would drop to about 1.7:1.</p>
     <div class="table-wrap states">
       <table>
         <thead><tr><th><span style="position:absolute;left:-9999px">Type</span></th><th>Default</th><th>Hover</th><th>Focus</th><th>Disabled</th></tr></thead>

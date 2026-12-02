@@ -33,7 +33,7 @@ nohup python3 serve.py > serve.log 2>&1 &
 | Path | What it is |
 | ---- | ---------- |
 | [design.md](design.md) | Source of truth: rules, tokens, components, layout, accessibility. |
-| [tokens/](tokens/) | `tokens.css` (decided design tokens), `components.css` (plain-HTML components) and the `<enviolo-calendar>` web component. `explore.css` holds colour ramps still being explored; the docs site loads it, products don't. |
+| [tokens/](tokens/) | `tokens.css` (decided design tokens), `components.css` (plain-HTML components) and the `<enviolo-calendar>` web component. |
 | [index.html](index.html), [site/](site/) | Docs site. Overview is `index.html`; Foundations and Components pages are in `site/`. |
 | [docs/](docs/) | Project notes: backlog, changelog, research. |
 | [CLAUDE.md](CLAUDE.md) | Instructions for AI work on this repo itself. |
@@ -42,7 +42,7 @@ nohup python3 serve.py > serve.log 2>&1 &
 
 `design.md` has a hard-rules section for AI tools (§0), but a tool only follows it if told to read it.
 
-1. **Copy** `design.md` and `tokens/tokens.css` into your project. For plain HTML/CSS also copy `tokens/components.css`. React apps use shadcn/ui with `tokens.css` and don't need `components.css`.
+1. **Copy** `design.md` and `tokens/tokens.css` into your project, with the `tokens/fonts/` folder next to `tokens.css` (it holds Volte Rounded; without it that font falls back to the system rounded font). For plain HTML/CSS also copy `tokens/components.css`. React apps use shadcn/ui with `tokens.css` and don't need `components.css`.
 2. **Paste this** into your project's instructions file (`CLAUDE.md` for Claude Code; Cursor, Copilot and others have their own). Adjust paths if needed.
 
 ```md

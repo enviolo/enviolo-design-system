@@ -15,7 +15,7 @@
   --h:40px;
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
   height:var(--h);padding:0 18px;border-radius:var(--radius-4xl);
-  font:var(--font-weight-medium) var(--text-sm)/var(--text-sm--line-height) var(--font);white-space:nowrap;cursor:pointer;
+  font:var(--font-weight-medium) var(--text-sm)/var(--text-sm--line-height) var(--font-sans);white-space:nowrap;cursor:pointer;
   border:1px solid transparent;background:var(--primary);color:var(--primary-foreground);
   transition:background-color .15s,border-color .15s,color .15s,opacity .15s;text-decoration:none;
   --btn-hover:var(--primary-hover);
@@ -42,7 +42,7 @@
 .btn:where([data-size="sm"],[data-size="icon-sm"]) svg{width:16px;height:16px}
 
 /* input — same pill affordance as buttons */
-.input{height:40px;padding:0 18px;border-radius:var(--radius-4xl);border:1px solid var(--border);background:var(--background);color:var(--foreground);font:var(--font-weight-normal) var(--text-sm)/var(--text-sm--line-height) var(--font);min-width:0}
+.input{height:40px;padding:0 18px;border-radius:var(--radius-4xl);border:1px solid var(--border);background:var(--background);color:var(--foreground);font:var(--font-weight-normal) var(--text-sm)/var(--text-sm--line-height) var(--font-sans);min-width:0}
 .input::placeholder{color:var(--muted-foreground)}
 .input:focus-visible{outline:2px solid var(--ring);outline-offset:2px;border-color:transparent}
 .input-sm{height:32px;padding:0 14px}
@@ -68,8 +68,8 @@
 /* Optional parts, in Basecoat's structure and shadcn's vocabulary (a card without them renders as before):
    <div class="card"><header><h3 class="card-title">…</h3><p class="card-description">…</p><div class="card-action">…</div></header>
    <section>…</section><footer>…</footer></div>
-   data-variant="secondary" drops the border; data-size="sm" is denser. */
-.card:where([data-variant="secondary"]){border-color:transparent;background:var(--muted)}
+   data-variant="panel" drops the border; data-size="sm" is denser. */
+.card:where([data-variant="panel"]){border-color:transparent;background:var(--muted)}
 .card:where([data-size="sm"]){gap:12px;padding:16px}
 .card > header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:start}
 .card > header > *{grid-column:1}
@@ -107,7 +107,7 @@ enviolo-calendar .ec-nav svg{width:18px;height:18px}
 /* caption-layout="dropdown": month and year as pill selects, centred between previous and next */
 enviolo-calendar .ec-dropdowns{display:inline-flex;align-items:center;gap:4px}
 enviolo-calendar .ec-select{position:relative;display:inline-flex;align-items:center}
-enviolo-calendar .ec-select select{appearance:none;-webkit-appearance:none;height:36px;padding:0 28px 0 12px;border:0;border-radius:var(--radius-4xl);background:transparent;color:var(--foreground);font:var(--font-weight-semibold) var(--text-base)/var(--text-base--line-height) var(--font);cursor:pointer}
+enviolo-calendar .ec-select select{appearance:none;-webkit-appearance:none;height:36px;padding:0 28px 0 12px;border:0;border-radius:var(--radius-4xl);background:transparent;color:var(--foreground);font:var(--font-weight-semibold) var(--text-base)/var(--text-base--line-height) var(--font-sans);cursor:pointer}
 enviolo-calendar .ec-select select:hover{background-color:var(--accent)}
 enviolo-calendar .ec-select select:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
 enviolo-calendar .ec-select option{background:var(--popover);color:var(--popover-foreground);font-weight:var(--font-weight-normal)}

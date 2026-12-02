@@ -1,8 +1,11 @@
 /* Enviolo design system docs: shared shell and behaviour (nav, copy, page behaviour; the Display menu is display.js). Built from the former single-file site. */
 (function(){
   var root=document.documentElement;
-  /* The Display personalizer lives in display.js (loaded first); the docs pages read its state */
-  var D=window.EnvioloDisplay, state=D.state, isDark=D.isDark, STEPS=D.STEPS, RAMPS=D.RAMPS, RAMP_LABELS=D.RAMP_LABELS;
+  /* The Display personalizer lives in display.js (loaded first); the docs pages read its theme and icons */
+  var D=window.EnvioloDisplay, isDark=D.isDark;
+  /* Ramp values are read from the loaded tokens (tokens/tokens.css), so they live in one place */
+  var STEPS=[50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950], RAMP_LABELS={dawn:'Dawn',nocturne:'Nocturne'};
+  function ramp(name){var cs=getComputedStyle(root);return STEPS.map(function(st){return cs.getPropertyValue('--'+name+'-'+st).trim();});}
   /* ---------- Site shell: nav and toast are built here so every page stays small ---------- */
   var PAGE=document.body.dataset.page||'overview';
   /* The Overview is the repo's root index.html; every other page lives in site/<topic>/.
@@ -20,7 +23,7 @@
     {key:'components',label:'Components',items:[
       {path:'components/buttons.html',label:'Buttons',desc:'Variants, sizes, states and usage'},
       {path:'components/calendar.html',label:'Calendar',desc:'Single date, range, and month and year selector'},
-      {path:'components/card.html',label:'Card',desc:'A bordered or secondary surface with header, content and footer'}]},
+      {path:'components/card.html',label:'Card',desc:'A bordered card or borderless panel with header, content and footer'}]},
     {key:'patterns',label:'Patterns',items:[
       {path:'patterns/buttons.html',label:'Buttons',desc:'Choosing a variant, in-context examples, rules of thumb'}]}
   ];
@@ -201,7 +204,7 @@
   function renderDocs(){
     function row(id,titleId,key,mode){
       var el=document.getElementById(id); if(!el) return;
-      el.innerHTML=RAMPS[key].map(function(v,i){return '<button type="button" data-copy-color style="background:'+v+'" title="'+STEPS[i]+' · '+v+' · select to copy hex" aria-label="Copy '+RAMP_LABELS[key]+' '+STEPS[i]+' hex"></button>';}).join('');
+      el.innerHTML=ramp(key).map(function(v,i){return '<button type="button" data-copy-color style="background:'+v+'" title="'+STEPS[i]+' · '+v+' · select to copy hex" aria-label="Copy '+RAMP_LABELS[key]+' '+STEPS[i]+' hex"></button>';}).join('');
       document.getElementById(titleId).innerHTML=mode+' <small>'+RAMP_LABELS[key]+'</small>';
     }
     row('neutralLight','nl-title','dawn','Light mode');
@@ -210,10 +213,6 @@
     markNeutrals();
     markBrand();
     markTokens();
-    var fontNames={source:'Source Sans 3',urbanist:'Urbanist',plex:'IBM Plex Sans',system:'System font'};
-    var monoNames={system:'System mono',sourcecode:'Source Code Pro'};
-    document.querySelectorAll('[data-font-label]').forEach(function(el){el.textContent=fontNames[state.font];});
-    document.querySelectorAll('[data-mono-label]').forEach(function(el){el.textContent=monoNames[state.mono];});
   }
 
   D.onChange(renderDocs);
@@ -254,8 +253,8 @@
     writeClipboard(v,function(){showToast('Copied '+label);},function(){showToast('Copy failed');});
   });
 
-  var bpName=document.getElementById('bpName'), bpWidth=document.getElementById('bpWidth');
-  function bp(){if(!bpName) return; var w=window.innerWidth;bpName.textContent=w<600?'Mobile':(w<880?'Tablet':'Desktop');bpWidth.textContent=w+'px';}
+  var bpName=document.getElementById('bpName'), bpWidth=document.getElementById('bpWidth'), bpSpec=document.getElementById('bpSpec');
+  function bp(){if(!bpName) return; var w=window.innerWidth;var b=w<600?['Mobile',4,16,16]:(w<880?['Tablet',8,20,24]:['Desktop',12,24,24]);bpName.textContent=b[0];bpWidth.textContent=w+'px';bpSpec.textContent=b[1]+' columns · '+b[2]+'px gutter · '+b[3]+'px margin';}
   window.addEventListener('resize',bp); bp();
 
   var ovBtn=document.getElementById('overlayToggle'), ov=document.getElementById('gridOverlay');

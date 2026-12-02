@@ -1,47 +1,64 @@
 # Enviolo design system
 
-Note: [CLAUDE.md](CLAUDE.md) is for AI and Claude agents. Use [README.md](README.md) for human read.
+Note: [CLAUDE.md](CLAUDE.md) for AI and Claude agents. Use [README.md](README.md) for human read.
 
-This repo is the design system itself. `design.md` is the single source of the rules; don't restate them elsewhere, because copies drift. Other projects use the system by copying `design.md` and the token files (see "Use it in a project" in the README), so this file is only for developing it.
+Repo = design system itself. `design.md` = single source of rules; no restate elsewhere, copies drift. Other projects use system by copy `design.md` and token files (see "Use it in a project" in README), so this file only for developing it.
 
 ## What's where
 
-- `design.md`: rules and spec. `tokens/tokens.css`: decided tokens only. `tokens/explore.css`: colour ramps being explored. Nothing loads it now (the Display ramp picker is gone); products never copy it. Promote a ramp by moving it into `tokens.css`. `tokens/components.css`: web components, written as a base class plus attributes (`class="btn" data-variant="secondary" data-size="sm"`).
-- `docs/BACKLOG.md`: work still to do. Check it before starting something new, and update it when an item ships or a new one turns up. `docs/CHANGELOG.md`: what changed, newest first; add a line for every change that ships.
-- `index.html` (Overview) and `site/` (Foundations and Components pages, shared `assets/`): the docs site, the frontend. `docs/`: project notes (backlog, changelog, research), not served. `sandboxes/`: example apps built with the system, gitignored — local only, not part of the shipped repo.
+- `design.md`: rules and spec. `tokens/tokens.css`: decided tokens only. `tokens/components.css`: web components, written as base class plus attributes (`class="btn" data-variant="secondary" data-size="sm"`).
+- `docs/BACKLOG.md`: work still to do. Check before start something new; update when item ships or new one appears. `docs/CHANGELOG.md`: what changed, newest first; add line for every change that ships.
+- `index.html` (Overview) and `site/` (Foundations and Components pages, shared `assets/`): docs site, the frontend. `docs/`: project notes (backlog, changelog, research), not served. `sandboxes/`: example apps built with system, gitignored — local only, not part of shipped repo.
 
 
 
 ## Workflow
 
-- Work on `dev`. `main` holds released versions only. Merge to `main` and tag (`vX.Y.Z`) only when asked. Commit and push only when asked.
-- A version bump touches: the `design.md` header, `docs/CHANGELOG.md`, the header comments in `tokens/tokens.css` and `tokens/components.css`, the meta line in the root `index.html`, and the footer line in the dashboard sandbox.
-- Notion mirrors the backlog and changelog (hub page "Design system & AI"). When you add, finish or remove an item in `docs/BACKLOG.md`, do the same in the Notion "(DS) Backlog database" (short action-style Name, Status, current Sprint; Done tasks get Due set to the day they were done, so the burn-up chart tracks them). When a version is released, add it to the Notion "Change logs" database (Product: Design system & AI; `[key release]` prefix for minor versions). Notion details are in the user's memory.
-- Old versions are not archived in folders: read them from their git tag (`git show v0.2:design.md`).
+- Work on `dev`. `main` hold released versions only. Merge to `main` and tag (`vX.Y.Z`) only when asked. Commit and push only when asked. `release` in chat = asked for all of it (see Release).
+- Version bump touch: `design.md` header, `docs/CHANGELOG.md`, header comments in `tokens/tokens.css` and `tokens/components.css`, meta line in root `index.html`, footer line in dashboard sandbox.
+- **Version lines track `dev`, not `main`.** Two places show current version, always at development level (`main` holds the released one): meta line in root `index.html` (`v0.7 (draft) · Updated December 2026`) and `Version:` line in `design.md` header (`v0.7 (draft), December 2026`). Update both when draft starts, draft gets new changelog entry in new month, or release ships: `vX.Y (draft)` while unreleased, `vX.Y` once released, plus current month and year. Other version-bump files (token header comments, dashboard footer) wait for release.
+- Notion mirror backlog and changelog (hub page "Design system & AI"). Add, finish or remove item in `docs/BACKLOG.md` → do same in Notion "(DS) Backlog database" (short action-style Name, Status, current Sprint; Done tasks get Due set to day done, so burn-up chart track them). Version released → add to Notion "Change logs" database (Product: Design system & AI; `[key release]` prefix for minor versions). Notion details in user's memory.
+- **Keep `.md` files caveman-compressed, except `README.md`** (human read). Applies to `CLAUDE.md`, `design.md`, `docs/` files. Write new or edited text in caveman style (no articles, filler, hedging; fragments OK; code, paths, tokens, versions exact). Big edits: run `/caveman:compress <file>`, then delete `<file>.original.md` it leaves.
+- Old versions not archived in folders: read from git tag (`git show v0.2:design.md`).
 
+
+
+## Release
+
+User types `release` in chat = explicit ask for every step below (merge, tag, push). No extra confirm. Stop and ask only if: tree has unexpected changes, `main` not fast-forwardable, version unclear, or a step fails.
+
+1. **Check.** On `dev`. `git status`: only `versions/` may stay untracked. Commit leftover work first as `vX.Y (draft): summary`.
+2. **Pick version.** Take from top `docs/CHANGELOG.md` heading (draft). Minor bump if file paths, structure or token names change (breaking); patch for content-only. Heading wrong → ask.
+3. **Bump on `dev`.** `docs/CHANGELOG.md`: "Draft, not released." → "Released YYYY-MM-DD." `design.md` `Version:` line → `vX.Y, Month YYYY`. Root `index.html` meta line → `vX.Y · Updated Month YYYY`. Header comments in `tokens/tokens.css` and `tokens/components.css` → `(vX.Y)`, drop "draft". Dashboard sandbox footer (`sandboxes/html-dashboard/index.html`, local) → `design.md vX.Y`. Move done items in `docs/BACKLOG.md` to ticked.
+4. **Commit on `dev`.** Message `vX.Y: short summary`.
+5. **Merge.** `git checkout main`, `git merge --ff-only dev`. Not fast-forward → stop, report.
+6. **Tag on `main`.** Annotated, no spaces or prefix: `git tag -a vX.Y -m "design.md vX.Y: short summary"` (summary = key changes, same style as old tags: `git tag -n1`).
+7. **Push.** `git push origin main dev vX.Y`. Never amend or retag after push.
+8. **Back to `dev`.** `git checkout dev`. Next draft starts on first new change: new `## vX.Y+` heading with "Draft, not released.", version lines → `(draft)` (see Version lines rule).
+9. **Notion.** Add release to "Change logs" database (Product: Design system & AI; name `[key release] vX.Y - short list` for minor, no prefix for patch). Sync backlog items done since last release (Status Done, Due = day done). Details in user's memory.
+10. **Report** in 2-3 lines: tag, commit hash, what pushed, Notion done.
 
 
 ## Tokens
 
 - Components use semantic tokens only; never hard-code colours.
-- The docs site loads `tokens/tokens.css` and `tokens/explore.css` directly (no copy), so a token change is made once.  Semantic tokens point straight at the Dawn (light) and Nocturne (dark) steps.
+- Docs site load `tokens/tokens.css` directly (no copy), so token change made once. Semantic tokens point straight at Dawn (light) and Nocturne (dark) steps.
 
 
 
 ## Adding a web component
 
-- Basecoat is a reference, not a dependency. Start from its markup and CSS, then port it into `components.css` with tokens only, in the shadcn vocabulary, and check it in light and dark with any neutral ramp.
-- States follow one rule: a solid fill from a token (design.md 7.1), never an opacity change or a computed colour mix.
-- Watch for colour mixes in polar spaces (oklch, lch, hsl): Basecoat's secondary hover mixes in OKLCH and turns brown in dark mode, so don't copy that recipe.
+- Basecoat = reference, not dependency. Start from its markup and CSS, then port into `components.css` with tokens only, in shadcn vocabulary, check in light and dark with any neutral ramp.
+- States follow one rule: solid fill from token (design.md 7.1), never opacity change or computed colour mix.
+- Watch colour mixes in polar spaces (oklch, lch, hsl): Basecoat secondary hover mix in OKLCH and turn brown in dark mode, so don't copy that recipe.
 
 
 
 ## Docs site
 
-- One HTML file per page, no build step. New page: create the file under `site/<topic>/`, copy the `<head>` and script tags from an existing page there, set `data-page` on `<body>`, and add an entry to `TOPICS` in `site/assets/docs.js`. The nav, sidebar and topic index grid are built from that list (`data-topic-grid` on a topic's `index.html`).
-- The right-hand "On this page" TOC is built automatically in `docs.js` from each page's `section > .section-head > h2` (level 2) and `section > h3` or a nested `section section > .section-head > h3` (level 3, shown as a child); ids are generated if missing. Keep headings in that structure and the TOC needs no upkeep. It hides below 1280px and on topic index pages.
-- A component page follows Basecoat's order (reference: `site/components/buttons.html`): a preview, then **Usage** (Include CSS, Add your HTML, Variants, Sizes, React, Accessibility), then **Examples** (one rendered stage plus its code per variant, then States). Guidance on when to pick a variant goes on a Patterns page (`site/patterns/`), not the component page. Where we lack something shadcn or Basecoat has, say so in one line instead of inventing it.
-- The Display personalizer (theme, font, icons, code font) is shared: `site/assets/display.js` and `display.css`. A sandbox adds it with `theme-init.js` in the head, `display.css` after `components.css`, and `display.js` before its own script; set `window.EnvioloDisplayConfig = { hide: ["icons", "mono"] }` first to drop groups that don't apply. Sandboxes use the `.dark` class (tokens.css); the docs site also sets `data-theme`, and `display.js` sets both.
-- To view it, run `python3 serve.py` from the **repo root**: it serves on `http://localhost:8765/` and opens the browser. Serving only the site folder breaks it, because pages load `tokens/components.css` from outside.
-- IDE-embedded browsers (Cursor) don't follow `file://` links between pages, so use localhost there. Check `lsof -i :8765` before starting, run the server in the background, and stop it when done.
-
+- One HTML file per page, no build step. New page: create file under `site/<topic>/`, copy `<head>` and script tags from existing page there, set `data-page` on `<body>`, add entry to `TOPICS` in `site/assets/docs.js`. Nav, sidebar and topic index grid built from that list (`data-topic-grid` on topic's `index.html`).
+- Right-hand "On this page" TOC built automatically in `docs.js` from each page's `section > .section-head > h2` (level 2) and `section > h3` or nested `section section > .section-head > h3` (level 3, shown as child); ids generated if missing. Keep headings in that structure, TOC need no upkeep. Hides below 1280px and on topic index pages.
+- Component page follow Basecoat's order (reference: `site/components/buttons.html`): preview, then **Usage** (Include CSS, Add your HTML, Variants, Sizes, React, Accessibility), then **Examples** (one rendered stage plus its code per variant, then States). Guidance on when to pick variant go on Patterns page (`site/patterns/`), not component page. Where we lack something shadcn or Basecoat has, say so in one line, don't invent.
+- Display personalizer (theme only) shared: `site/assets/display.js` and `display.css`. Sandbox adds it with `theme-init.js` in head, `display.css` after `components.css`, `display.js` before own script (no config needed). Sandboxes use `.dark` class (tokens.css); docs site also sets `data-theme`, and `display.js` sets both.
+- To view, run `python3 serve.py` from **repo root**: serves on `http://localhost:8765/` and opens browser. Serving only site folder breaks it, pages load `tokens/components.css` from outside.
+- IDE-embedded browsers (Cursor) don't follow `file://` links between pages, so use localhost there. Check `lsof -i :8765` before start, run server in background, stop when done.

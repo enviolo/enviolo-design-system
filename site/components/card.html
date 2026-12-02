@@ -6,7 +6,7 @@
 <title>Card · Enviolo Design System</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700;800&family=Urbanist:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../tokens/tokens.css">
 <link rel="stylesheet" href="../assets/docs-base.css">
 <link rel="stylesheet" href="../../tokens/components.css">
@@ -91,11 +91,11 @@
         <thead><tr><th>Variant</th><th>Enviolo CSS</th><th>What it is</th></tr></thead>
         <tbody>
           <tr><td>Default</td><td><code>class="card"</code></td><td>The <code>--card</code> surface (white in light mode, a step lifted in dark mode) with a 1px <code>--border</code></td></tr>
-          <tr><td>Secondary</td><td><code>data-variant="secondary"</code></td><td>A subtle <code>--muted</code> fill with no border, for grouped or linked content</td></tr>
+          <tr><td>Panel</td><td><code>data-variant="panel"</code></td><td>A subtle <code>--muted</code> fill with no border, for grouped or linked content</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="small">Secondary is an Enviolo variant. shadcn/ui and Basecoat have none.</p>
+    <p class="small">Panel is an Enviolo variant. shadcn/ui and Basecoat have none.</p>
 
     <h3>Sizes</h3>
     <div class="table-wrap">
@@ -125,7 +125,7 @@
     &lt;Button size=&quot;sm&quot;&gt;Install&lt;/Button&gt;
   &lt;/CardFooter&gt;
 &lt;/Card&gt;</code></pre>
-    <p class="small">To get the Secondary look in React, remove the border and add the fill with classes on <code>Card</code> (<code>border-transparent bg-muted</code>).</p>
+    <p class="small">To get the Panel look in React, remove the border and add the fill with classes on <code>Card</code> (<code>border-transparent bg-muted</code>).</p>
 
     <h3>Accessibility</h3>
     <ul class="impl-list">
@@ -199,9 +199,9 @@
   &lt;/footer&gt;
 &lt;/div&gt;</code></pre></div>
 
-    <h3 id="secondary">Secondary</h3>
-    <p class="small">Use <code>data-variant="secondary"</code> for a card with no outline.</p>
-    <div class="example"><div class="example-stage"><div style="width:100%;max-width:380px"><div class="card" data-variant="secondary">
+    <h3 id="panel">Panel</h3>
+    <p class="small">Use <code>data-variant="panel"</code> for a card with no outline.</p>
+    <div class="example"><div class="example-stage"><div style="width:100%;max-width:380px"><div class="card" data-variant="panel">
   <header>
     <h3 class="card-title">Hub firmware</h3>
     <p class="card-description">Version 2.4 is ready to install.</p>
@@ -214,7 +214,7 @@
     <button type="button" class="btn" data-variant="outline" data-size="sm">Later</button>
     <button type="button" class="btn" data-size="sm">Install</button>
   </footer>
-</div></div></div><pre class="code-block"><code>&lt;div class=&quot;card&quot; data-variant=&quot;secondary&quot;&gt;
+</div></div></div><pre class="code-block"><code>&lt;div class=&quot;card&quot; data-variant=&quot;panel&quot;&gt;
   &lt;header&gt;
     &lt;h3 class=&quot;card-title&quot;&gt;Hub firmware&lt;/h3&gt;
     &lt;p class=&quot;card-description&quot;&gt;Version 2.4 is ready to install.&lt;/p&gt;

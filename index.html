@@ -6,7 +6,7 @@
 <title>Enviolo Design System</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700;800&family=Urbanist:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="tokens/tokens.css">
 <link rel="stylesheet" href="site/assets/docs-base.css">
 <link rel="stylesheet" href="tokens/components.css">
@@ -21,13 +21,13 @@
     <div class="hub" aria-hidden="true"></div>
     <h1 id="ov-title">Enviolo Design System</h1>
     <p>Tokens, components and rules for web, app and AI-assisted development. Built on shadcn/ui conventions and shaped by Enviolo: warm days, cool nights, sharp &amp; smooth.</p>
-    <p class="meta">v0.6.2 · Updated December 2026</p>
+    <p class="meta">v0.7 (draft) · Updated December 2026</p>
   </section>
 
   <section aria-labelledby="ov-explore">
     <div class="section-head"><h2 id="ov-explore">Explore</h2></div>
     <div class="explore">
-      <article class="card" data-variant="secondary">
+      <article class="card" data-variant="panel">
         <header>
           <h3 class="card-title">Foundations</h3>
           <p class="card-description">The Enviolo colour ramp, gradients, neutrals and typography, plus grid, breakpoints, spacing and radius.</p>
@@ -35,7 +35,7 @@
         </header>
         <section><div class="row"><a class="btn" data-variant="outline" data-size="sm" href="site/foundations/colour.html">Colour</a><a class="btn" data-variant="outline" data-size="sm" href="site/foundations/typography.html">Typography</a><a class="btn" data-variant="outline" data-size="sm" href="site/foundations/layout.html">Layout</a></div></section>
       </article>
-      <article class="card" data-variant="secondary">
+      <article class="card" data-variant="panel">
         <header>
           <h3 class="card-title">Components</h3>
           <p class="card-description">Buttons and the calendar. Each component documents its variants, sizes and states, with the code to use it.</p>
@@ -43,7 +43,7 @@
         </header>
         <section><div class="row"><a class="btn" data-variant="outline" data-size="sm" href="site/components/buttons.html">Buttons</a><a class="btn" data-variant="outline" data-size="sm" href="site/components/calendar.html">Calendar</a></div></section>
       </article>
-      <article class="card" data-variant="secondary">
+      <article class="card" data-variant="panel">
         <header>
           <h3 class="card-title">Patterns</h3>
           <p class="card-description">How components combine on real screens: which button to pick, with in-context examples and rules of thumb.</p>
@@ -65,14 +65,14 @@
   </section>
 
   <section aria-labelledby="ov-defaults">
-    <div class="section-head"><h2 id="ov-defaults">Default setup</h2><p class="small">Theme, fonts and icons can be changed from the Display menu.</p></div>
+    <div class="section-head"><h2 id="ov-defaults">Default setup</h2><p class="small">Theme can be changed from the Display menu.</p></div>
     <dl class="defaults">
       <div><dt>Font</dt><dd>Source Sans 3</dd></div>
       <div><dt>Code font</dt><dd>Source Code Pro</dd></div>
-      <div><dt>Icons</dt><dd>Tabler</dd></div>
-      <div><dt>Colours</dt><dd>Sunset<span class="badge">brand</span></dd></div>
-      <div><dt>Neutrals</dt><dd><span class="pair">Dawn<span class="badge">light</span></span> <span class="pair">Nocturne<span class="badge">dark</span></span></dd></div>
-      <div><dt>Theme</dt><dd>Match system</dd></div>
+      <div><dt>Icons</dt><dd>Tabler<span class="icons-sample"><svg class="ic" data-icon="bike" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><svg class="ic" data-icon="settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><svg class="ic" data-icon="helmet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></span></dd></div>
+      <div><dt>Colours</dt><dd><span class="pair">Sunset<span class="badge">brand</span><span class="mini-ramp" aria-hidden="true"><i style="background:var(--brand-50)"></i><i style="background:var(--brand-100)"></i><i style="background:var(--brand-200)"></i><i style="background:var(--brand-300)"></i><i style="background:var(--brand-400)"></i><i style="background:var(--brand-500)"></i><i style="background:var(--brand-600)"></i><i style="background:var(--brand-700)"></i><i style="background:var(--brand-800)"></i><i style="background:var(--brand-900)"></i><i style="background:var(--brand-950)"></i></span></span></dd></div>
+      <div><dt>Neutrals</dt><dd><span class="pair">Dawn<span class="badge">light</span><span class="mini-ramp" aria-hidden="true"><i style="background:var(--dawn-50)"></i><i style="background:var(--dawn-100)"></i><i style="background:var(--dawn-200)"></i><i style="background:var(--dawn-300)"></i><i style="background:var(--dawn-400)"></i><i style="background:var(--dawn-500)"></i><i style="background:var(--dawn-600)"></i><i style="background:var(--dawn-700)"></i><i style="background:var(--dawn-800)"></i><i style="background:var(--dawn-900)"></i><i style="background:var(--dawn-950)"></i></span></span> <span class="pair">Nocturne<span class="badge">dark</span><span class="mini-ramp" aria-hidden="true"><i style="background:var(--nocturne-50)"></i><i style="background:var(--nocturne-100)"></i><i style="background:var(--nocturne-200)"></i><i style="background:var(--nocturne-300)"></i><i style="background:var(--nocturne-400)"></i><i style="background:var(--nocturne-500)"></i><i style="background:var(--nocturne-600)"></i><i style="background:var(--nocturne-700)"></i><i style="background:var(--nocturne-800)"></i><i style="background:var(--nocturne-900)"></i><i style="background:var(--nocturne-950)"></i></span></span></dd></div>
+      <div><dt>Theme</dt><dd>Match system<span class="mini-ramp ramp-light" aria-hidden="true"><i style="background:var(--dawn-50)"></i><i style="background:var(--dawn-100)"></i><i style="background:var(--dawn-200)"></i><i style="background:var(--dawn-300)"></i><i style="background:var(--dawn-400)"></i><i style="background:var(--dawn-500)"></i><i style="background:var(--dawn-600)"></i><i style="background:var(--dawn-700)"></i><i style="background:var(--dawn-800)"></i><i style="background:var(--dawn-900)"></i><i style="background:var(--dawn-950)"></i></span><span class="mini-ramp ramp-dark" aria-hidden="true"><i style="background:var(--nocturne-50)"></i><i style="background:var(--nocturne-100)"></i><i style="background:var(--nocturne-200)"></i><i style="background:var(--nocturne-300)"></i><i style="background:var(--nocturne-400)"></i><i style="background:var(--nocturne-500)"></i><i style="background:var(--nocturne-600)"></i><i style="background:var(--nocturne-700)"></i><i style="background:var(--nocturne-800)"></i><i style="background:var(--nocturne-900)"></i><i style="background:var(--nocturne-950)"></i></span></dd></div>
     </dl>
   </section>
 

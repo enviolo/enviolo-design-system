@@ -6,7 +6,7 @@
 <title>Typography · Enviolo Design System</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700;800&family=Urbanist:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../tokens/tokens.css">
 <link rel="stylesheet" href="../assets/docs-base.css">
 <link rel="stylesheet" href="../../tokens/components.css">
@@ -19,14 +19,16 @@
 <div class="view" data-view="foundations/typography">
   <div class="view-head">
     <h1>Typography</h1>
-    <p class="lede">One sans family for everything people read, one mono for code and token names. Both come from Adobe's Source family, so they share proportions.</p>
+    <p class="lede">One sans family for everything people read, one mono for code and token names. Both come from Adobe's Source family, so they share proportions. Two secondary fonts add character in small doses: Volte Rounded for product names, Caveat for boutique and heritage moments.</p>
   </div>
 
   <section aria-labelledby="t-fam" style="margin-top:40px">
     <div class="section-head"><h2 id="t-fam">Families</h2></div>
     <div class="families">
-      <div class="family"><span class="small">Interface and content</span><h3 data-font-label>Source Sans 3</h3><div class="big">Aa</div><div class="abc">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 € % Nm</div><button class="btn" data-variant="outline" data-size="sm" type="button" data-copy-font="--font" data-copy-label="font stack" style="justify-self:start;margin-top:8px;font-family:var(--font)">Copy font-family</button></div>
-      <div class="family" style="font-family:var(--font-mono)"><span class="small" style="font-family:var(--font)">Code and tokens</span><h3 data-mono-label style="font-family:var(--font)">Source Code Pro</h3><div class="big" style="font-weight:var(--font-weight-medium)">Aa</div><div class="abc">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 {} [] =&gt;</div><button class="btn" data-variant="outline" data-size="sm" type="button" data-copy-font="--font-mono" data-copy-label="font stack" style="justify-self:start;margin-top:8px;font-family:var(--font)">Copy font-family</button></div>
+      <div class="family"><span class="small">Interface and content</span><h3>Source Sans 3</h3><div class="big">Aa</div><div class="abc">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 € % Nm</div><button class="btn" data-variant="outline" data-size="sm" type="button" data-copy-font="--font-sans" data-copy-label="font stack" style="justify-self:start;margin-top:8px;font-family:var(--font-sans)">Copy font-family</button></div>
+      <div class="family" style="font-family:var(--font-mono)"><span class="small" style="font-family:var(--font-sans)">Code and tokens</span><h3 style="font-family:var(--font-sans)">Source Code Pro</h3><div class="big" style="font-weight:var(--font-weight-medium)">Aa</div><div class="abc">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 {} [] =&gt;</div><button class="btn" data-variant="outline" data-size="sm" type="button" data-copy-font="--font-mono" data-copy-label="font stack" style="justify-self:start;margin-top:8px;font-family:var(--font-sans)">Copy font-family</button></div>
+      <div class="family family-alt" style="font-family:var(--font-product)"><span class="small" style="font-family:var(--font-sans)">Product names</span><h3 style="font-family:var(--font-sans)">Volte Rounded</h3><div class="big" style="font-weight:600">Aa</div><div class="abc">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 Enviolo City</div><button class="btn" data-variant="outline" data-size="sm" type="button" data-copy-font="--font-product" data-copy-label="font stack" style="justify-self:start;margin-top:8px;font-family:var(--font-sans)">Copy font-family</button></div>
+      <div class="family family-alt" style="font-family:var(--font-script)"><span class="small" style="font-family:var(--font-sans)">Boutique and heritage</span><h3 style="font-family:var(--font-sans)">Caveat</h3><div class="big" style="font-weight:600">Aa</div><div class="abc">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 Handmade, with care</div><button class="btn" data-variant="outline" data-size="sm" type="button" data-copy-font="--font-script" data-copy-label="font stack" style="justify-self:start;margin-top:8px;font-family:var(--font-sans)">Copy font-family</button></div>
     </div>
   </section>
 
