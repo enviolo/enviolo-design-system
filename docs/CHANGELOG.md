@@ -4,6 +4,12 @@ What changed in repo, newest first: spec, tokens, docs site, sandboxes. Versions
 
 Planned work in [BACKLOG.md](BACKLOG.md).
 
+## v0.7.4
+
+Draft, not released.
+
+- **README links to the published docs site.** `README.md`.
+
 ## v0.7.3
 
 Released 2026-12-02.

@@ -1,6 +1,12 @@
 # Enviolo Design System
 
+**Docs site:** [enviolo.github.io/enviolo-design-system](https://enviolo.github.io/enviolo-design-system/)
+
 Questions, feedback or updates: **Ricardo Pereira**, [ricardo.pereira@enviolo.com](mailto:ricardo.pereira@enviolo.com)
+
+---
+
+## About
 
 The design language behind Enviolo's digital products: brand colours, neutral ramps, typography, components and the rules for applying them in light and dark mode.
 
