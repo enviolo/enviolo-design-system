@@ -70,6 +70,8 @@
    <section>…</section><footer>…</footer></div>
    data-variant="panel" drops the border; data-size="sm" is denser. */
 .card:where([data-variant="panel"]){border-color:transparent;background:var(--muted)}
+/* Outline buttons on a Panel surface (anything with data-variant="panel") get a solid --background fill, so they read as buttons on the --muted fill. Hover keeps --accent from the button rule. */
+[data-variant="panel"] .btn:where([data-variant="outline"]){background:var(--background)}
 .card:where([data-size="sm"]){gap:12px;padding:16px}
 .card > header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:start}
 .card > header > *{grid-column:1}

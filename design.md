@@ -105,7 +105,15 @@ Names = contract.
 Enviolo's own ramps (OKLCH), 11 steps each, lightness stepping gradually (Dawn ends on Midnight at 950): **Dawn** (light), **Nocturne** (dark). Reference `var(--dawn-*)` and `var(--nocturne-*)`, never values (rule 2).
 
 - Warm days, cool nights: light mode warm (Dawn), dark mode cool (Nocturne). Split deliberate.
-- Ramps have no per-step names (unlike brand ramp), so table shows which semantic tokens read each step. Light reads Dawn, dark reads Nocturne; dash = no token uses step.
+- Ramps have no per-step names (unlike brand ramp). First table = lightness per step (OKLCH L, %); second shows which semantic tokens read each step. Light reads Dawn, dark reads Nocturne; dash = no token uses step.
+
+| Step | 50 | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900 | 950 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Dawn (light) | 98.6 | 96 | 92 | 84 | 70 | 54.7 | 45.2 | 37.7 | 31.5 | 26.3 | 21.8 (Midnight) |
+| Nocturne (dark) | 98.7 | 96.3 | 92.5 | 87.2 | 72.3 | 56 | 45 | 37.8 | 27.5 | 21.8 (Midnight) | 14.9 (Pearl Black) |
+
+Tokens: `--dawn-50…950`, `--nocturne-50…950`. Values: `tokens/tokens.css`.
+
 
 | Step | Dawn (light) | Nocturne (dark) |
 |---|---|---|
@@ -319,15 +327,15 @@ Tailwind: `--breakpoint-sm: 37.5rem` (600px), `--breakpoint-md: 55rem` (880px), 
 
 - **Structure** (Basecoat's, in shadcn's vocabulary): `<div class="card">` with optional `<header>` (`.card-title`, `.card-description`, and `.card-action` top right, a link button), `<section>` for content, optional `<footer>`. shadcn/ui: `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardAction`, `CardContent`, `CardFooter`. Card with only title and description still works.
 - **Look:** `--card` surface (white in light mode, so no visible fill; lifted a step in dark mode), 1px `--border`, `--radius-xl` (14px), 22px padding, 16px between parts. `data-size="sm"` = 16px padding, 12px between parts.
-- **Variants:** default, and **Panel** (`data-variant="panel"`): subtle `--muted` fill, no border, for grouped or linked content. Subtle fill for specific situations; default card has none. Panel has no shadcn/ui or Basecoat equivalent.
+- **Variants:** default, and **Panel** (`data-variant="panel"`): subtle `--muted` fill, no border, for grouped or linked content. Subtle fill for specific situations; default card has none. Outline button on Panel gets solid `--background` fill (hover `--accent`), so it reads as button on muted fill. Panel has no shadcn/ui or Basecoat equivalent.
 - **Actions:** footer actions right-aligned, primary last. Use outline buttons on card (7.1). Card isn't interactive itself: to link whole card, make title the one link, stretch over card.
 
 ---
 
 ## 8. Icons
 
-- **Tabler** (outline) = icon set. Stroke 2, round caps and joins, 24px viewBox, `currentColor`.
-- Reference icons by semantic name (`share`, `trash`, `download`, `search`, `plus`, `calendar`, `copy`, `filter`, `x`, `settings`, `sliders`, `more`, `check`, `chevron-*`, `sun`, `moon`, `info`, `menu`, `github`), never by set.
+- **Tabler** (outline, MIT, source `github.com/tabler/tabler-icons`) = icon set. Stroke 2, round caps and joins, 24px viewBox, `currentColor`. Library, sizes, usage: docs site Foundations › Icons (`site/foundations/icons.html`).
+- Reference icons by semantic name (`share`, `trash`, `download`, `search`, `plus`, `edit`, `settings`, `warning`, `success`, `error`, …), never by set. Full list: Foundations › Icons (66 icons, `ICONS` table in `site/assets/display.js`).
 - Decorative icons get `aria-hidden="true"`; icon-only buttons get `aria-label` (and `title`).
 - No arrow glyphs appended to button text.
 

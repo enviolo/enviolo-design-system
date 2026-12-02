@@ -18,8 +18,9 @@
   var TOPICS=[
     {key:'foundations',label:'Foundations',items:[
       {path:'foundations/colour.html',label:'Colour',desc:'Brand ramp, gradients, brand neutrals, status'},
-      {path:'foundations/typography.html',label:'Typography',desc:'Families, roles, scale, weights, rules'},
-      {path:'foundations/layout.html',label:'Layout',desc:'Grid, breakpoints, spacing, radius'}]},
+      {path:'foundations/icons.html',label:'Icons',desc:'Tabler set, semantic names, sizes, rules'},
+      {path:'foundations/layout.html',label:'Layout',desc:'Grid, breakpoints, spacing, radius'},
+      {path:'foundations/typography.html',label:'Typography',desc:'Families, roles, scale, weights, rules'}]},
     {key:'components',label:'Components',items:[
       {path:'components/buttons.html',label:'Buttons',desc:'Variants, sizes, states and usage'},
       {path:'components/calendar.html',label:'Calendar',desc:'Single date, range, and month and year selector'},
