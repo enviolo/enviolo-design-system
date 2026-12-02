@@ -4,6 +4,12 @@ What changed in repo, newest first: spec, tokens, docs site, sandboxes. Versions
 
 Planned work in [BACKLOG.md](BACKLOG.md).
 
+## v0.7.3
+
+Draft, not released.
+
+- **Overview: Explore cards simplified.** Panel cards keep title (now with an icon: `layers`, `components`, `grid`, added to `tokens/icons.js`, 69 icons) and description, and have one small default button on the left to the index page ("Browse foundations", "Browse components", "Browse patterns"). Page chips, counters and See all link removed. `index.html`, `site/assets/docs.css`, `tokens/icons.js`.
+
 ## v0.7.2
 
 Released 2026-12-02. Includes the v0.7 and v0.7.1 drafts, which were never tagged.

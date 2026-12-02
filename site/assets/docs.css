@@ -266,12 +266,12 @@ body.has-sidenav>.topnav{grid-column:1/-1}
 @media (max-width:600px){.arch-split{grid-template-columns:1fr}}
 .explore{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 /* The Explore cards are Panel cards, not links: a See all link in the header, buttons to specific pages below */
-.explore .card{padding:22px;gap:12px;grid-template-rows:auto 1fr;border-color:transparent;background:var(--muted)}
+.explore .card[data-variant="panel"]{padding:22px;gap:12px;grid-template-rows:auto 1fr;border-color:transparent;background:var(--muted)}
 .explore .card > header{row-gap:12px}
-.explore .card > header > .card-action{grid-row:1}
+.explore .card .card-title{display:flex;align-items:center;gap:10px}
+.explore .card .card-title .ic{width:20px;height:20px;flex:none}
 .explore .card > header > .card-description{grid-column:1 / -1;font-size:var(--text-sm);line-height:1.5}
-.explore .card > section{align-self:end}
-.explore .card .row{margin:0;gap:6px}
+.explore .card > section{align-self:end;min-width:0}
 @media (max-width:880px){.explore{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.explore{grid-template-columns:1fr}}
 .defaults{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--border);border-radius:var(--radius-xl);overflow:hidden}

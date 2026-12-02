@@ -1,23 +1,23 @@
 # Enviolo Design System: design.md
 
-Single reference for designing/building Enviolo interfaces across **web, app and AI-assisted development**. Written for people and AI tools (Claude, Cursor, Claude Code). Generating UI: follow this file before any default habit.
+Single reference for design/build Enviolo interfaces across **web, app and AI-assisted development**. Written for people and AI tools (Claude, Cursor, Claude Code). Generating UI: follow file before any default habit.
 
-- **Version:** v0.7.2, December 2026
+- **Version:** v0.7.3 (draft), December 2026
 - **Repository:** [github.com/enviolo/enviolo-design-system](https://github.com/enviolo/enviolo-design-system). Latest tokens, components, docs site, changelog; released versions = git tags.
 
-Values (token definitions, hex, ramps) live in `tokens/tokens.css`, only token file products copy (with `tokens/fonts/` folder beside it), not repeated here. Visual examples on docs site in repository (see section 12).
+Values (token definitions, hex, ramps) live in `tokens/tokens.css`, only token file products copy (with `tokens/fonts/` folder beside it). Not repeated here. Visual examples on docs site in repository (see section 12).
 
 ---
 
 ## Rules (read first)
 
-1. **Pick backbone by surface.** React app → shadcn/ui components. Website, CMS template or plain HTML → Enviolo CSS (`tokens/components.css`), written as base class plus attributes: `class="btn" data-variant="secondary"`. Never mix both in one surface. `components.css` lacks component = not part of system: ask, or add first (section 1).
+1. **Pick backbone by surface.** React app → shadcn/ui components. Website, CMS template or plain HTML → Enviolo CSS (`tokens/components.css`), written as base class plus attributes: `class="btn" data-variant="secondary"`. Never mix both in one surface. `components.css` lacks component = not in system: ask, or add first (section 1).
 2. **Semantic tokens only** (`--background`, `--primary`, `--muted`, `--border`, `--ring`, `--accent`, status tokens). Never hard-code hex, oklch or Tailwind palette classes such as `bg-stone-100` in components.
-3. **Never rename tokens.** Enviolo changes values, not names. Keep shadcn naming so components stay drop-in.
+3. **Never rename tokens.** Enviolo change values, not names. Keep shadcn naming so components stay drop-in.
 4. **One primary action per view.** Second rank by surface: secondary on plain backgrounds, outline on cards, dialogs, imagery. Repeated actions = ghost.
 5. **Pills act, corners hold.** Controls use `--radius-4xl` (pill). Containers use soft corners.
 6. **Icons by semantic name**, from Tabler. Label icon-only buttons.
-7. **Brand colour for brand moments only.** Enviolo ramp goes in gradients, charts, illustrations, never buttons, text, borders.
+7. **Brand colour for brand moments only.** Enviolo ramp go in gradients, charts, illustrations, never buttons, text, borders.
 8. **Must work in light and dark**, no horizontal scroll from 320px.
 9. **Sentence case**, actions named by outcome ("Place order", not "Submit").
 10. Unsure: ask, don't invent new token.
@@ -28,7 +28,7 @@ Values (token definitions, hex, ramps) live in `tokens/tokens.css`, only token f
 
 ### 1.1 Layers
 
-Each layer changes only values in layer below, never names.
+Each layer change only values in layer below, never names.
 
 | Layer | What it is | Used for |
 |---|---|---|
@@ -38,9 +38,9 @@ Each layer changes only values in layer below, never names.
 | **Enviolo CSS** | Plain HTML/CSS in `tokens/components.css`, in shadcn vocabulary, modelled on Basecoat. No third-party library loaded | Websites, CMS templates, static pages |
 | **Figma** | shadcncraft kit; variables named exactly like CSS tokens | Design, handoff |
 
-- React apps run on **Tailwind v4**; Tailwind mapping in `tokens.css` is for them. Enviolo CSS = plain CSS, no build step.
-- Production dark mode uses `.dark` **class** on `<html>` (what shadcn expects).
-- **Same vocabulary, different syntax.** Variants (primary, secondary, outline, ghost, link, destructive) and sizes (sm, default, lg, icon sizes) mean same on every surface. Write specs in these names, then translate. Primary is default in both: shadcn names it `default`, Enviolo CSS omits `data-variant`.
+- React apps run on **Tailwind v4**; Tailwind mapping in `tokens.css` for them. Enviolo CSS = plain CSS, no build step.
+- Production dark mode use `.dark` **class** on `<html>` (what shadcn expects).
+- **Same vocabulary, different syntax.** Variants (primary, secondary, outline, ghost, link, destructive) and sizes (sm, default, lg, icon sizes) mean same on every surface. Write specs in these names, then translate. Primary is default in both: shadcn name it `default`, Enviolo CSS omits `data-variant`.
 
 | Intent | shadcn/ui (React) | Enviolo CSS (HTML) |
 |---|---|---|
@@ -68,7 +68,7 @@ Each layer changes only values in layer below, never names.
 
 ### 2.1 Flow
 
-Primitives (brand, neutral, status ramps) feed semantic tokens directly: light mode reads Dawn steps (`--dawn-100`), dark mode reads Nocturne steps (`--nocturne-800`), written into each token, no layer between. **Components read semantic tokens only.** Definitions and full Tailwind v4 `@theme` example: `tokens/tokens.css`.
+Primitives (brand, neutral, status ramps) feed semantic tokens directly: light mode read Dawn steps (`--dawn-100`), dark mode read Nocturne steps (`--nocturne-800`), written into each token, no layer between. **Components read semantic tokens only.** Definitions and full Tailwind v4 `@theme` example: `tokens/tokens.css`.
 
 ### 2.2 Semantic tokens
 
@@ -94,7 +94,7 @@ Names = contract.
 | `--font-sans` / `--font-mono` | Interface and code type |
 | `--font-product` / `--font-script` | Secondary type: product names, boutique, heritage (section 4) |
 
-`--sidebar-*` part of shadcn's full theme, not defined yet; add when sidebar components arrive.
+`--sidebar-*` part of shadcn full theme, not defined yet; add when sidebar components arrive.
 
 ---
 
@@ -102,7 +102,7 @@ Names = contract.
 
 ### 3.1 Enviolo colour ramp
 
-For gradients, chart bars, volumetric effects. Imitates sky, so hue shifts warm at light end to teal at dark end on purpose.
+For gradients, chart bars, volumetric effects. Imitate sky, so hue shift warm at light end to teal at dark end on purpose.
 
 | Step | 50 | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900 | 950 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -112,7 +112,7 @@ Tokens: `--brand-50…950`. Names = labels only, no `--brand-coral`. Hex values:
 
 **Gradient recipes** (numbers = ramp steps)
 
-- **Organic hero** (preferred): `radial-gradient(ellipse 1200px 760px at 100% 100%, 50 0%, 100 10%, 200 20%, … 900 90%, 950 100%)`: all 11 steps at even 10% intervals, glow in bottom right corner, dark far side under text. Even spacing avoids visible bands where step spacing changes. Optional one-time sunrise on load: centre rises from below the bottom edge while opacity goes .25 to 1 (CSS `@property`, ~10s; static under `prefers-reduced-motion`). Faint noise overlay (~7% white) so dark steps don't band. Spec and CSS: docs site Patterns › Hero (`site/patterns/hero.html`).
+- **Organic hero** (preferred): `radial-gradient(ellipse 1200px 760px at 100% 100%, 50 0%, 100 10%, 200 20%, … 900 90%, 950 100%)`: all 11 steps at even 10% intervals, glow in bottom right corner, dark far side under text. Even spacing avoid visible bands where step spacing change. Optional one-time sunrise on load: centre rise from below bottom edge while opacity go .25 to 1 (CSS `@property`, ~10s; static under `prefers-reduced-motion`). Faint noise overlay (~7% white) so dark steps don't band. Spec and CSS: docs site Patterns › Hero (`site/patterns/hero.html`).
 - **Sky**: `linear-gradient(180deg, 950, 900, 800, 700, 600, 500, 300, 200, 100, 50)`
 - **Sunset, 4 steps**: `linear-gradient(90deg, 50 0%, 200 20%, 800 80%, 950 100%)`. Light alternative to Sky.
 - **Sunset glow**: `linear-gradient(120deg, 50, 100, 200)` · **Dusk**: `linear-gradient(120deg, 200, 500, 700)` · **Night**: `linear-gradient(180deg, 800, 900, 950)`
@@ -124,14 +124,14 @@ Tokens: `--brand-50…950`. Names = labels only, no `--brand-coral`. Hex values:
 - Never on buttons, text, borders, UI chrome. Primary buttons stay neutral (ink in light, near-white in dark).
 - Cool end (Nightfall, Midnight, Pearl Black) pairs with Nocturne in dark mode.
 
-**Charts.** Series follow ramp, lightest first, up to five: light 100 / 200 / 400 / 600 / 900, dark 50 / 100 / 200 / 400 / 600. Pale steps weak contrast, sit close in dark mode, so label every bar, don't rely on colour alone. Single series uses `--chart-3`, first step clearing 3:1 in both modes. Bars = flat fills. **Sparklines** in stat cards are exception: one smooth line stroked `--chart-4` to `--chart-3` over fade from `--chart-3` to transparent. Decorative; value always in text beside them.
+**Charts.** Series follow ramp, lightest first, up to five: light 100 / 200 / 400 / 600 / 900, dark 50 / 100 / 200 / 400 / 600. Pale steps weak contrast, sit close in dark mode, so label every bar, don't rely on colour alone. Single series use `--chart-3`, first step clearing 3:1 in both modes. Bars = flat fills. **Sparklines** in stat cards are exception: one smooth line stroked `--chart-4` to `--chart-3` over fade from `--chart-3` to transparent. Decorative; value always in text beside them.
 
 ### 3.2 Neutrals
 
-Neutrals carry the interface: nearly every semantic token reads Dawn or Nocturne. Enviolo's own ramps (OKLCH), 11 steps each, lightness stepping gradually (Dawn ends on Midnight at 950): **Dawn** (light), **Nocturne** (dark). Reference `var(--dawn-*)` and `var(--nocturne-*)`, never values (rule 2).
+Neutrals carry interface: nearly every semantic token read Dawn or Nocturne. Enviolo own ramps (OKLCH), 11 steps each, lightness stepping gradually (Dawn ends on Midnight at 950): **Dawn** (light), **Nocturne** (dark). Reference `var(--dawn-*)` and `var(--nocturne-*)`, never values (rule 2).
 
 - Warm days, cool nights: light mode warm (Dawn), dark mode cool (Nocturne). Split deliberate.
-- Ramps have no per-step names (unlike brand ramp). First table = lightness per step (OKLCH L, %); second shows which semantic tokens read each step. Light reads Dawn, dark reads Nocturne; dash = no token uses step.
+- Ramps have no per-step names (unlike brand ramp). First table = lightness per step (OKLCH L, %); second show which semantic tokens read each step. Light read Dawn, dark read Nocturne; dash = no token uses step.
 
 | Step | 50 | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900 | 950 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -159,11 +159,11 @@ Light mode: `--background`, `--card`, `--popover` white (`#ffffff`), not Dawn st
 
 ### 3.3 Status colours
 
-Primitives: Tailwind v4.3 `red`, `amber`, `green`, `blue`. Each status token takes darker step in light mode, lighter in dark, so contrast holds on both.
+Primitives: Tailwind v4.3 `red`, `amber`, `green`, `blue`. Each status token take darker step in light mode, lighter in dark, so contrast hold on both.
 
 - Meaning only: errors, warnings, success, information. Never decoration. Always pair colour with text or icon.
 - Solid ramp steps, not tints, so values match Figma one to one.
-- shadcn ships only `--destructive`. `--success`, `--warning`, `--info` = Enviolo additions in same pattern.
+- shadcn ships only `--destructive`. `--success`, `--warning`, `--info` = Enviolo additions, same pattern.
 
 **Fill** (solid buttons, icons, borders): status token and text on it. Numbers = primitive step.
 
@@ -193,11 +193,11 @@ Primitives: Tailwind v4.3 `red`, `amber`, `green`, `blue`. Each status token tak
 | Product names (secondary, `--font-product`) | **Volte Rounded**, geometric rounded sans | `ui-rounded, "SF Pro Rounded", system-ui, sans-serif` |
 | Boutique and heritage (secondary, `--font-script`) | **Caveat**, handwriting script | `"Segoe Script", "Bradley Hand", cursive` |
 
-Two secondary fonts add character in small doses: Volte Rounded for product and model names, Caveat for boutique and heritage moments. Neither for body text or controls. Product names set in Volte Rounded semibold (600). Loads from `tokens/fonts/` (Regular 400 and Semibold 600, from Indian Type Foundry under Enviolo's web licence), Caveat from Google Fonts.
+Two secondary fonts add character in small doses: Volte Rounded for product and model names, Caveat for boutique and heritage moments. Neither for body text or controls. Product names set in Volte Rounded semibold (600). Load from `tokens/fonts/` (Regular 400 and Semibold 600, from Indian Type Foundry under Enviolo web licence), Caveat from Google Fonts.
 
-**Sizes = steps of Tailwind's type scale, never custom values.** Tokens in `tokens/tokens.css`, same names as Tailwind v4: `--text-xs` 0.75rem, `--text-sm` 0.875, `--text-base` 1, `--text-lg` 1.125, `--text-xl` 1.25, `--text-2xl` 1.5, `--text-3xl` 1.875, `--text-4xl` 2.25, `--text-5xl` 3. Each step carries own line height (`--text-sm--line-height`); use the pair. Size missing: use nearest step. Weights use Tailwind's names (`--font-weight-normal` 400, `medium` 500, `semibold` 600, `bold` 700, `extrabold` 800), tracking is `--tracking-tight` (-0.025em) or none.
+**Sizes = steps of Tailwind type scale, never custom values.** Tokens in `tokens/tokens.css`, same names as Tailwind v4: `--text-xs` 0.75rem, `--text-sm` 0.875, `--text-base` 1, `--text-lg` 1.125, `--text-xl` 1.25, `--text-2xl` 1.5, `--text-3xl` 1.875, `--text-4xl` 2.25, `--text-5xl` 3. Each step carry own line height (`--text-sm--line-height`); use pair. Size missing: use nearest step. Weights use Tailwind names (`--font-weight-normal` 400, `medium` 500, `semibold` 600, `bold` 700, `extrabold` 800), tracking is `--tracking-tight` (-0.025em) or none.
 
-**Roles use shadcn's typography names**, so same Tailwind classes work in React. Display = only Enviolo addition:
+**Roles use shadcn typography names**, so same Tailwind classes work in React. Display = only Enviolo addition:
 
 | Role | Step | Weight | Other |
 |---|---|---|---|
@@ -212,7 +212,7 @@ Two secondary fonts add character in small doses: Volte Rounded for product and 
 | Small | `text-sm` | medium | |
 | Muted | `text-sm` | normal | `--muted-foreground` |
 
-**Components take step per size**, so text scales with control:
+**Components take step per size**, so text scale with control:
 
 | Component | Small | Default | Large | Weight |
 |---|---|---|---|---|
@@ -235,9 +235,9 @@ Two secondary fonts add character in small doses: Volte Rounded for product and 
 
 | Token | Value | Applies to |
 |---|---|---|
-| `--radius-4xl` | 2rem (32px; full pill at our control heights, as in Basecoat's Luma `.btn`) | Buttons, inputs, segmented controls, menu items, chips |
+| `--radius-4xl` | 2rem (32px; full pill at our control heights, as in Basecoat Luma `.btn`) | Buttons, inputs, segmented controls, menu items, chips |
 | `--radius` | 10px | Small containers |
-| `--radius-xl` | 14px (`--radius` + 4px, shadcn's `rounded-xl`) | Cards, menus, dialogs, frames |
+| `--radius-xl` | 14px (`--radius` + 4px, shadcn `rounded-xl`) | Cards, menus, dialogs, frames |
 | — | 18px | Hero blocks |
 
 **Spacing.** 4px base; steps 4, 8, 12, 16, 24, 32, 48, 72. Button groups 8–10px gap, sections 72px, card padding 18–22px.
@@ -285,7 +285,7 @@ Tailwind: `--breakpoint-sm: 37.5rem` (600px), `--breakpoint-md: 55rem` (880px), 
 **Secondary or outline: surface decides**
 
 - Secondary: plain page background, groups next to primary, filters and toggles, mobile second actions with consequence ("Reset to default").
-- Outline: cards, panels, sheets, dialogs, imagery (inverted); dialog cancel; toolbar action next to muted control. Avoid full-width outline buttons in mobile forms, they read like empty inputs.
+- Outline: cards, panels, sheets, dialogs, imagery (inverted); dialog cancel; toolbar action next to muted control. Avoid full-width outline buttons in mobile forms, look like empty inputs.
 - Second action: has consequence → secondary; skips or defers ("Set up later", "Back") → ghost.
 
 **Hard rules**
@@ -293,14 +293,14 @@ Tailwind: `--breakpoint-sm: 37.5rem` (600px), `--breakpoint-md: 55rem` (880px), 
 1. One primary per view; two primaries = two jobs, split view.
 2. Never mix secondary and outline in one group.
 3. Repeated actions (every row, card, toolbar slot) = ghost.
-4. Primary goes last: right-aligned on desktop, top of stack on mobile.
+4. Primary go last: right-aligned on desktop, top of stack on mobile.
 5. Destructive never default focus.
 
 **Sizes** (`data-size`): sm 32px / 14px padding · default 40px / 18px · lg 48px / 22px · icon, icon-sm, icon-lg square at same heights. Icons 18px (16px in sm). Mobile stacks use lg; tablet may step lg down to default.
 
 **States.** Hover = solid fill from token, never opacity change or computed mix: primary `--primary-hover`, secondary `--secondary-hover`, outline and ghost `--accent`, destructive `--destructive-hover`, link underlines on hover (no underline at rest, no colour change). Focus-visible is `2px solid var(--ring)` with 2px offset. Disabled = 45% opacity.
 
-**Focus ring.** Solid ring with offset, not shadcn's border plus 50% halo. Copper clears 3:1 on white only at full opacity (3.05:1, vs about 1.7:1 as halo), and gap keeps ring clear of button's fill. Deliberate deviation; don't "fix" to match shadcn.
+**Focus ring.** Solid ring with offset, not shadcn border plus 50% halo. Copper clears 3:1 on white only at full opacity (3.05:1, vs about 1.7:1 as halo), gap keeps ring clear of button fill. Deliberate deviation; don't "fix" to match shadcn.
 
 **On dark imagery:** primary white with ink text; outline transparent, white text, `rgba(255,255,255,.45)` border.
 
@@ -317,9 +317,9 @@ Tailwind: `--breakpoint-sm: 37.5rem` (600px), `--breakpoint-md: 55rem` (880px), 
 
 ### 7.2 Inputs and controls
 
-- **Input:** pill, 40px (sm 32px), 1px `--border`, `--background` fill, 18px padding; on focus ring replaces border.
+- **Input:** pill, 40px (sm 32px), 1px `--border`, `--background` fill, 18px padding; on focus ring replace border.
 - **Search:** leading icon 14px from left, padding-left 38px.
-- **Segmented control:** pill track in `--muted`, 4px inset; selected segment gets `--background`, foreground text, 1px shadow (`aria-pressed` or `aria-current`). For view switches and filters, not actions. Segments share width evenly when tight, or track scrolls.
+- **Segmented control:** pill track in `--muted`, 4px inset; selected segment get `--background`, foreground text, 1px shadow (`aria-pressed` or `aria-current`). For view switches and filters, not actions. Segments share width evenly when tight, or track scrolls.
 - **Status pill:** `<span class="pill" data-variant="success">` (also `warning`, `info`, `error`); pill radius (`--radius-4xl`), `text-xs`, medium; `--{status}-bg` with `--{status}-text` (3.3).
 - **Card:** see 7.5.
 
@@ -328,31 +328,31 @@ Tailwind: `--breakpoint-sm: 37.5rem` (600px), `--breakpoint-md: 55rem` (880px), 
 - **Dropdown menus:** 272px, 6px padding, `--radius-xl` (14px), menu shadow. Rows are pills: 16px leading slot (checkmark for radio items), label, optional "Default" tag, trailing preview.
 - **Direction:** menus anchored bottom-right open **upward**; submenus open **to side**; narrow screens: submenus overlay parent with Back item.
 - **Keyboard:** ↑/↓ move, Home/End jump, Esc closes and returns focus, ← opens side submenu, → returns.
-- **Disclosure:** secondary information hides behind ghost button with rotating chevron (`aria-expanded`).
-- **Cards as links:** card isn't link itself (7.5). To link whole card, make title the one link, stretch over card.
+- **Disclosure:** secondary info hide behind ghost button with rotating chevron (`aria-expanded`).
+- **Cards as links:** card not link itself (7.5). To link whole card, make title the one link, stretch over card.
 
 ### 7.4 Calendar
 
 - **`<enviolo-calendar>`:** dependency-free calendar web component (`tokens/enviolo-calendar.js`), styled in `tokens/components.css`. Three variants: **Basic** (`mode="single"`, one month, one date), **Range** (`mode="range"`, default, two months), **Month and Year Selector** (`caption-layout="dropdown"`, month and year selects replace title, one month). Other attributes: `card` (draws as outline-style card: page background, border, soft corners, padding; leave off on card or in popover), `months` (1 or 2), `week-start` (0 Sun / 1 Mon, default 1), `locale`, `min` / `max` (ISO dates; days outside disabled, limit year select), `today`. Properties `value` (single) and `range = {from, to}`; `change` fires with `{date}` in single mode, `{from, to}` once range complete.
-- **Days are pills.** Selected day, or two range ends, = solid `--primary` pills; days between sit on `--accent` band painted on table cell, rounded caps where run starts or ends, so band reads as one continuous shape across week.
+- **Days are pills.** Selected day, or two range ends, = solid `--primary` pills; days between sit on `--accent` band painted on table cell, rounded caps where run starts or ends, so band read as one continuous shape across week.
 - **Hover follows button rules (7.1):** solid token fill. Range ends hover like primary, band days like secondary, other days like ghost.
-- **Today** gets quiet 1px `--border` ring, not fill, so never competes with range.
-- **Keyboard** (WAI-ARIA grid): one day holds roving tabindex. Arrows move day or week, Home/End to week's ends, Page Up/Down month, Shift+Page Up/Down year, Esc cancels half-picked range. Range mode: first pick starts range, second ends it (earlier second pick swaps ends); single mode: pick selects date.
-- React apps use shadcn's `Calendar` (react-day-picker) instead; both read same tokens.
+- **Today** get quiet 1px `--border` ring, not fill, so never compete with range.
+- **Keyboard** (WAI-ARIA grid): one day holds roving tabindex. Arrows move day or week, Home/End to week ends, Page Up/Down month, Shift+Page Up/Down year, Esc cancels half-picked range. Range mode: first pick starts range, second ends it (earlier second pick swaps ends); single mode: pick selects date.
+- React apps use shadcn `Calendar` (react-day-picker) instead; both read same tokens.
 
 ### 7.5 Card
 
-- **Structure** (Basecoat's, in shadcn's vocabulary): `<div class="card">` with optional `<header>` (`.card-title`, `.card-description`, and `.card-action` top right, a link button), `<section>` for content, optional `<footer>`. shadcn/ui: `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardAction`, `CardContent`, `CardFooter`. Card with only title and description still works.
+- **Structure** (Basecoat's, in shadcn vocabulary): `<div class="card">` with optional `<header>` (`.card-title`, `.card-description`, and `.card-action` top right, a link button), `<section>` for content, optional `<footer>`. shadcn/ui: `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardAction`, `CardContent`, `CardFooter`. Card with only title and description still works.
 - **Look:** `--card` surface (white in light mode, so no visible fill; lifted a step in dark mode), 1px `--border`, `--radius-xl` (14px), 22px padding, 16px between parts. `data-size="sm"` = 16px padding, 12px between parts.
-- **Variants:** default, and **Panel** (`data-variant="panel"`): subtle `--muted` fill, no border, for grouped or linked content. Subtle fill for specific situations; default card has none. Outline button on Panel gets solid `--background` fill (hover `--accent`), so it reads as button on muted fill. Panel has no shadcn/ui or Basecoat equivalent.
-- **Actions:** footer actions right-aligned, primary last. Use outline buttons on card (7.1). Card isn't interactive itself: to link whole card, make title the one link, stretch over card.
+- **Variants:** default, and **Panel** (`data-variant="panel"`): subtle `--muted` fill, no border, for grouped or linked content. Subtle fill for specific situations; default card has none. Outline button on Panel get solid `--background` fill (hover `--accent`), so it reads as button on muted fill. Panel has no shadcn/ui or Basecoat equivalent.
+- **Actions:** footer actions right-aligned, primary last. Use outline buttons on card (7.1). Card not interactive itself: to link whole card, make title the one link, stretch over card.
 
 ---
 
 ## 8. Icons
 
 - **Tabler** (outline, MIT, source `github.com/tabler/tabler-icons`) = icon set. Stroke 2, round caps and joins, 24px viewBox, `currentColor`. Library, sizes, usage: docs site Foundations › Icons (`site/foundations/icons.html`).
-- Reference icons by semantic name (`share`, `trash`, `download`, `search`, `plus`, `edit`, `settings`, `warning`, `success`, `error`, …), never by set. Full list and usage: Foundations › Icons (66 icons, one file `tokens/icons.js`: copy it with `tokens.css`, `<svg data-icon="name">`).
+- Reference icons by semantic name (`share`, `trash`, `download`, `search`, `plus`, `edit`, `settings`, `warning`, `success`, `error`, …), never by set. Full list and usage: Foundations › Icons (69 icons, one file `tokens/icons.js`: copy it with `tokens.css`, `<svg data-icon="name">`).
 - Decorative icons get `aria-hidden="true"`; icon-only buttons get `aria-label` (and `title`).
 - No arrow glyphs appended to button text.
 
@@ -402,4 +402,4 @@ Tailwind: `--breakpoint-sm: 37.5rem` (600px), `--breakpoint-md: 55rem` (880px), 
 ## 12. Reference
 
 - **Token values:** `tokens/tokens.css` · **Web component CSS:** `tokens/components.css`
-- **Visual examples:** docs site, in repository only (copying this file to another project doesn't bring it). Serve repo root with `python3 serve.py` (opens browser), then open `index.html`; Foundations and Components pages in `site/`.
+- **Visual examples:** docs site, in repository only (copying file to another project not bring it). Serve repo root with `python3 serve.py` (opens browser), then open `index.html`; Foundations and Components pages in `site/`.
