@@ -2,8 +2,6 @@
 
 What changed in repo, newest first: spec, tokens, docs site, sandboxes. Versions = git tags (see README version log).
 
-Spec history v0.3.1 to v0.3.11 used to live in `design.md`, now in git history (see tags). Entries below summarise it.
-
 Planned work in [BACKLOG.md](BACKLOG.md).
 
 ## v0.7
@@ -11,6 +9,8 @@ Planned work in [BACKLOG.md](BACKLOG.md).
 Draft, not released.
 
 - **design.md 3.1: ramp table for neutrals.** Dawn and Nocturne lightness per step (OKLCH L, %) in a Step 50…950 table like the brand ramp, above the token-role table.
+- **design.md 3: ramp before neutrals, status colours in tables.** 3.1 is now Enviolo colour ramp, 3.2 Neutrals (same order as docs Colour page); neutrals intro says they carry the interface. 3.3 Status colours: fill table (primitive, token, light and dark step, text on fill) and soft table (`--{status}-bg`, `--{status}-text`, `--destructive-hover`).
+- **Icons in one shared file: `tokens/icons.js`.** The `ICONS` table moved out of `site/assets/display.js` into `tokens/icons.js` (`window.EnvioloIcons`: `icons`, `render(scope)`, `svg(name)`; fills `svg[data-icon]` on load), so products can copy it with `tokens.css`. Every page and the dashboard sandbox load it before `display.js`; `EnvioloDisplay.renderIcons` still works and `EnvioloDisplay.icons` is gone (use `EnvioloIcons.icons`). Foundations › Icons gets an Include the file step. **Breaking only if you read `EnvioloDisplay.icons` or load `display.js` without `icons.js`.** `tokens/icons.js`, `site/assets/display.js`, all pages, `CLAUDE.md`, `README.md`, `design.md` 8.
 - **New Foundations page: Icons.** Tabler outline set (24px, stroke 2, round, `currentColor`), library of 66 icons by semantic name, built from the `ICONS` table (select to copy name), ending with a "Get more icons" tile linking to Tabler, helper Panel on top (like Layout's) with the same three preview icons as the Overview and buttons to Tabler Icons and the Tabler GitHub repo, sizes (16, 18, 24px), usage (HTML, icon only, React), rules, steps to add an icon. Added to Foundations menu and index. `site/foundations/icons.html`, `site/assets/docs.css`, `site/assets/docs.js`.
 - **New pattern page: Hero.** Patterns › Hero documents the sunrise backdrop: live demo with Replay button, copy-paste CSS and HTML, how it is built, rules (one per page, text on dark side, contrast on mobile, play once, reduced motion, decorative), browser support. Effect now a reusable `.sunrise` class (Overview hero is `.ov-hero sunrise`). `site/patterns/hero.html`, `site/assets/docs.css`, `site/assets/docs.js`.
 - **Overview hero: sunrise background, ring removed.** One wide elliptical radial gradient (1200 × 760px), all 11 Sunset steps at even 10% intervals (50 at 0%, 100 at 10%, … 950 at 100%). On load the glow rises once from below the bottom edge to rest in the bottom right corner, dim at first then brighter (`@property`, 10s). Faint noise veil keeps dark steps from banding. CSS only; reduced motion shows the finished sunrise. `site/assets/docs.css`, `index.html`.

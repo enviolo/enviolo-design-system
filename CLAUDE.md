@@ -6,7 +6,7 @@ Repo = design system itself. `design.md` = single source of rules; no restate el
 
 ## What's where
 
-- `design.md`: rules and spec. `tokens/tokens.css`: decided tokens only. `tokens/components.css`: web components, written as base class plus attributes (`class="btn" data-variant="secondary" data-size="sm"`).
+- `design.md`: rules and spec. `tokens/tokens.css`: decided tokens only. `tokens/icons.js`: Tabler icon paths by semantic name (`EnvioloIcons`), loaded before `display.js`. `tokens/components.css`: web components, written as base class plus attributes (`class="btn" data-variant="secondary" data-size="sm"`).
 - `docs/BACKLOG.md`: work still to do. Check before start something new; update when item ships or new one appears. `docs/CHANGELOG.md`: what changed, newest first; add line for every change that ships.
 - `index.html` (Overview) and `site/` (Foundations and Components pages, shared `assets/`): docs site, the frontend. `docs/`: project notes (backlog, changelog, research), not served. `sandboxes/`: example apps built with system, gitignored — local only, not part of shipped repo.
 
@@ -59,6 +59,6 @@ User types `release` in chat = explicit ask for every step below (merge, tag, pu
 - One HTML file per page, no build step. New page: create file under `site/<topic>/`, copy `<head>` and script tags from existing page there, set `data-page` on `<body>`, add entry to `TOPICS` in `site/assets/docs.js`. Nav, sidebar and topic index grid built from that list (`data-topic-grid` on topic's `index.html`).
 - Right-hand "On this page" TOC built automatically in `docs.js` from each page's `section > .section-head > h2` (level 2) and `section > h3` or nested `section section > .section-head > h3` (level 3, shown as child); ids generated if missing. Keep headings in that structure, TOC need no upkeep. Hides below 1280px and on topic index pages.
 - Component page follow Basecoat's order (reference: `site/components/buttons.html`): preview, then **Usage** (Include CSS, Add your HTML, Variants, Sizes, React, Accessibility), then **Examples** (one rendered stage plus its code per variant, then States). Guidance on when to pick variant go on Patterns page (`site/patterns/`), not component page. Where we lack something shadcn or Basecoat has, say so in one line, don't invent.
-- Display personalizer (theme only) shared: `site/assets/display.js` and `display.css`. Sandbox adds it with `theme-init.js` in head, `display.css` after `components.css`, `display.js` before own script (no config needed). Sandboxes use `.dark` class (tokens.css); docs site also sets `data-theme`, and `display.js` sets both.
+- Display personalizer (theme only) shared: `site/assets/display.js` and `display.css`. Sandbox adds it with `theme-init.js` in head, `tokens/icons.js` before `display.js`, `display.css` after `components.css`, `display.js` before own script (no config needed). Sandboxes use `.dark` class (tokens.css); docs site also sets `data-theme`, and `display.js` sets both.
 - To view, run `python3 serve.py` from **repo root**: serves on `http://localhost:8765/` and opens browser. Serving only site folder breaks it, pages load `tokens/components.css` from outside.
 - IDE-embedded browsers (Cursor) don't follow `file://` links between pages, so use localhost there. Check `lsof -i :8765` before start, run server in background, stop when done.

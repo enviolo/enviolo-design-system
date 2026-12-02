@@ -100,9 +100,35 @@ Names = contract.
 
 ## 3. Colour
 
-### 3.1 Neutrals
+### 3.1 Enviolo colour ramp
 
-Enviolo's own ramps (OKLCH), 11 steps each, lightness stepping gradually (Dawn ends on Midnight at 950): **Dawn** (light), **Nocturne** (dark). Reference `var(--dawn-*)` and `var(--nocturne-*)`, never values (rule 2).
+For gradients, chart bars, volumetric effects. Imitates sky, so hue shifts warm at light end to teal at dark end on purpose.
+
+| Step | 50 | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900 | 950 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Name | Ivory | Orange | Coral | Copper | Clay | Dusk | Twilight | Coffee | Nightfall | Midnight | Pearl Black |
+
+Tokens: `--brand-50…950`. Names = labels only, no `--brand-coral`. Hex values: `tokens/tokens.css`.
+
+**Gradient recipes** (numbers = ramp steps)
+
+- **Organic hero** (preferred): `radial-gradient(ellipse 1200px 760px at 100% 100%, 50 0%, 100 10%, 200 20%, … 900 90%, 950 100%)`: all 11 steps at even 10% intervals, glow in bottom right corner, dark far side under text. Even spacing avoids visible bands where step spacing changes. Optional one-time sunrise on load: centre rises from below the bottom edge while opacity goes .25 to 1 (CSS `@property`, ~10s; static under `prefers-reduced-motion`). Faint noise overlay (~7% white) so dark steps don't band. Spec and CSS: docs site Patterns › Hero (`site/patterns/hero.html`).
+- **Sky**: `linear-gradient(180deg, 950, 900, 800, 700, 600, 500, 300, 200, 100, 50)`
+- **Sunset, 4 steps**: `linear-gradient(90deg, 50 0%, 200 20%, 800 80%, 950 100%)`. Light alternative to Sky.
+- **Sunset glow**: `linear-gradient(120deg, 50, 100, 200)` · **Dusk**: `linear-gradient(120deg, 200, 500, 700)` · **Night**: `linear-gradient(180deg, 800, 900, 950)`
+- **Volume** (hubs, spheres, product glow): `radial-gradient(circle at 34% 30%, 50, 100, 200, 300, 400, 600, 700, 800, 900)`
+
+**Rules**
+
+- One gradient per view, for brand moment.
+- Never on buttons, text, borders, UI chrome. Primary buttons stay neutral (ink in light, near-white in dark).
+- Cool end (Nightfall, Midnight, Pearl Black) pairs with Nocturne in dark mode.
+
+**Charts.** Series follow ramp, lightest first, up to five: light 100 / 200 / 400 / 600 / 900, dark 50 / 100 / 200 / 400 / 600. Pale steps weak contrast, sit close in dark mode, so label every bar, don't rely on colour alone. Single series uses `--chart-3`, first step clearing 3:1 in both modes. Bars = flat fills. **Sparklines** in stat cards are exception: one smooth line stroked `--chart-4` to `--chart-3` over fade from `--chart-3` to transparent. Decorative; value always in text beside them.
+
+### 3.2 Neutrals
+
+Neutrals carry the interface: nearly every semantic token reads Dawn or Nocturne. Enviolo's own ramps (OKLCH), 11 steps each, lightness stepping gradually (Dawn ends on Midnight at 950): **Dawn** (light), **Nocturne** (dark). Reference `var(--dawn-*)` and `var(--nocturne-*)`, never values (rule 2).
 
 - Warm days, cool nights: light mode warm (Dawn), dark mode cool (Nocturne). Split deliberate.
 - Ramps have no per-step names (unlike brand ramp). First table = lightness per step (OKLCH L, %); second shows which semantic tokens read each step. Light reads Dawn, dark reads Nocturne; dash = no token uses step.
@@ -131,39 +157,30 @@ Tokens: `--dawn-50…950`, `--nocturne-50…950`. Values: `tokens/tokens.css`.
 
 Light mode: `--background`, `--card`, `--popover` white (`#ffffff`), not Dawn step.
 
-### 3.2 Enviolo colour ramp
-
-For gradients, chart bars, volumetric effects. Imitates sky, so hue shifts warm at light end to teal at dark end on purpose.
-
-| Step | 50 | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900 | 950 |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| Name | Ivory | Orange | Coral | Copper | Clay | Dusk | Twilight | Coffee | Nightfall | Midnight | Pearl Black |
-
-Tokens: `--brand-50…950`. Names = labels only, no `--brand-coral`. Hex values: `tokens/tokens.css`.
-
-**Gradient recipes** (numbers = ramp steps)
-
-- **Organic hero** (preferred): `radial-gradient(ellipse 1200px 760px at 100% 100%, 50 0%, 100 10%, 200 20%, … 900 90%, 950 100%)`: all 11 steps at even 10% intervals, glow in bottom right corner, dark far side under text. Even spacing avoids visible bands where step spacing changes. Optional one-time sunrise on load: centre rises from below the bottom edge while opacity goes .25 to 1 (CSS `@property`, ~10s; static under `prefers-reduced-motion`). Faint noise overlay (~7% white) so dark steps don't band. Spec and CSS: docs site Patterns › Hero (`site/patterns/hero.html`).
-- **Sky**: `linear-gradient(180deg, 950, 900, 800, 700, 600, 500, 300, 200, 100, 50)`
-- **Sunset, 4 steps**: `linear-gradient(90deg, 50 0%, 200 20%, 800 80%, 950 100%)`. Light alternative to Sky.
-- **Sunset glow**: `linear-gradient(120deg, 50, 100, 200)` · **Dusk**: `linear-gradient(120deg, 200, 500, 700)` · **Night**: `linear-gradient(180deg, 800, 900, 950)`
-- **Volume** (hubs, spheres, product glow): `radial-gradient(circle at 34% 30%, 50, 100, 200, 300, 400, 600, 700, 800, 900)`
-
-**Rules**
-
-- One gradient per view, for brand moment.
-- Never on buttons, text, borders, UI chrome. Primary buttons stay neutral (ink in light, near-white in dark).
-- Cool end (Nightfall, Midnight, Pearl Black) pairs with Nocturne in dark mode.
-
-**Charts.** Series follow ramp, lightest first, up to five: light 100 / 200 / 400 / 600 / 900, dark 50 / 100 / 200 / 400 / 600. Pale steps weak contrast, sit close in dark mode, so label every bar, don't rely on colour alone. Single series uses `--chart-3`, first step clearing 3:1 in both modes. Bars = flat fills. **Sparklines** in stat cards are exception: one smooth line stroked `--chart-4` to `--chart-3` over fade from `--chart-3` to transparent. Decorative; value always in text beside them.
-
 ### 3.3 Status colours
 
 Primitives: Tailwind v4.3 `red`, `amber`, `green`, `blue`. Each status token takes darker step in light mode, lighter in dark, so contrast holds on both.
 
 - Meaning only: errors, warnings, success, information. Never decoration. Always pair colour with text or icon.
-- Backgrounds and text = solid ramp steps, not tints, so values match Figma one to one: `--{status}-bg` is step 50 (light) / 950 (dark); `--{status}-text` is 700 / 300. Status token itself for fills, icons, borders.
+- Solid ramp steps, not tints, so values match Figma one to one.
 - shadcn ships only `--destructive`. `--success`, `--warning`, `--info` = Enviolo additions in same pattern.
+
+**Fill** (solid buttons, icons, borders): status token and text on it. Numbers = primitive step.
+
+| Status | Primitive | Token | Light fill | Dark fill | Text on fill, light | Text on fill, dark |
+|---|---|---|---|---|---|---|
+| Destructive | red | `--destructive` | 600 | 500 | white | white |
+| Success | green | `--success` | 600 | 400 | white | green 950 |
+| Warning | amber | `--warning` | 500 | 400 | amber 950 | amber 950 |
+| Info | blue | `--info` | 600 | 400 | white | blue 950 |
+
+**Soft** (pills, banners): same steps for all four statuses.
+
+| Token | Light | Dark | Use |
+|---|---|---|---|
+| `--{status}-bg` | 50 | 950 | Pale background |
+| `--{status}-text` | 700 | 300 | Text on that background |
+| `--destructive-hover` | red 100 | red 900 | Destructive button hover |
 
 ---
 
@@ -335,7 +352,7 @@ Tailwind: `--breakpoint-sm: 37.5rem` (600px), `--breakpoint-md: 55rem` (880px), 
 ## 8. Icons
 
 - **Tabler** (outline, MIT, source `github.com/tabler/tabler-icons`) = icon set. Stroke 2, round caps and joins, 24px viewBox, `currentColor`. Library, sizes, usage: docs site Foundations › Icons (`site/foundations/icons.html`).
-- Reference icons by semantic name (`share`, `trash`, `download`, `search`, `plus`, `edit`, `settings`, `warning`, `success`, `error`, …), never by set. Full list: Foundations › Icons (66 icons, `ICONS` table in `site/assets/display.js`).
+- Reference icons by semantic name (`share`, `trash`, `download`, `search`, `plus`, `edit`, `settings`, `warning`, `success`, `error`, …), never by set. Full list and usage: Foundations › Icons (66 icons, one file `tokens/icons.js`: copy it with `tokens.css`, `<svg data-icon="name">`).
 - Decorative icons get `aria-hidden="true"`; icon-only buttons get `aria-label` (and `title`).
 - No arrow glyphs appended to button text.
 
