@@ -6,7 +6,7 @@ Planned work in [BACKLOG.md](BACKLOG.md).
 
 ## v0.7.5
 
-Draft, not released.
+Released 2026-12-02.
 
 - **README thumbnail.** Screenshot of the docs site Overview under the Docs site link, linked to the site. `docs/images/overview.png` (1600px wide), `README.md`.
 - **Favicon.** Enviolo "e" badge as the docs site favicon: `site/assets/favicon.svg` (vector, Sunset ramp radial gradient behind the white "e") and `site/assets/apple-touch-icon.png` (180px), linked from every page. The gradient is redrawn from the Sunset ramp, not the embedded image in the brand badge file; swap in the original badge if needed. `index.html`, `site/**/*.html`.
