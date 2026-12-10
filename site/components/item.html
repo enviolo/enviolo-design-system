@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<title>Item · Enviolo Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/docs-base.css">
+<link rel="stylesheet" href="../../tokens/components.css">
+<link rel="stylesheet" href="../assets/display.css">
+<link rel="stylesheet" href="../assets/docs.css">
+<script src="../assets/theme-init.js"></script>
+</head>
+<body data-page="components/item">
+<main class="wrap" id="main">
+<div class="view" data-view="components/item">
+
+  <div class="view-head">
+    <h1>Item</h1>
+    <p class="lede">A row with an optional icon or image, a title, a description and actions. Use it for lists of things, and as the rows of a navigation menu.</p>
+  </div>
+
+  <div class="example"><div class="example-stage"><div style="width:100%;max-width:560px;display:grid;gap:16px"><div class="item" data-variant="outline">
+  <div class="item-content">
+    <div class="item-title">Hub firmware</div>
+    <div class="item-description">Version 2.4 is ready to install.</div>
+  </div>
+  <div class="item-actions"><button type="button" class="btn" data-variant="outline" data-size="sm">Install</button></div>
+</div></div></div><pre class="code-block"><code>&lt;div class=&quot;item&quot; data-variant=&quot;outline&quot;&gt;
+  &lt;div class=&quot;item-content&quot;&gt;
+    &lt;div class=&quot;item-title&quot;&gt;Hub firmware&lt;/div&gt;
+    &lt;div class=&quot;item-description&quot;&gt;Version 2.4 is ready to install.&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;item-actions&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;btn&quot; data-variant=&quot;outline&quot; data-size=&quot;sm&quot;&gt;Install&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+
+  <section aria-labelledby="usage">
+    <div class="section-head"><h2 id="usage">Usage</h2><p class="small">Plain HTML uses an <code>.item</code> with Basecoat-style parts. React uses shadcn/ui's <code>Item</code>.</p></div>
+
+    <h3>Include CSS</h3>
+    <pre class="code-block"><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;tokens/tokens.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;tokens/components.css&quot;&gt;</code></pre>
+
+    <h3>Add your item HTML</h3>
+    <pre class="code-block"><code>&lt;div class=&quot;item&quot; data-variant=&quot;outline&quot; data-size=&quot;sm&quot;&gt;
+  &lt;div class=&quot;item-media&quot; data-variant=&quot;icon&quot;&gt;&lt;svg data-icon=&quot;warning&quot; aria-hidden=&quot;true&quot;&gt;…&lt;/svg&gt;&lt;/div&gt;
+  &lt;div class=&quot;item-content&quot;&gt;
+    &lt;div class=&quot;item-title&quot;&gt;Title&lt;/div&gt;
+    &lt;div class=&quot;item-description&quot;&gt;Description&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;item-actions&quot;&gt;…&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    <p class="small">The media and actions are optional. Use an <code>a</code> instead of a <code>div</code> to make the whole item a link.</p>
+
+    <h3>HTML structure</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Element</th><th>Enviolo CSS</th><th>shadcn/ui</th></tr></thead>
+        <tbody>
+          <tr><td>Item</td><td><code>class="item"</code> on a <code>div</code> or <code>a</code></td><td><code>Item</code></td></tr>
+          <tr><td>Media</td><td><code>class="item-media"</code>, <code>data-variant="icon"</code> or <code>"image"</code></td><td><code>ItemMedia</code> (<code>variant</code>)</td></tr>
+          <tr><td>Content</td><td><code>class="item-content"</code></td><td><code>ItemContent</code></td></tr>
+          <tr><td>Title</td><td><code>class="item-title"</code>, one line</td><td><code>ItemTitle</code></td></tr>
+          <tr><td>Description</td><td><code>class="item-description"</code>, up to two lines</td><td><code>ItemDescription</code></td></tr>
+          <tr><td>Actions</td><td><code>class="item-actions"</code></td><td><code>ItemActions</code></td></tr>
+          <tr><td>Group, separator</td><td><code>class="item-group"</code>, <code>hr class="item-separator"</code></td><td><code>ItemGroup</code>, <code>ItemSeparator</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">shadcn also has <code>ItemHeader</code> and <code>ItemFooter</code> (full-width rows above and below the content). Enviolo CSS doesn't yet.</p>
+
+    <h3>Variants and sizes</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Attribute</th><th>Values</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td><code>data-variant</code></td><td>omit, <code>outline</code>, <code>muted</code></td><td>No border or fill; 1px <code>--border</code>; solid <code>--muted</code> fill (shadcn mixes <code>bg-muted/50</code>)</td></tr>
+          <tr><td><code>data-size</code></td><td>omit, <code>sm</code>, <code>xs</code></td><td>Padding 16px by 14px, 14px by 12px, 12px by 10px (xs also tightens the gap to 10px)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">Radius is <code>--radius</code> (10px) at every size: a title and description row is a multi-line row, which takes the small-container tier. Luma uses <code>rounded-2xl</code> (16px).</p>
+
+    <h3>React (shadcn/ui)</h3>
+    <pre class="code-block"><code>import {
+  Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle,
+} from &quot;@/components/ui/item&quot;
+
+&lt;Item variant=&quot;outline&quot;&gt;
+  &lt;ItemMedia variant=&quot;icon&quot;&gt;&lt;AlertTriangleIcon /&gt;&lt;/ItemMedia&gt;
+  &lt;ItemContent&gt;
+    &lt;ItemTitle&gt;Security alert&lt;/ItemTitle&gt;
+    &lt;ItemDescription&gt;New login detected.&lt;/ItemDescription&gt;
+  &lt;/ItemContent&gt;
+  &lt;ItemActions&gt;&lt;Button variant=&quot;outline&quot; size=&quot;sm&quot;&gt;Review&lt;/Button&gt;&lt;/ItemActions&gt;
+&lt;/Item&gt;</code></pre>
+
+    <h3>Accessibility</h3>
+    <ul class="impl-list">
+      <li>Make an item a link with an <code>a</code>, so it gets the keyboard and link semantics. Don't put a click handler on a <code>div</code>.</li>
+      <li>A link item has one link: put the destination on the item itself, and keep other controls out of it. Buttons in <code>item-actions</code> belong to items that aren't links.</li>
+      <li>Decorative icons and images get <code>aria-hidden="true"</code> or an empty <code>alt</code>.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="examples">
+    <div class="section-head"><h2 id="examples">Examples</h2></div>
+
+    <h3 id="variant">Variant</h3>
+    <p class="small">Default has no border or fill, outline a 1px border, muted a solid <code>--muted</code> fill.</p>
+    <div class="example"><div class="example-stage"><div style="width:100%;max-width:560px;display:grid;gap:16px"><div class="item">
+  <div class="item-content">
+    <div class="item-title">Basic item</div>
+    <div class="item-description">A simple item with title and description.</div>
+  </div>
+  <div class="item-actions"><button type="button" class="btn" data-variant="outline" data-size="sm">Action</button></div>
+</div>
+<div class="item" data-variant="outline">
+  <div class="item-content">
+    <div class="item-title">Basic item</div>
+    <div class="item-description">A simple item with title and description.</div>
+  </div>
+  <div class="item-actions"><button type="button" class="btn" data-variant="outline" data-size="sm">Action</button></div>
+</div>
+<div class="item" data-variant="muted">
+  <div class="item-content">
+    <div class="item-title">Basic item</div>
+    <div class="item-description">A simple item with title and description.</div>
+  </div>
+  <div class="item-actions"><button type="button" class="btn" data-variant="outline" data-size="sm">Action</button></div>
+</div></div></div><pre class="code-block"><code>&lt;div class=&quot;item&quot;&gt;
+  &lt;div class=&quot;item-content&quot;&gt;
+    &lt;div class=&quot;item-title&quot;&gt;Basic item&lt;/div&gt;
+    &lt;div class=&quot;item-description&quot;&gt;A simple item with title and description.&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;item-actions&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;btn&quot; data-variant=&quot;outline&quot; data-size=&quot;sm&quot;&gt;Action&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;item&quot; data-variant=&quot;outline&quot;&gt;
+  &lt;div class=&quot;item-content&quot;&gt;
+    &lt;div class=&quot;item-title&quot;&gt;Basic item&lt;/div&gt;
+    &lt;div class=&quot;item-description&quot;&gt;A simple item with title and description.&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;item-actions&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;btn&quot; data-variant=&quot;outline&quot; data-size=&quot;sm&quot;&gt;Action&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;item&quot; data-variant=&quot;muted&quot;&gt;
+  &lt;div class=&quot;item-content&quot;&gt;
+    &lt;div class=&quot;item-title&quot;&gt;Basic item&lt;/div&gt;
+    &lt;div class=&quot;item-description&quot;&gt;A simple item with title and description.&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;item-actions&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;btn&quot; data-variant=&quot;outline&quot; data-size=&quot;sm&quot;&gt;Action&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+    <h3 id="size">Size</h3>
+    <p class="small">Default, <code>sm</code> and <code>xs</code> change the padding and the gap.</p>
+    <div class="example"><div class="example-stage"><div style="width:100%;max-width:560px;display:grid;gap:16px"><div class="item" data-variant="outline">
+  <div class="item-content">
+    <div class="item-title">Basic item</div>
+    <div class="item-description">A simple item with title and description.</div>
+  </div>
+  <div class="item-actions"><button type="button" class="btn" data-variant="outline" data-size="sm">Action</button></div>
+</div>
+<div class="item" data-variant="outline" data-size="sm">
+  <div class="item-content">
+    <div class="item-title">Basic item</div>
+    <div class="item-description">A simple item with title and description.</div>
+  </div>
+  <div class="item-actions"><button type="button" class="btn" data-variant="outline" data-size="sm">Action</button></div>
+</div>
+<div class="item" data-variant="outline" data-size="xs">
+  <div class="item-content">
+    <div class="item-title">Basic item</div>
+    <div class="item-description">A simple item with title and description.</div>
+  </div>
+  <div class="item-actions"><button type="button" class="btn" data-variant="outline" data-size="sm">Action</button></div>
+</div></div></div><pre class="code-block"><code>&lt;div class=&quot;item&quot; data-variant=&quot;outline&quot;&gt;
+  &lt;div class=&quot;item-content&quot;&gt;
+    &lt;div class=&quot;item-title&quot;&gt;Basic item&lt;/div&gt;
+    &lt;div class=&quot;item-description&quot;&gt;A simple item with title and description.&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;item-actions&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;btn&quot; data-variant=&quot;outline&quot; data-size=&quot;sm&quot;&gt;Action&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;item&quot; data-variant=&quot;outline&quot; data-size=&quot;sm&quot;&gt;
+  &lt;div class=&quot;item-content&quot;&gt;
+    &lt;div class=&quot;item-title&quot;&gt;Basic item&lt;/div&gt;
+    &lt;div class=&quot;item-description&quot;&gt;A simple item with title and description.&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;item-actions&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;btn&quot; data-variant=&quot;outline&quot; data-size=&quot;sm&quot;&gt;Action&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;item&quot; data-variant=&quot;outline&quot; data-size=&quot;xs&quot;&gt;
+  &lt;div class=&quot;item-content&quot;&gt;
+    &lt;div class=&quot;item-title&quot;&gt;Basic item&lt;/div&gt;
+    &lt;div class=&quot;item-description&quot;&gt;A simple item with title and description.&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;item-actions&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;btn&quot; data-variant=&quot;outline&quot; data-size=&quot;sm&quot;&gt;Action&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+    <h3 id="icon">Icon</h3>
+    <p class="small">A 16px icon in the media slot.</p>
+    <div class="example"><div class="example-stage"><div style="width:100%;max-width:560px;display:grid;gap:16px"><div class="item" data-variant="outline">
+  <div class="item-media" data-variant="icon"><svg data-icon="warning" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></div>
+  <div class="item-content">
+    <div class="item-title">Security alert</div>
+    <div class="item-description">New login detected from an unknown device.</div>
+  </div>
+  <div class="item-actions"><button type="button" class="btn" data-variant="outline" data-size="sm">Review</button></div>
+</div></div></div><pre class="code-block"><code>&lt;div class=&quot;item&quot; data-variant=&quot;outline&quot;&gt;
+  &lt;div class=&quot;item-media&quot; data-variant=&quot;icon&quot;&gt;&lt;svg data-icon=&quot;warning&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;&lt;/div&gt;
+  &lt;div class=&quot;item-content&quot;&gt;
+    &lt;div class=&quot;item-title&quot;&gt;Security alert&lt;/div&gt;
+    &lt;div class=&quot;item-description&quot;&gt;New login detected from an unknown device.&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;item-actions&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;btn&quot; data-variant=&quot;outline&quot; data-size=&quot;sm&quot;&gt;Review&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+    <h3 id="image">Image</h3>
+    <p class="small">A rounded image, 40px at default size (32px sm, 24px xs).</p>
+    <div class="example"><div class="example-stage"><div style="width:100%;max-width:560px;display:grid;gap:16px"><div class="item" data-variant="outline">
+  <div class="item-media" data-variant="image"><img src="../assets/apple-touch-icon.png" alt=""></div>
+  <div class="item-content">
+    <div class="item-title">Nuvinci N380 hub</div>
+    <div class="item-description">Continuously variable hub.</div>
+  </div>
+</div>
+<div class="item" data-variant="outline" data-size="sm">
+  <div class="item-media" data-variant="image"><img src="../assets/apple-touch-icon.png" alt=""></div>
+  <div class="item-content">
+    <div class="item-title">Shifter, left</div>
+    <div class="item-description">Twist shifter for the N380.</div>
+  </div>
+</div>
+<div class="item" data-variant="outline" data-size="xs">
+  <div class="item-media" data-variant="image"><img src="../assets/apple-touch-icon.png" alt=""></div>
+  <div class="item-content">
+    <div class="item-title">Cable set</div>
+    <div class="item-description">Two cables and housing.</div>
+  </div>
+</div></div></div><pre class="code-block"><code>&lt;div class=&quot;item&quot; data-variant=&quot;outline&quot;&gt;
+  &lt;div class=&quot;item-media&quot; data-variant=&quot;image&quot;&gt;&lt;img src=&quot;../assets/apple-touch-icon.png&quot; alt=&quot;&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;item-content&quot;&gt;
+    &lt;div class=&quot;item-title&quot;&gt;Nuvinci N380 hub&lt;/div&gt;
+    &lt;div class=&quot;item-description&quot;&gt;Continuously variable hub.&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;item&quot; data-variant=&quot;outline&quot; data-size=&quot;sm&quot;&gt;
+  &lt;div class=&quot;item-media&quot; data-variant=&quot;image&quot;&gt;&lt;img src=&quot;../assets/apple-touch-icon.png&quot; alt=&quot;&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;item-content&quot;&gt;
+    &lt;div class=&quot;item-title&quot;&gt;Shifter, left&lt;/div&gt;
+    &lt;div class=&quot;item-description&quot;&gt;Twist shifter for the N380.&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;item&quot; data-variant=&quot;outline&quot; data-size=&quot;xs&quot;&gt;
+  &lt;div class=&quot;item-media&quot; data-variant=&quot;image&quot;&gt;&lt;img src=&quot;../assets/apple-touch-icon.png&quot; alt=&quot;&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;item-content&quot;&gt;
+    &lt;div class=&quot;item-title&quot;&gt;Cable set&lt;/div&gt;
+    &lt;div class=&quot;item-description&quot;&gt;Two cables and housing.&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+    <h3 id="group">Group and separator</h3>
+    <p class="small">Wrap items in <code>.item-group</code> for the gap. A separator is an <code>hr class="item-separator"</code>.</p>
+    <div class="example"><div class="example-stage"><div style="width:100%;max-width:560px;display:grid;gap:16px"><div class="item-group">
+<div class="item">
+  <div class="item-media" data-variant="image"><img src="../assets/apple-touch-icon.png" alt=""></div>
+  <div class="item-content">
+    <div class="item-title">Nuvinci N380 hub</div>
+    <div class="item-description">Continuously variable hub.</div>
+  </div>
+  <div class="item-actions"><button type="button" class="btn" data-variant="outline" data-size="sm">Add</button></div>
+</div>
+<hr class="item-separator">
+<div class="item">
+  <div class="item-media" data-variant="image"><img src="../assets/apple-touch-icon.png" alt=""></div>
+  <div class="item-content">
+    <div class="item-title">Shifter, left</div>
+    <div class="item-description">Twist shifter for the N380.</div>
+  </div>
+  <div class="item-actions"><button type="button" class="btn" data-variant="outline" data-size="sm">Add</button></div>
+</div>
+<hr class="item-separator">
+<div class="item">
+  <div class="item-media" data-variant="image"><img src="../assets/apple-touch-icon.png" alt=""></div>
+  <div class="item-content">
+    <div class="item-title">Cable set</div>
+    <div class="item-description">Two cables and housing.</div>
+  </div>
+  <div class="item-actions"><button type="button" class="btn" data-variant="outline" data-size="sm">Add</button></div>
+</div>
+</div></div></div><pre class="code-block"><code>&lt;div class=&quot;item-group&quot;&gt;
+&lt;div class=&quot;item&quot;&gt;
+  &lt;div class=&quot;item-media&quot; data-variant=&quot;image&quot;&gt;&lt;img src=&quot;../assets/apple-touch-icon.png&quot; alt=&quot;&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;item-content&quot;&gt;
+    &lt;div class=&quot;item-title&quot;&gt;Nuvinci N380 hub&lt;/div&gt;
+    &lt;div class=&quot;item-description&quot;&gt;Continuously variable hub.&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;item-actions&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;btn&quot; data-variant=&quot;outline&quot; data-size=&quot;sm&quot;&gt;Add&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;hr class=&quot;item-separator&quot;&gt;
+&lt;div class=&quot;item&quot;&gt;
+  &lt;div class=&quot;item-media&quot; data-variant=&quot;image&quot;&gt;&lt;img src=&quot;../assets/apple-touch-icon.png&quot; alt=&quot;&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;item-content&quot;&gt;
+    &lt;div class=&quot;item-title&quot;&gt;Shifter, left&lt;/div&gt;
+    &lt;div class=&quot;item-description&quot;&gt;Twist shifter for the N380.&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;item-actions&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;btn&quot; data-variant=&quot;outline&quot; data-size=&quot;sm&quot;&gt;Add&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;hr class=&quot;item-separator&quot;&gt;
+&lt;div class=&quot;item&quot;&gt;
+  &lt;div class=&quot;item-media&quot; data-variant=&quot;image&quot;&gt;&lt;img src=&quot;../assets/apple-touch-icon.png&quot; alt=&quot;&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;item-content&quot;&gt;
+    &lt;div class=&quot;item-title&quot;&gt;Cable set&lt;/div&gt;
+    &lt;div class=&quot;item-description&quot;&gt;Two cables and housing.&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;item-actions&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;btn&quot; data-variant=&quot;outline&quot; data-size=&quot;sm&quot;&gt;Add&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+    <h3 id="link">Link</h3>
+    <p class="small">An Item that is an <code>a</code> gets a solid <code>--muted</code> fill on hover (<code>--secondary-hover</code> for the muted variant, so it still shows). A plain <code>div</code> has no hover.</p>
+    <div class="example"><div class="example-stage"><div style="width:100%;max-width:560px;display:grid;gap:16px"><a class="item" href="#">
+  <div class="item-content">
+    <div class="item-title">Release notes</div>
+    <div class="item-description">What changed in firmware 2.4.</div>
+  </div>
+  <div class="item-actions"><svg data-icon="chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></div>
+</a></div></div><pre class="code-block"><code>&lt;a class=&quot;item&quot; href=&quot;#&quot;&gt;
+  &lt;div class=&quot;item-content&quot;&gt;
+    &lt;div class=&quot;item-title&quot;&gt;Release notes&lt;/div&gt;
+    &lt;div class=&quot;item-description&quot;&gt;What changed in firmware 2.4.&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;item-actions&quot;&gt;&lt;svg data-icon=&quot;chevron-right&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;&lt;/div&gt;
+&lt;/a&gt;</code></pre></div>
+    <h3 id="dropdown">In a dropdown menu</h3>
+    <p class="small">Items with a description work as rows in a Dropdown menu panel: use <code>data-size="xs"</code> and <code>role="menuitem"</code>. One-line action rows stay pills; two-line rows keep the Item radius.</p>
+    <div class="example"><div class="example-stage"><div style="width:100%;max-width:560px;display:grid;gap:16px;justify-items:center"><div class="dropdown-menu">
+  <button type="button" id="im-trigger" class="btn" data-variant="outline" aria-haspopup="menu" aria-controls="im-menu" aria-expanded="false">Components</button>
+  <div data-popover aria-hidden="true" data-side="bottom" data-align="start">
+    <div role="menu" id="im-menu" aria-labelledby="im-trigger">
+      <a class="item" href="#" data-size="xs" role="menuitem">
+  <div class="item-content">
+    <div class="item-title">Alert</div>
+    <div class="item-description">A callout for an error or warning</div>
+  </div>
+</a>
+      <a class="item" href="#" data-size="xs" role="menuitem">
+  <div class="item-content">
+    <div class="item-title">Buttons</div>
+    <div class="item-description">Variants, sizes, states and usage</div>
+  </div>
+</a>
+      <a class="item" href="#" data-size="xs" role="menuitem">
+  <div class="item-content">
+    <div class="item-title">Calendar</div>
+    <div class="item-description">Single date, range, month and year</div>
+  </div>
+</a>
+    </div>
+  </div>
+</div></div></div><pre class="code-block"><code>&lt;div class=&quot;dropdown-menu&quot;&gt;
+  &lt;button type=&quot;button&quot; id=&quot;im-trigger&quot; class=&quot;btn&quot; data-variant=&quot;outline&quot; aria-haspopup=&quot;menu&quot; aria-controls=&quot;im-menu&quot; aria-expanded=&quot;false&quot;&gt;Components&lt;/button&gt;
+  &lt;div data-popover aria-hidden=&quot;true&quot; data-side=&quot;bottom&quot; data-align=&quot;start&quot;&gt;
+    &lt;div role=&quot;menu&quot; id=&quot;im-menu&quot; aria-labelledby=&quot;im-trigger&quot;&gt;
+      &lt;a class=&quot;item&quot; href=&quot;#&quot; data-size=&quot;xs&quot; role=&quot;menuitem&quot;&gt;
+  &lt;div class=&quot;item-content&quot;&gt;
+    &lt;div class=&quot;item-title&quot;&gt;Alert&lt;/div&gt;
+    &lt;div class=&quot;item-description&quot;&gt;A callout for an error or warning&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/a&gt;
+      &lt;a class=&quot;item&quot; href=&quot;#&quot; data-size=&quot;xs&quot; role=&quot;menuitem&quot;&gt;
+  &lt;div class=&quot;item-content&quot;&gt;
+    &lt;div class=&quot;item-title&quot;&gt;Buttons&lt;/div&gt;
+    &lt;div class=&quot;item-description&quot;&gt;Variants, sizes, states and usage&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/a&gt;
+      &lt;a class=&quot;item&quot; href=&quot;#&quot; data-size=&quot;xs&quot; role=&quot;menuitem&quot;&gt;
+  &lt;div class=&quot;item-content&quot;&gt;
+    &lt;div class=&quot;item-title&quot;&gt;Calendar&lt;/div&gt;
+    &lt;div class=&quot;item-description&quot;&gt;Single date, range, month and year&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+
+  </section>
+
+</div>
+</main>
+<script src="../../tokens/icons.js"></script>
+<script src="../../tokens/enviolo-menu.js"></script>
+<script src="../assets/display.js"></script>
+<script src="../assets/docs.js"></script>
+</body>
+</html>

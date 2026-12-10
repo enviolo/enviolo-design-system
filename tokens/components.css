@@ -1,6 +1,6 @@
 /*
   Enviolo components.css (v0.7.6)
-  Plain-HTML component styles for websites and CMS templates: buttons, inputs, search, status pills, cards, alerts, tables, segmented control, calendar.
+  Plain-HTML component styles for websites and CMS templates: buttons, inputs, search, status pills, cards, alerts, tables, items, dropdown menus (with enviolo-menu.js), segmented control, calendar.
   Uses semantic tokens only (tokens/tokens.css). No hard-coded colours except the inverted
   `.on-dark` variants, which sit on imagery.
   Markup: a base class plus attributes, like shadcn's <Button variant size>:
@@ -119,6 +119,65 @@
 .table :is(th,td)[data-align="end"]{text-align:right}
 .table tr[data-state="selected"]{background:var(--muted)}
 @media (hover:hover){.table tbody tr:hover{background:var(--muted)}}
+
+/* ---------- Item ---------- */
+/* shadcn Luma's Item: a row with optional media, content (title and description), actions. Plain by default; a link Item gets a hover fill.
+   Variants (default, outline, muted) and sizes (default, sm, xs) as attributes. Radius --radius (multi-line rows, see Foundations > Layout > Radius).
+   <a class="item" href="#" data-variant="outline" data-size="sm"><div class="item-media" data-variant="icon"><svg>…</svg></div>
+     <div class="item-content"><div class="item-title">…</div><div class="item-description">…</div></div><div class="item-actions">…</div></a> */
+.item{display:flex;flex-wrap:wrap;align-items:center;gap:14px;width:100%;padding:14px 16px;border:1px solid transparent;border-radius:var(--radius);color:inherit;font-size:var(--text-sm);line-height:var(--text-sm--line-height);text-decoration:none;transition:background-color .1s}
+.item:where([data-variant="outline"]){border-color:var(--border)}
+.item:where([data-variant="muted"]){background:var(--muted)}
+.item:where([data-size="sm"]){padding:12px 14px}
+.item:where([data-size="xs"]){gap:10px;padding:10px 12px}
+@media (hover:hover){a.item:hover{background:var(--muted)}a.item:where([data-variant="muted"]):hover{background:var(--secondary-hover)}}
+.item-media{display:flex;flex:none;align-items:center;justify-content:center;gap:8px}
+.item:has(.item-description) > .item-media{align-self:flex-start;margin-top:2px}
+.item-media svg{width:16px;height:16px;pointer-events:none}
+.item-media:where([data-variant="image"]){width:40px;height:40px;overflow:hidden;border-radius:var(--radius)}
+.item-media:where([data-variant="image"]) img{width:100%;height:100%;object-fit:cover}
+.item:where([data-size="sm"]) .item-media:where([data-variant="image"]){width:32px;height:32px}
+.item:where([data-size="xs"]) .item-media:where([data-variant="image"]){width:24px;height:24px}
+.item-content{display:flex;flex:1;flex-direction:column;gap:4px;min-width:0}
+.item:where([data-size="xs"]) .item-content{gap:2px}
+.item-content + .item-content{flex:none}
+.item-title{display:flex;align-items:center;gap:8px;width:fit-content;max-width:100%;overflow:hidden;font-weight:var(--font-weight-medium);line-height:1.375;white-space:nowrap;text-overflow:ellipsis}
+.item-description{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;color:var(--muted-foreground);font-weight:var(--font-weight-normal);text-align:left}
+.item-description a{color:inherit;text-decoration:underline;text-underline-offset:4px}
+.item-actions{display:flex;align-items:center;gap:8px}
+.item-group{display:flex;flex-direction:column;gap:16px}
+.item-group:has(> .item[data-size="sm"]){gap:10px}
+.item-group:has(> .item[data-size="xs"]){gap:8px}
+hr.item-separator{height:1px;margin:8px 0;border:0;background:var(--border)}
+/* An Item inside a Dropdown menu panel keeps the Item look (radius, padding), not the pill menu row */
+.dropdown-menu .item[role="menuitem"]{width:100%;padding:10px 12px;border-radius:var(--radius);font-weight:inherit}
+
+/* ---------- Dropdown menu ---------- */
+/* Basecoat's markup with shadcn Luma's look. Behaviour: tokens/enviolo-menu.js (open/close, Esc, outside click, arrow keys, focus).
+   <div class="dropdown-menu"><button aria-haspopup="menu" aria-expanded="false" aria-controls="m">…</button>
+     <div data-popover aria-hidden="true" data-side="bottom" data-align="start"><div role="menu" id="m">
+       <div role="group"><div data-group-label>Label</div><div role="menuitem">Item <kbd>⌘K</kbd></div></div><hr role="separator">
+       <div role="menuitem" data-variant="destructive">Delete</div></div></div></div>
+   The popover is position:fixed (placed by the script), so a scrolling parent such as a table container can't clip it.
+   Panel radius: --radius-xl (14px; Luma uses 24px, we keep our tier, see Foundations > Layout > Radius). Rows are pills, as Luma's rounded-2xl rows are at 36px. */
+.dropdown-menu{position:relative;display:inline-block}
+.dropdown-menu > [data-popover]{position:fixed;z-index:50;min-width:12rem;max-height:calc(100dvh - 16px);overflow-y:auto;padding:6px;background:var(--popover);color:var(--popover-foreground);border:1px solid var(--border);border-radius:var(--radius-xl);box-shadow:0 12px 32px rgba(0,0,0,.16);font-size:var(--text-sm);line-height:var(--text-sm--line-height)}
+.dropdown-menu > [data-popover][aria-hidden="true"]{display:none}
+.dropdown-menu > [data-popover]:not([aria-hidden="true"]){animation:dd-in .14s ease-out}
+@keyframes dd-in{from{opacity:0;transform:translateY(-4px) scale(.98)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.dropdown-menu > [data-popover]:not([aria-hidden="true"]){animation:none}}
+.dropdown-menu [role="menu"]{outline:none}
+.dropdown-menu :is([role="menuitem"],[role="menuitemcheckbox"],[role="menuitemradio"]){display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:var(--radius-4xl);font-weight:var(--font-weight-medium);cursor:default;user-select:none;outline:none}
+.dropdown-menu :is([role="menuitem"],[role="menuitemcheckbox"],[role="menuitemradio"]):is(:focus,:focus-visible,[data-active]){background:var(--accent);color:var(--accent-foreground)}
+@media (hover:hover){.dropdown-menu :is([role="menuitem"],[role="menuitemcheckbox"],[role="menuitemradio"]):hover{background:var(--accent);color:var(--accent-foreground)}}
+.dropdown-menu [aria-disabled="true"]{opacity:.5;pointer-events:none}
+.dropdown-menu [role="menuitem"][data-variant="destructive"]{color:var(--destructive-text)}
+.dropdown-menu [role="menuitem"][data-variant="destructive"]:is(:focus,[data-active]){background:var(--destructive-bg);color:var(--destructive-text)}
+@media (hover:hover){.dropdown-menu [role="menuitem"][data-variant="destructive"]:hover{background:var(--destructive-bg);color:var(--destructive-text)}}
+.dropdown-menu [role="menuitem"] svg{width:16px;height:16px;flex:none;pointer-events:none}
+.dropdown-menu [role="menuitem"] kbd{margin-left:auto;font:inherit;font-size:var(--text-xs);letter-spacing:.1em;color:var(--muted-foreground)}
+.dropdown-menu [data-group-label]{padding:10px 12px;font-size:var(--text-xs);line-height:var(--text-xs--line-height);color:var(--muted-foreground)}
+.dropdown-menu hr[role="separator"]{height:1px;margin:6px -6px;border:0;background:var(--border)}
 
 /* ---------- Segmented control ---------- */
 /* A pill track for view switches and filters, not actions. The selected segment lifts to the page colour.

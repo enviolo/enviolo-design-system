@@ -68,7 +68,20 @@
     <div class="radii">
       <div><span style="border-radius:var(--radius-4xl)"></span><code>--radius-4xl</code>2rem · buttons, inputs</div>
       <div><span style="border-radius:var(--radius-xl)"></span><code>--radius-xl</code>14px · cards, menus, dialogs</div>
-      <div><span style="border-radius:var(--radius)"></span><code>--radius</code>10px · small containers</div>
+      <div><span style="border-radius:var(--radius)"></span><code>--radius</code>10px · small containers, multi-line rows</div>
+    </div>
+    <h3 id="l-radius-luma">Where we differ from shadcn Luma</h3>
+    <p class="small">Components follow shadcn's Luma style, but the radius is ours. Where Luma uses a bigger one, we use the nearest of our three tiers.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Component</th><th>shadcn Luma</th><th>Enviolo</th></tr></thead>
+        <tbody>
+          <tr><td>Card</td><td><code>rounded-4xl</code>, 32px, with a shadow and a faint ring</td><td><code>--radius-xl</code>, 14px, 1px border, no shadow</td></tr>
+          <tr><td>Dropdown menu panel</td><td><code>rounded-3xl</code>, 24px</td><td><code>--radius-xl</code>, 14px</td></tr>
+          <tr><td>Alert</td><td><code>rounded-2xl</code>, 16px</td><td><code>--radius-xl</code>, 14px</td></tr>
+          <tr><td>Dropdown menu rows</td><td><code>rounded-2xl</code>, 16px (about a pill at 36px high)</td><td><code>--radius-4xl</code>, a pill</td></tr>
+        </tbody>
+      </table>
     </div>
   </section>
 </div>

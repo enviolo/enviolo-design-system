@@ -6,7 +6,7 @@ Repo = design system itself. `design.md` = single source of rules; no restate el
 
 ## What's where
 
-- `design.md`: rules and spec. `tokens/tokens.css`: decided tokens only. `tokens/icons.js`: Tabler icon paths by semantic name (`EnvioloIcons`), loaded before `display.js`. `tokens/components.css`: web components, written as base class plus attributes (`class="btn" data-variant="secondary" data-size="sm"`).
+- `design.md`: rules and spec. `tokens/tokens.css`: decided tokens only. `tokens/icons.js`: Tabler icon paths by semantic name (`EnvioloIcons`), loaded before `display.js`. `tokens/enviolo-menu.js`: behaviour for `.dropdown-menu` (open, close, keys, focus). `tokens/components.css`: web components, written as base class plus attributes (`class="btn" data-variant="secondary" data-size="sm"`).
 - `docs/BACKLOG.md`: work still to do. Check before start something new; update when item ships or new one appears. `docs/CHANGELOG.md`: what changed, newest first; add line for every change that ships.
 - `index.html` (Overview) and `site/` (Foundations and Components pages, shared `assets/`): docs site, the frontend. `docs/`: project notes (backlog, changelog, research), not served. `sandboxes/`: example apps built with system, gitignored — local only, not part of shipped repo.
 

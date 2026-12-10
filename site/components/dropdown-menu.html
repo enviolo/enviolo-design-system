@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<title>Dropdown menu · Enviolo Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/docs-base.css">
+<link rel="stylesheet" href="../../tokens/components.css">
+<link rel="stylesheet" href="../assets/display.css">
+<link rel="stylesheet" href="../assets/docs.css">
+<script src="../assets/theme-init.js"></script>
+</head>
+<body data-page="components/dropdown-menu">
+<main class="wrap" id="main">
+<div class="view" data-view="components/dropdown-menu">
+
+  <div class="view-head">
+    <h1>Dropdown menu</h1>
+    <p class="lede">Displays a menu of actions or options, opened from a button.</p>
+  </div>
+
+  <div class="example"><div class="example-stage" style="min-height:300px;align-items:flex-start"><div class="dropdown-menu">
+  <button type="button" id="hero-trigger" class="btn" data-variant="outline" aria-haspopup="menu" aria-controls="hero-menu" aria-expanded="false">Open menu</button>
+  <div data-popover aria-hidden="true" data-side="bottom" data-align="start">
+    <div role="menu" id="hero-menu" aria-labelledby="hero-trigger">
+      <div role="menuitem"><svg data-icon="edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>Edit</div>
+      <div role="menuitem"><svg data-icon="copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>Duplicate</div>
+      <hr role="separator">
+      <div role="menuitem" data-variant="destructive"><svg data-icon="trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>Delete</div>
+    </div>
+  </div>
+</div></div><pre class="code-block"><code>&lt;div class=&quot;dropdown-menu&quot;&gt;
+  &lt;button type=&quot;button&quot; id=&quot;hero-trigger&quot; class=&quot;btn&quot; data-variant=&quot;outline&quot; aria-haspopup=&quot;menu&quot; aria-controls=&quot;hero-menu&quot; aria-expanded=&quot;false&quot;&gt;Open menu&lt;/button&gt;
+  &lt;div data-popover aria-hidden=&quot;true&quot; data-side=&quot;bottom&quot; data-align=&quot;start&quot;&gt;
+    &lt;div role=&quot;menu&quot; id=&quot;hero-menu&quot; aria-labelledby=&quot;hero-trigger&quot;&gt;
+      &lt;div role=&quot;menuitem&quot;&gt;&lt;svg data-icon=&quot;edit&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;Edit&lt;/div&gt;
+      &lt;div role=&quot;menuitem&quot;&gt;&lt;svg data-icon=&quot;copy&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;Duplicate&lt;/div&gt;
+      &lt;hr role=&quot;separator&quot;&gt;
+      &lt;div role=&quot;menuitem&quot; data-variant=&quot;destructive&quot;&gt;&lt;svg data-icon=&quot;trash&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;Delete&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+
+  <section aria-labelledby="usage">
+    <div class="section-head"><h2 id="usage">Usage</h2><p class="small">Plain HTML uses Basecoat's markup (a <code>.dropdown-menu</code> wrapper with a trigger button and a popover) plus one small script. React uses shadcn/ui's <code>DropdownMenu</code>.</p></div>
+
+    <h3>Include CSS and script</h3>
+    <pre class="code-block"><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;tokens/tokens.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;tokens/components.css&quot;&gt;
+&lt;script src=&quot;tokens/enviolo-menu.js&quot;&gt;&lt;/script&gt;</code></pre>
+    <p class="small">The script has no dependencies. It finds every <code>.dropdown-menu</code> on load; call <code>EnvioloMenu.init(container)</code> for menus you add later.</p>
+
+    <h3>Add your menu HTML</h3>
+    <pre class="code-block"><code>&lt;div class=&quot;dropdown-menu&quot;&gt;
+  &lt;button type=&quot;button&quot; id=&quot;m-trigger&quot; class=&quot;btn&quot; data-variant=&quot;outline&quot;
+          aria-haspopup=&quot;menu&quot; aria-controls=&quot;m-menu&quot; aria-expanded=&quot;false&quot;&gt;Open&lt;/button&gt;
+  &lt;div data-popover aria-hidden=&quot;true&quot; data-side=&quot;bottom&quot; data-align=&quot;start&quot;&gt;
+    &lt;div role=&quot;menu&quot; id=&quot;m-menu&quot; aria-labelledby=&quot;m-trigger&quot;&gt;
+      &lt;div role=&quot;menuitem&quot;&gt;Edit&lt;/div&gt;
+      &lt;hr role=&quot;separator&quot;&gt;
+      &lt;div role=&quot;menuitem&quot; data-variant=&quot;destructive&quot;&gt;Delete&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+    <h3>HTML structure</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Element</th><th>Enviolo CSS</th><th>shadcn/ui</th></tr></thead>
+        <tbody>
+          <tr><td>Wrapper</td><td><code>class="dropdown-menu"</code></td><td><code>DropdownMenu</code></td></tr>
+          <tr><td>Trigger</td><td>the first <code>button</code>, with <code>aria-haspopup="menu"</code> and <code>aria-expanded</code></td><td><code>DropdownMenuTrigger</code></td></tr>
+          <tr><td>Popover</td><td><code>data-popover</code>, <code>aria-hidden</code>, <code>data-side</code> (top, bottom), <code>data-align</code> (start, center, end)</td><td><code>DropdownMenuContent</code> (<code>side</code>, <code>align</code>)</td></tr>
+          <tr><td>Menu</td><td><code>role="menu"</code></td><td>part of <code>DropdownMenuContent</code></td></tr>
+          <tr><td>Item</td><td><code>role="menuitem"</code>; <code>aria-disabled="true"</code> to disable</td><td><code>DropdownMenuItem</code></td></tr>
+          <tr><td>Destructive item</td><td><code>data-variant="destructive"</code></td><td><code>variant="destructive"</code></td></tr>
+          <tr><td>Group and label</td><td><code>role="group"</code>, <code>data-group-label</code></td><td><code>DropdownMenuGroup</code>, <code>DropdownMenuLabel</code></td></tr>
+          <tr><td>Separator</td><td><code>&lt;hr role="separator"&gt;</code></td><td><code>DropdownMenuSeparator</code></td></tr>
+          <tr><td>Shortcut</td><td><code>&lt;kbd&gt;</code> in the item, pushed to the end</td><td><code>DropdownMenuShortcut</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Look</h3>
+    <ul class="impl-list">
+      <li>Panel: minimum 12rem wide, 6px padding, <code>--popover</code> surface, 1px <code>--border</code>, menu shadow, <code>--radius-xl</code> (14px). shadcn Luma draws a 5% ring and a 24px radius; we keep our own radius tiers (Foundations › Layout › Radius).</li>
+      <li>Items: pill rows (<code>--radius-4xl</code>), 12px by 8px padding, 10px between icon and label, medium weight. Focus and hover use the solid <code>--accent</code>. Destructive items use <code>--destructive-text</code> and <code>--destructive-bg</code> (shadcn mixes <code>destructive/10</code>).</li>
+      <li>Group labels are <code>text-xs</code> muted. The separator is a 1px <code>--border</code> line.</li>
+      <li>The popover is fixed-positioned and flips above when there isn't room below, so a scrolling table container can't clip it.</li>
+    </ul>
+
+    <h3>Not covered yet</h3>
+    <p class="small">shadcn also has submenus, checkbox and radio items, and type-ahead. Enviolo CSS has none of these yet.</p>
+
+    <h3>React (shadcn/ui)</h3>
+    <pre class="code-block"><code>import {
+  DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger,
+} from &quot;@/components/ui/dropdown-menu&quot;
+
+&lt;DropdownMenu&gt;
+  &lt;DropdownMenuTrigger asChild&gt;&lt;Button variant=&quot;outline&quot;&gt;Open&lt;/Button&gt;&lt;/DropdownMenuTrigger&gt;
+  &lt;DropdownMenuContent&gt;
+    &lt;DropdownMenuItem&gt;Edit&lt;/DropdownMenuItem&gt;
+    &lt;DropdownMenuSeparator /&gt;
+    &lt;DropdownMenuItem variant=&quot;destructive&quot;&gt;Delete&lt;/DropdownMenuItem&gt;
+  &lt;/DropdownMenuContent&gt;
+&lt;/DropdownMenu&gt;</code></pre>
+
+    <h3>Keyboard and accessibility</h3>
+    <ul class="impl-list">
+      <li>On the trigger: Enter, Space or ArrowDown opens the menu and focuses the first item; ArrowUp focuses the last.</li>
+      <li>In the menu: ArrowUp and ArrowDown move, Home and End jump, Enter or Space activates, Esc closes and returns focus to the trigger, Tab closes. A click outside, a scroll or a resize also closes it.</li>
+      <li>Activating an item closes the menu and fires a bubbling <code>select</code> event on the item. Do the work in that handler.</li>
+      <li>Icon-only triggers need an <code>aria-label</code>. Decorative icons get <code>aria-hidden="true"</code>.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="examples">
+    <div class="section-head"><h2 id="examples">Examples</h2></div>
+
+    <h3 id="basic">Basic</h3>
+    <p class="small">A menu with groups, labels, shortcuts, a disabled item and separators.</p>
+    <div class="example"><div class="example-stage" style="min-height:300px;align-items:flex-start"><div class="dropdown-menu">
+  <button type="button" id="b-trigger" class="btn" data-variant="outline" aria-haspopup="menu" aria-controls="b-menu" aria-expanded="false">Open</button>
+  <div data-popover aria-hidden="true" data-side="bottom" data-align="start">
+    <div role="menu" id="b-menu" aria-labelledby="b-trigger">
+      <div role="group" aria-labelledby="b-acc">
+        <div data-group-label id="b-acc" aria-hidden="true">My Account</div>
+        <div role="menuitem">Profile <kbd>⇧⌘P</kbd></div>
+        <div role="menuitem">Billing <kbd>⌘B</kbd></div>
+        <div role="menuitem">Settings <kbd>⌘S</kbd></div>
+      </div>
+      <hr role="separator">
+      <div role="group">
+        <div role="menuitem">Team</div>
+        <div role="menuitem">New Team <kbd>⌘T</kbd></div>
+      </div>
+      <hr role="separator">
+      <div role="group">
+        <div role="menuitem">GitHub</div>
+        <div role="menuitem" aria-disabled="true">API</div>
+      </div>
+      <hr role="separator">
+      <div role="menuitem">Log out <kbd>⇧⌘Q</kbd></div>
+    </div>
+  </div>
+</div></div><pre class="code-block"><code>&lt;div class=&quot;dropdown-menu&quot;&gt;
+  &lt;button type=&quot;button&quot; id=&quot;b-trigger&quot; class=&quot;btn&quot; data-variant=&quot;outline&quot; aria-haspopup=&quot;menu&quot; aria-controls=&quot;b-menu&quot; aria-expanded=&quot;false&quot;&gt;Open&lt;/button&gt;
+  &lt;div data-popover aria-hidden=&quot;true&quot; data-side=&quot;bottom&quot; data-align=&quot;start&quot;&gt;
+    &lt;div role=&quot;menu&quot; id=&quot;b-menu&quot; aria-labelledby=&quot;b-trigger&quot;&gt;
+      &lt;div role=&quot;group&quot; aria-labelledby=&quot;b-acc&quot;&gt;
+        &lt;div data-group-label id=&quot;b-acc&quot; aria-hidden=&quot;true&quot;&gt;My Account&lt;/div&gt;
+        &lt;div role=&quot;menuitem&quot;&gt;Profile &lt;kbd&gt;⇧⌘P&lt;/kbd&gt;&lt;/div&gt;
+        &lt;div role=&quot;menuitem&quot;&gt;Billing &lt;kbd&gt;⌘B&lt;/kbd&gt;&lt;/div&gt;
+        &lt;div role=&quot;menuitem&quot;&gt;Settings &lt;kbd&gt;⌘S&lt;/kbd&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;hr role=&quot;separator&quot;&gt;
+      &lt;div role=&quot;group&quot;&gt;
+        &lt;div role=&quot;menuitem&quot;&gt;Team&lt;/div&gt;
+        &lt;div role=&quot;menuitem&quot;&gt;New Team &lt;kbd&gt;⌘T&lt;/kbd&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;hr role=&quot;separator&quot;&gt;
+      &lt;div role=&quot;group&quot;&gt;
+        &lt;div role=&quot;menuitem&quot;&gt;GitHub&lt;/div&gt;
+        &lt;div role=&quot;menuitem&quot; aria-disabled=&quot;true&quot;&gt;API&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;hr role=&quot;separator&quot;&gt;
+      &lt;div role=&quot;menuitem&quot;&gt;Log out &lt;kbd&gt;⇧⌘Q&lt;/kbd&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+    <h3 id="icons">Icons</h3>
+    <p class="small">A 16px icon before the label.</p>
+    <div class="example"><div class="example-stage" style="min-height:300px;align-items:flex-start"><div class="dropdown-menu">
+  <button type="button" id="i-trigger" class="btn" data-variant="outline" aria-haspopup="menu" aria-controls="i-menu" aria-expanded="false">Open</button>
+  <div data-popover aria-hidden="true" data-side="bottom" data-align="start">
+    <div role="menu" id="i-menu" aria-labelledby="i-trigger">
+      <div role="menuitem"><svg data-icon="user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>Profile</div>
+      <div role="menuitem"><svg data-icon="settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>Settings</div>
+      <div role="menuitem"><svg data-icon="mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>Messages</div>
+      <hr role="separator">
+      <div role="menuitem"><svg data-icon="logout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>Log out</div>
+    </div>
+  </div>
+</div></div><pre class="code-block"><code>&lt;div class=&quot;dropdown-menu&quot;&gt;
+  &lt;button type=&quot;button&quot; id=&quot;i-trigger&quot; class=&quot;btn&quot; data-variant=&quot;outline&quot; aria-haspopup=&quot;menu&quot; aria-controls=&quot;i-menu&quot; aria-expanded=&quot;false&quot;&gt;Open&lt;/button&gt;
+  &lt;div data-popover aria-hidden=&quot;true&quot; data-side=&quot;bottom&quot; data-align=&quot;start&quot;&gt;
+    &lt;div role=&quot;menu&quot; id=&quot;i-menu&quot; aria-labelledby=&quot;i-trigger&quot;&gt;
+      &lt;div role=&quot;menuitem&quot;&gt;&lt;svg data-icon=&quot;user&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;Profile&lt;/div&gt;
+      &lt;div role=&quot;menuitem&quot;&gt;&lt;svg data-icon=&quot;settings&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;Settings&lt;/div&gt;
+      &lt;div role=&quot;menuitem&quot;&gt;&lt;svg data-icon=&quot;mail&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;Messages&lt;/div&gt;
+      &lt;hr role=&quot;separator&quot;&gt;
+      &lt;div role=&quot;menuitem&quot;&gt;&lt;svg data-icon=&quot;logout&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;Log out&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+    <h3 id="destructive">Destructive</h3>
+    <p class="small">Use <code>data-variant="destructive"</code> for an item that removes something.</p>
+    <div class="example"><div class="example-stage" style="min-height:300px;align-items:flex-start"><div class="dropdown-menu">
+  <button type="button" id="d-trigger" class="btn" data-variant="outline" aria-haspopup="menu" aria-controls="d-menu" aria-expanded="false">Open</button>
+  <div data-popover aria-hidden="true" data-side="bottom" data-align="start">
+    <div role="menu" id="d-menu" aria-labelledby="d-trigger">
+      <div role="menuitem"><svg data-icon="edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>Edit</div>
+      <div role="menuitem"><svg data-icon="copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>Duplicate</div>
+      <hr role="separator">
+      <div role="menuitem" data-variant="destructive"><svg data-icon="trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>Delete</div>
+    </div>
+  </div>
+</div></div><pre class="code-block"><code>&lt;div class=&quot;dropdown-menu&quot;&gt;
+  &lt;button type=&quot;button&quot; id=&quot;d-trigger&quot; class=&quot;btn&quot; data-variant=&quot;outline&quot; aria-haspopup=&quot;menu&quot; aria-controls=&quot;d-menu&quot; aria-expanded=&quot;false&quot;&gt;Open&lt;/button&gt;
+  &lt;div data-popover aria-hidden=&quot;true&quot; data-side=&quot;bottom&quot; data-align=&quot;start&quot;&gt;
+    &lt;div role=&quot;menu&quot; id=&quot;d-menu&quot; aria-labelledby=&quot;d-trigger&quot;&gt;
+      &lt;div role=&quot;menuitem&quot;&gt;&lt;svg data-icon=&quot;edit&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;Edit&lt;/div&gt;
+      &lt;div role=&quot;menuitem&quot;&gt;&lt;svg data-icon=&quot;copy&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;Duplicate&lt;/div&gt;
+      &lt;hr role=&quot;separator&quot;&gt;
+      &lt;div role=&quot;menuitem&quot; data-variant=&quot;destructive&quot;&gt;&lt;svg data-icon=&quot;trash&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;Delete&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+    <h3 id="align">Align and side</h3>
+    <p class="small"><code>data-align="end"</code> lines the menu up with the trigger's right edge. <code>data-side="top"</code> opens it above.</p>
+    <div class="example"><div class="example-stage" style="min-height:300px;align-items:flex-end;justify-content:flex-end"><div class="dropdown-menu">
+  <button type="button" id="a-trigger" class="btn" data-variant="outline" aria-haspopup="menu" aria-controls="a-menu" aria-expanded="false">Open above, aligned end</button>
+  <div data-popover aria-hidden="true" data-side="top" data-align="end">
+    <div role="menu" id="a-menu" aria-labelledby="a-trigger">
+      <div role="menuitem"><svg data-icon="edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>Edit</div>
+      <div role="menuitem"><svg data-icon="copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>Duplicate</div>
+      <hr role="separator">
+      <div role="menuitem" data-variant="destructive"><svg data-icon="trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>Delete</div>
+    </div>
+  </div>
+</div></div><pre class="code-block"><code>&lt;div class=&quot;dropdown-menu&quot;&gt;
+  &lt;button type=&quot;button&quot; id=&quot;a-trigger&quot; class=&quot;btn&quot; data-variant=&quot;outline&quot; aria-haspopup=&quot;menu&quot; aria-controls=&quot;a-menu&quot; aria-expanded=&quot;false&quot;&gt;Open above, aligned end&lt;/button&gt;
+  &lt;div data-popover aria-hidden=&quot;true&quot; data-side=&quot;top&quot; data-align=&quot;end&quot;&gt;
+    &lt;div role=&quot;menu&quot; id=&quot;a-menu&quot; aria-labelledby=&quot;a-trigger&quot;&gt;
+      &lt;div role=&quot;menuitem&quot;&gt;&lt;svg data-icon=&quot;edit&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;Edit&lt;/div&gt;
+      &lt;div role=&quot;menuitem&quot;&gt;&lt;svg data-icon=&quot;copy&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;Duplicate&lt;/div&gt;
+      &lt;hr role=&quot;separator&quot;&gt;
+      &lt;div role=&quot;menuitem&quot; data-variant=&quot;destructive&quot;&gt;&lt;svg data-icon=&quot;trash&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;Delete&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+  </section>
+
+</div>
+</main>
+<script src="../../tokens/icons.js"></script>
+<script src="../../tokens/enviolo-menu.js"></script>
+<script src="../assets/display.js"></script>
+<script src="../assets/docs.js"></script>
+</body>
+</html>

@@ -237,8 +237,10 @@ Two secondary fonts add character in small doses: Volte Rounded for product and 
 | Token | Value | Applies to |
 |---|---|---|
 | `--radius-4xl` | 2rem (32px; full pill at our control heights, as in Basecoat Luma `.btn`) | Buttons, inputs, segmented controls, menu items, chips |
-| `--radius` | 10px | Small containers |
+| `--radius` | 10px | Small containers, multi-line rows (title + description) |
 | `--radius-xl` | 14px (`--radius` + 4px, shadcn `rounded-xl`) | Cards, menus, dialogs, frames |
+
+**Differs from Luma on purpose:** card 14px `--radius-xl` (Luma `rounded-4xl`, 32px, shadow and ring; ours 1px border, no shadow), dropdown menu panel 14px `--radius-xl` (Luma `rounded-3xl`, 24px), alert 14px (Luma `rounded-2xl`, 16px), menu rows pills (Luma `rounded-2xl`). New component: containers `--radius-xl` or `--radius`, controls and rows `--radius-4xl`; never add a tier for one component. Docs: Foundations › Layout › Radius.
 
 Off-tier on purpose: tiny marks (colour chips 3px, spacing bars and focus-ring corners 4px, inline `code` .25rem), device mockup (30px phone frame), Overview hero (18px). Everything else uses a tier token, never a raw px value.
 | — | 18px | Hero blocks |
@@ -328,7 +330,7 @@ Tailwind: `--breakpoint-sm: 37.5rem` (600px), `--breakpoint-md: 55rem` (880px), 
 
 ### 7.3 Navigation and menus
 
-- **Dropdown menus:** 272px, 6px padding, `--radius-xl` (14px), menu shadow. Rows are pills: 16px leading slot (checkmark for radio items), label, optional "Default" tag, trailing preview.
+- **Dropdown menus:** now a component (7.8). Display and nav menus on docs site keep own 272px pill-row style (docs-only).
 - **Direction:** menus anchored bottom-right open **upward**; submenus open **to side**; narrow screens: submenus overlay parent with Back item.
 - **Keyboard:** ↑/↓ move, Home/End jump, Esc closes and returns focus, ← opens side submenu, → returns.
 - **Disclosure:** secondary info hide behind ghost button with rotating chevron (`aria-expanded`).
@@ -364,6 +366,21 @@ Tailwind: `--breakpoint-sm: 37.5rem` (600px), `--breakpoint-md: 55rem` (880px), 
 - **States:** hover and `data-state="selected"` rows = solid `--muted` (shadcn mixes `bg-muted/50`; we use solid token, rule 7.1).
 - **Numbers:** right-align with `data-align="end"` on `th`/`td` (shadcn: `text-right`; Enviolo CSS has no utility classes). Caption shows centred below, as in shadcn.
 - **Accessibility:** `th scope`, `caption` when table needs a name, scrolling container gets `tabindex="0"`, `role="region"`, `aria-label`.
+
+### 7.8 Dropdown menu
+
+- **Structure** (Basecoat's markup): `.dropdown-menu` wrapper, trigger `button` (`aria-haspopup="menu"`, `aria-expanded`), `[data-popover]` (`aria-hidden`, `data-side` top/bottom, `data-align` start/center/end) holding `role="menu"` with `role="menuitem"`, `role="group"` + `data-group-label`, `hr role="separator"`, `kbd` shortcut. Behaviour: `tokens/enviolo-menu.js` (no dependencies). Docs page: `site/components/dropdown-menu.html`.
+- **Look** (shadcn Luma): panel min 12rem, 6px padding, `--popover`, 1px `--border`, menu shadow, radius `--radius-xl` (Luma 24px; we keep our tier, 5). Rows = pills (`--radius-4xl`), 12px 8px padding, 10px icon gap, medium weight; hover/focus solid `--accent`; destructive item `--destructive-text` on `--destructive-bg` (shadcn mixes `destructive/10`). Popover fixed-positioned, flips above when no room.
+- **Keyboard:** trigger Enter/Space/↓ opens first item, ↑ last; ↑/↓ move, Home/End jump, Enter/Space activate, Esc closes and returns focus, Tab closes. Outside click, scroll, resize close. Activated item fires bubbling `select` event.
+- **Not covered yet:** submenus, checkbox and radio items, type-ahead (shadcn has them).
+
+### 7.9 Item
+
+- **Structure** (shadcn Item, Basecoat-style classes): `.item` on `div` or `a`; optional `.item-media` (`data-variant="icon"` 16px or `"image"` 40px, 32 sm, 24 xs, `--radius`), `.item-content` with `.item-title` (one line, medium) and `.item-description` (muted, two lines max), optional `.item-actions`. `.item-group` + `hr.item-separator` for lists. Docs page: `site/components/item.html`. No header/footer parts yet.
+- **Variants:** default (no border), `outline` (1px `--border`), `muted` (solid `--muted`; shadcn mixes `bg-muted/50`). **Sizes:** default 16px 14px, `sm` 14px 12px, `xs` 12px 10px (gap 10px).
+- **Radius:** `--radius` at every size (multi-line row, 5). Luma `rounded-2xl` 16px.
+- **Hover:** only when item is `a`: solid `--muted` (`--secondary-hover` on muted variant, else invisible in light). Plain `div` has none.
+- **In menus:** item with description in a Dropdown menu panel (7.8): `data-size="xs"` + `role="menuitem"`. One-line action rows stay pills; two-line rows keep Item radius. Header nav rows should use this.
 
 ---
 

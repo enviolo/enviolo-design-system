@@ -426,7 +426,7 @@
 &lt;/div&gt;</code></pre></div>
 
     <h3 id="actions">Actions</h3>
-    <p class="small">A table with an actions column. shadcn opens a dropdown menu from the button; the dropdown menu is not built in Enviolo CSS yet (rules in design.md 7.3, no CSS), so here the button only shows the layout: a ghost icon button with an accessible name.</p>
+    <p class="small">A table with an actions column. Each row has a ghost icon button that opens a Dropdown menu (see Dropdown menu). The menu is fixed-positioned, so the scrolling table container does not clip it.</p>
     <div class="example"><div class="example-stage"><div style="width:100%"><div class="table-container">
   <table class="table">
     <thead>
@@ -440,17 +440,53 @@
       <tr>
         <th scope="row">Nuvinci N380 hub</th>
         <td data-align="end">&euro;189.00</td>
-        <td data-align="end"><button type="button" class="btn" data-variant="ghost" data-size="icon-sm" aria-label="Open menu"><svg data-icon="more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></button></td>
+        <td data-align="end">
+          <div class="dropdown-menu">
+            <button type="button" id="a0-trigger" class="btn" data-variant="ghost" data-size="icon-sm" aria-label="Open menu" aria-haspopup="menu" aria-controls="a0-menu" aria-expanded="false"><svg data-icon="more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></button>
+            <div data-popover aria-hidden="true" data-side="bottom" data-align="end">
+              <div role="menu" id="a0-menu" aria-labelledby="a0-trigger">
+                <div role="menuitem">Edit</div>
+                <div role="menuitem">Duplicate</div>
+                <hr role="separator">
+                <div role="menuitem" data-variant="destructive">Delete</div>
+              </div>
+            </div>
+          </div>
+        </td>
       </tr>
       <tr>
         <th scope="row">Shifter, left</th>
         <td data-align="end">&euro;42.50</td>
-        <td data-align="end"><button type="button" class="btn" data-variant="ghost" data-size="icon-sm" aria-label="Open menu"><svg data-icon="more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></button></td>
+        <td data-align="end">
+          <div class="dropdown-menu">
+            <button type="button" id="a1-trigger" class="btn" data-variant="ghost" data-size="icon-sm" aria-label="Open menu" aria-haspopup="menu" aria-controls="a1-menu" aria-expanded="false"><svg data-icon="more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></button>
+            <div data-popover aria-hidden="true" data-side="bottom" data-align="end">
+              <div role="menu" id="a1-menu" aria-labelledby="a1-trigger">
+                <div role="menuitem">Edit</div>
+                <div role="menuitem">Duplicate</div>
+                <hr role="separator">
+                <div role="menuitem" data-variant="destructive">Delete</div>
+              </div>
+            </div>
+          </div>
+        </td>
       </tr>
       <tr>
         <th scope="row">Cable set</th>
         <td data-align="end">&euro;14.90</td>
-        <td data-align="end"><button type="button" class="btn" data-variant="ghost" data-size="icon-sm" aria-label="Open menu"><svg data-icon="more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></button></td>
+        <td data-align="end">
+          <div class="dropdown-menu">
+            <button type="button" id="a2-trigger" class="btn" data-variant="ghost" data-size="icon-sm" aria-label="Open menu" aria-haspopup="menu" aria-controls="a2-menu" aria-expanded="false"><svg data-icon="more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></button>
+            <div data-popover aria-hidden="true" data-side="bottom" data-align="end">
+              <div role="menu" id="a2-menu" aria-labelledby="a2-trigger">
+                <div role="menuitem">Edit</div>
+                <div role="menuitem">Duplicate</div>
+                <hr role="separator">
+                <div role="menuitem" data-variant="destructive">Delete</div>
+              </div>
+            </div>
+          </div>
+        </td>
       </tr>
     </tbody>
   </table>
@@ -467,17 +503,53 @@
       &lt;tr&gt;
         &lt;th scope=&quot;row&quot;&gt;Nuvinci N380 hub&lt;/th&gt;
         &lt;td data-align=&quot;end&quot;&gt;&amp;euro;189.00&lt;/td&gt;
-        &lt;td data-align=&quot;end&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;btn&quot; data-variant=&quot;ghost&quot; data-size=&quot;icon-sm&quot; aria-label=&quot;Open menu&quot;&gt;&lt;svg data-icon=&quot;more&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/td&gt;
+        &lt;td data-align=&quot;end&quot;&gt;
+          &lt;div class=&quot;dropdown-menu&quot;&gt;
+            &lt;button type=&quot;button&quot; id=&quot;a0-trigger&quot; class=&quot;btn&quot; data-variant=&quot;ghost&quot; data-size=&quot;icon-sm&quot; aria-label=&quot;Open menu&quot; aria-haspopup=&quot;menu&quot; aria-controls=&quot;a0-menu&quot; aria-expanded=&quot;false&quot;&gt;&lt;svg data-icon=&quot;more&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;&lt;/button&gt;
+            &lt;div data-popover aria-hidden=&quot;true&quot; data-side=&quot;bottom&quot; data-align=&quot;end&quot;&gt;
+              &lt;div role=&quot;menu&quot; id=&quot;a0-menu&quot; aria-labelledby=&quot;a0-trigger&quot;&gt;
+                &lt;div role=&quot;menuitem&quot;&gt;Edit&lt;/div&gt;
+                &lt;div role=&quot;menuitem&quot;&gt;Duplicate&lt;/div&gt;
+                &lt;hr role=&quot;separator&quot;&gt;
+                &lt;div role=&quot;menuitem&quot; data-variant=&quot;destructive&quot;&gt;Delete&lt;/div&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/td&gt;
       &lt;/tr&gt;
       &lt;tr&gt;
         &lt;th scope=&quot;row&quot;&gt;Shifter, left&lt;/th&gt;
         &lt;td data-align=&quot;end&quot;&gt;&amp;euro;42.50&lt;/td&gt;
-        &lt;td data-align=&quot;end&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;btn&quot; data-variant=&quot;ghost&quot; data-size=&quot;icon-sm&quot; aria-label=&quot;Open menu&quot;&gt;&lt;svg data-icon=&quot;more&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/td&gt;
+        &lt;td data-align=&quot;end&quot;&gt;
+          &lt;div class=&quot;dropdown-menu&quot;&gt;
+            &lt;button type=&quot;button&quot; id=&quot;a1-trigger&quot; class=&quot;btn&quot; data-variant=&quot;ghost&quot; data-size=&quot;icon-sm&quot; aria-label=&quot;Open menu&quot; aria-haspopup=&quot;menu&quot; aria-controls=&quot;a1-menu&quot; aria-expanded=&quot;false&quot;&gt;&lt;svg data-icon=&quot;more&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;&lt;/button&gt;
+            &lt;div data-popover aria-hidden=&quot;true&quot; data-side=&quot;bottom&quot; data-align=&quot;end&quot;&gt;
+              &lt;div role=&quot;menu&quot; id=&quot;a1-menu&quot; aria-labelledby=&quot;a1-trigger&quot;&gt;
+                &lt;div role=&quot;menuitem&quot;&gt;Edit&lt;/div&gt;
+                &lt;div role=&quot;menuitem&quot;&gt;Duplicate&lt;/div&gt;
+                &lt;hr role=&quot;separator&quot;&gt;
+                &lt;div role=&quot;menuitem&quot; data-variant=&quot;destructive&quot;&gt;Delete&lt;/div&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/td&gt;
       &lt;/tr&gt;
       &lt;tr&gt;
         &lt;th scope=&quot;row&quot;&gt;Cable set&lt;/th&gt;
         &lt;td data-align=&quot;end&quot;&gt;&amp;euro;14.90&lt;/td&gt;
-        &lt;td data-align=&quot;end&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;btn&quot; data-variant=&quot;ghost&quot; data-size=&quot;icon-sm&quot; aria-label=&quot;Open menu&quot;&gt;&lt;svg data-icon=&quot;more&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/td&gt;
+        &lt;td data-align=&quot;end&quot;&gt;
+          &lt;div class=&quot;dropdown-menu&quot;&gt;
+            &lt;button type=&quot;button&quot; id=&quot;a2-trigger&quot; class=&quot;btn&quot; data-variant=&quot;ghost&quot; data-size=&quot;icon-sm&quot; aria-label=&quot;Open menu&quot; aria-haspopup=&quot;menu&quot; aria-controls=&quot;a2-menu&quot; aria-expanded=&quot;false&quot;&gt;&lt;svg data-icon=&quot;more&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;&lt;/button&gt;
+            &lt;div data-popover aria-hidden=&quot;true&quot; data-side=&quot;bottom&quot; data-align=&quot;end&quot;&gt;
+              &lt;div role=&quot;menu&quot; id=&quot;a2-menu&quot; aria-labelledby=&quot;a2-trigger&quot;&gt;
+                &lt;div role=&quot;menuitem&quot;&gt;Edit&lt;/div&gt;
+                &lt;div role=&quot;menuitem&quot;&gt;Duplicate&lt;/div&gt;
+                &lt;hr role=&quot;separator&quot;&gt;
+                &lt;div role=&quot;menuitem&quot; data-variant=&quot;destructive&quot;&gt;Delete&lt;/div&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/td&gt;
       &lt;/tr&gt;
     &lt;/tbody&gt;
   &lt;/table&gt;
@@ -489,6 +561,7 @@
 </div>
 </main>
 <script src="../../tokens/icons.js"></script>
+<script src="../../tokens/enviolo-menu.js"></script>
 <script src="../assets/display.js"></script>
 <script src="../assets/docs.js"></script>
 </body>
