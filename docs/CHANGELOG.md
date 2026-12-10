@@ -6,7 +6,7 @@ Planned work in [BACKLOG.md](BACKLOG.md).
 
 ## v0.7.7
 
-Draft, not released.
+Released 2026-12-10.
 
 - **New component: Dropdown menu.** `.dropdown-menu` in `tokens/components.css` (Basecoat's markup, shadcn Luma look, solid tokens) and `tokens/enviolo-menu.js` (open and close, Esc, outside click, arrow keys, Home and End, focus return, bubbling `select` event, fixed positioning with flip). Items: menuitem, destructive, disabled, group label, separator, shortcut. Not yet: submenus, checkbox and radio items, type-ahead. Components page `site/components/dropdown-menu.html` (panel radius `--radius-xl`, 14px), rule in design.md 7.8. The Table Actions example now opens a real menu. First of the overlay family. `tokens/components.css`, `tokens/enviolo-menu.js`, `design.md`, `site/components/dropdown-menu.html`, `site/components/table.html`, `site/assets/docs.js`.
 - **Radius decision: keep our tiers, documented in Foundations.** Dropdown menu panel stays `--radius-xl` (14px), not Luma's 24px; no new radius tier. Foundations › Layout › Radius gets a "Where we differ from shadcn Luma" table (card, menu panel, alert, menu rows); design.md 5 has the same rule. `site/foundations/layout.html`, `design.md`, `tokens/components.css`.
