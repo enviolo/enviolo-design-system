@@ -114,7 +114,7 @@ Tokens: `--brand-50…950`. Names = labels only, no `--brand-coral`. Hex values:
 
 - **Organic hero** (preferred): `radial-gradient(ellipse 1200px 760px at 100% 100%, 50 0%, 100 10%, 200 20%, … 900 90%, 950 100%)`: all 11 steps at even 10% intervals, glow in bottom right corner, dark far side under text. Even spacing avoid visible bands where step spacing change. Optional one-time sunrise on load: centre rise from below bottom edge while opacity go .25 to 1 (CSS `@property`, ~10s; static under `prefers-reduced-motion`). Faint noise overlay (~7% white) so dark steps don't band. Spec and CSS: docs site Patterns › Hero (`site/patterns/hero.html`).
 - **Sky**: `linear-gradient(180deg, 950, 900, 800, 700, 600, 500, 300, 200, 100, 50)`
-- **Sunset, 4 steps**: `linear-gradient(90deg, 50 0%, 200 20%, 800 80%, 950 100%)`. Light alternative to Sky.
+- **Full ramp, 11 steps**: `linear-gradient(90deg, 50 0%, 100 10%, 200 20%, … 900 90%, 950 100%)`, even 10% intervals. **Sunset, 4 steps**: `linear-gradient(90deg, 50 0%, 200 20%, 800 80%, 950 100%)`: same strip with fewer stops, max 10/255 per colour channel off (computed in sRGB), not visible.
 - **Sunset glow**: `linear-gradient(120deg, 50, 100, 200)` · **Dusk**: `linear-gradient(120deg, 200, 500, 700)` · **Night**: `linear-gradient(180deg, 800, 900, 950)`
 - **Volume** (hubs, spheres, product glow): `radial-gradient(circle at 34% 30%, 50, 100, 200, 300, 400, 600, 700, 800, 900)`
 
