@@ -6,7 +6,7 @@ Planned work in [BACKLOG.md](BACKLOG.md).
 
 ## v0.7.6
 
-Draft, not released.
+Released 2026-12-10.
 
 - **New component: Alert.** `.alert` in `tokens/components.css`: bordered card like shadcn's with optional icon, `.alert-title`, `.alert-description` and `.alert-action` (top right, small default button (`data-size="sm"`), 10px from the top and 12px from the right, as in shadcn Luma). Spacing checked against shadcn Luma's alert source: 16px by 12px padding, 2px between title and description, 10px icon gap. Variants: default (white), and status variants `destructive`, `warning`, `success`, `info` like shadcn's custom-colour alert: `--{status}-bg` fill, `--{status}-border`, `--{status}-text` icon and title, solid, no mixes. Components page `site/components/alert.html`, rule in design.md 7.6. First of the display family from the components gap. `tokens/components.css`, `design.md`, `site/components/alert.html`, `site/assets/docs.js`.
 - **New status tokens `--{status}-border`.** `--destructive-border`, `--success-border`, `--warning-border`, `--info-border`: step 200 in light, 900 in dark (shadcn's custom-colour alert steps), mapped in the Tailwind theme as `border-{status}-border`. design.md 3.3, Colour page, `tokens/tokens.css`.
