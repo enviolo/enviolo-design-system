@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<title>Table · Enviolo Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/docs-base.css">
+<link rel="stylesheet" href="../../tokens/components.css">
+<link rel="stylesheet" href="../assets/display.css">
+<link rel="stylesheet" href="../assets/docs.css">
+<script src="../assets/theme-init.js"></script>
+</head>
+<body data-page="components/table">
+<main class="wrap" id="main">
+<div class="view" data-view="components/table">
+
+  <div class="view-head">
+    <h1>Table</h1>
+    <p class="lede">A responsive table for rows of data. No frame: the rows are separated by thin lines, and the page around it gives the structure.</p>
+  </div>
+
+  <div class="example"><div class="example-stage"><div style="width:100%"><div class="table-container">
+  <table class="table">
+    <caption>A list of your recent invoices.</caption>
+    <thead>
+      <tr>
+        <th scope="col">Invoice</th>
+        <th scope="col">Status</th>
+        <th scope="col">Method</th>
+        <th scope="col" data-align="end">Amount</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">INV001</th>
+        <td>Paid</td>
+        <td>Credit card</td>
+        <td data-align="end">&euro;250.00</td>
+      </tr>
+      <tr>
+        <th scope="row">INV002</th>
+        <td>Pending</td>
+        <td>PayPal</td>
+        <td data-align="end">&euro;150.00</td>
+      </tr>
+      <tr>
+        <th scope="row">INV003</th>
+        <td>Unpaid</td>
+        <td>Bank transfer</td>
+        <td data-align="end">&euro;350.00</td>
+      </tr>
+      <tr>
+        <th scope="row">INV004</th>
+        <td>Paid</td>
+        <td>Credit card</td>
+        <td data-align="end">&euro;450.00</td>
+      </tr>
+      <tr>
+        <th scope="row">INV005</th>
+        <td>Paid</td>
+        <td>PayPal</td>
+        <td data-align="end">&euro;550.00</td>
+      </tr>
+      <tr>
+        <th scope="row">INV006</th>
+        <td>Pending</td>
+        <td>Bank transfer</td>
+        <td data-align="end">&euro;200.00</td>
+      </tr>
+      <tr>
+        <th scope="row">INV007</th>
+        <td>Unpaid</td>
+        <td>Credit card</td>
+        <td data-align="end">&euro;300.00</td>
+      </tr>
+    </tbody>
+    <tfoot>
+      <tr>
+        <td colspan="3">Total</td>
+        <td data-align="end">&euro;2,250.00</td>
+      </tr>
+    </tfoot>
+  </table>
+</div></div></div><pre class="code-block"><code>&lt;div class=&quot;table-container&quot;&gt;
+  &lt;table class=&quot;table&quot;&gt;
+    &lt;caption&gt;A list of your recent invoices.&lt;/caption&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;
+        &lt;th scope=&quot;col&quot;&gt;Invoice&lt;/th&gt;
+        &lt;th scope=&quot;col&quot;&gt;Status&lt;/th&gt;
+        &lt;th scope=&quot;col&quot;&gt;Method&lt;/th&gt;
+        &lt;th scope=&quot;col&quot; data-align=&quot;end&quot;&gt;Amount&lt;/th&gt;
+      &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;
+        &lt;th scope=&quot;row&quot;&gt;INV001&lt;/th&gt;
+        &lt;td&gt;Paid&lt;/td&gt;
+        &lt;td&gt;Credit card&lt;/td&gt;
+        &lt;td data-align=&quot;end&quot;&gt;&amp;euro;250.00&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;th scope=&quot;row&quot;&gt;INV002&lt;/th&gt;
+        &lt;td&gt;Pending&lt;/td&gt;
+        &lt;td&gt;PayPal&lt;/td&gt;
+        &lt;td data-align=&quot;end&quot;&gt;&amp;euro;150.00&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;th scope=&quot;row&quot;&gt;INV003&lt;/th&gt;
+        &lt;td&gt;Unpaid&lt;/td&gt;
+        &lt;td&gt;Bank transfer&lt;/td&gt;
+        &lt;td data-align=&quot;end&quot;&gt;&amp;euro;350.00&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;th scope=&quot;row&quot;&gt;INV004&lt;/th&gt;
+        &lt;td&gt;Paid&lt;/td&gt;
+        &lt;td&gt;Credit card&lt;/td&gt;
+        &lt;td data-align=&quot;end&quot;&gt;&amp;euro;450.00&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;th scope=&quot;row&quot;&gt;INV005&lt;/th&gt;
+        &lt;td&gt;Paid&lt;/td&gt;
+        &lt;td&gt;PayPal&lt;/td&gt;
+        &lt;td data-align=&quot;end&quot;&gt;&amp;euro;550.00&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;th scope=&quot;row&quot;&gt;INV006&lt;/th&gt;
+        &lt;td&gt;Pending&lt;/td&gt;
+        &lt;td&gt;Bank transfer&lt;/td&gt;
+        &lt;td data-align=&quot;end&quot;&gt;&amp;euro;200.00&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;th scope=&quot;row&quot;&gt;INV007&lt;/th&gt;
+        &lt;td&gt;Unpaid&lt;/td&gt;
+        &lt;td&gt;Credit card&lt;/td&gt;
+        &lt;td data-align=&quot;end&quot;&gt;&amp;euro;300.00&lt;/td&gt;
+      &lt;/tr&gt;
+    &lt;/tbody&gt;
+    &lt;tfoot&gt;
+      &lt;tr&gt;
+        &lt;td colspan=&quot;3&quot;&gt;Total&lt;/td&gt;
+        &lt;td data-align=&quot;end&quot;&gt;&amp;euro;2,250.00&lt;/td&gt;
+      &lt;/tr&gt;
+    &lt;/tfoot&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</code></pre></div>
+
+  <section aria-labelledby="usage">
+    <div class="section-head"><h2 id="usage">Usage</h2><p class="small">Plain HTML uses a <code>.table</code> on a native <code>table</code>, inside a <code>.table-container</code> that scrolls on narrow screens. React uses shadcn/ui's <code>Table</code>.</p></div>
+
+    <h3>Include CSS</h3>
+    <pre class="code-block"><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;tokens/tokens.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;tokens/components.css&quot;&gt;</code></pre>
+
+    <h3>Add your table HTML</h3>
+    <pre class="code-block"><code>&lt;div class=&quot;table-container&quot;&gt;
+  &lt;table class=&quot;table&quot;&gt;
+    &lt;caption&gt;Table caption&lt;/caption&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;Heading&lt;/th&gt;&lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;&lt;td&gt;Cell&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;
+    &lt;tfoot&gt;
+      &lt;tr&gt;&lt;td&gt;Footer&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tfoot&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</code></pre>
+    <p class="small">The caption, footer and container are optional. Use the native table elements; the class only styles them.</p>
+
+    <h3>HTML structure</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Element</th><th>Enviolo CSS</th><th>shadcn/ui</th></tr></thead>
+        <tbody>
+          <tr><td>Scroll wrapper</td><td><code>class="table-container"</code></td><td><code>Table</code> (renders the container)</td></tr>
+          <tr><td>Table</td><td><code>&lt;table class="table"&gt;</code></td><td><code>Table</code></td></tr>
+          <tr><td>Header</td><td><code>&lt;thead&gt;</code>, <code>&lt;th scope="col"&gt;</code></td><td><code>TableHeader</code>, <code>TableHead</code></td></tr>
+          <tr><td>Body, row, cell</td><td><code>&lt;tbody&gt;</code>, <code>&lt;tr&gt;</code>, <code>&lt;td&gt;</code></td><td><code>TableBody</code>, <code>TableRow</code>, <code>TableCell</code></td></tr>
+          <tr><td>Row header (first column)</td><td><code>&lt;th scope="row"&gt;</code> in the body, semibold</td><td><code>TableCell</code> with <code>font-medium</code></td></tr>
+          <tr><td>Footer (optional)</td><td><code>&lt;tfoot&gt;</code></td><td><code>TableFooter</code></td></tr>
+          <tr><td>Caption (optional)</td><td><code>&lt;caption&gt;</code>, shown below</td><td><code>TableCaption</code></td></tr>
+          <tr><td>Selected row</td><td><code>data-state="selected"</code> on a <code>tr</code></td><td><code>data-state="selected"</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Look</h3>
+    <ul class="impl-list">
+      <li><code>text-sm</code>. Header cells are medium weight, 48px high, with 12px side padding. Body cells have 12px padding.</li>
+      <li>A 1px <code>--border</code> line under every row, none under the last row of the body. A footer has a line above it and a <code>--muted</code> fill.</li>
+      <li>Hover and selected rows use the solid <code>--muted</code> fill. shadcn mixes <code>bg-muted/50</code> for hover; we use a solid token.</li>
+      <li>The first column is a row header (<code>th scope="row"</code>), semibold like the header row, so the identifier of each row stands out. shadcn does this with <code>font-medium</code> on the first cell.</li>
+      <li>Cells don't wrap. The container scrolls sideways when the table is wider than the screen.</li>
+    </ul>
+
+    <h3>React (shadcn/ui)</h3>
+    <pre class="code-block"><code>import {
+  Table, TableBody, TableCaption, TableCell, TableFooter, TableHead, TableHeader, TableRow,
+} from &quot;@/components/ui/table&quot;
+
+&lt;Table&gt;
+  &lt;TableCaption&gt;A list of your recent invoices.&lt;/TableCaption&gt;
+  &lt;TableHeader&gt;
+    &lt;TableRow&gt;&lt;TableHead&gt;Invoice&lt;/TableHead&gt;&lt;TableHead className=&quot;text-right&quot;&gt;Amount&lt;/TableHead&gt;&lt;/TableRow&gt;
+  &lt;/TableHeader&gt;
+  &lt;TableBody&gt;
+    &lt;TableRow&gt;&lt;TableCell className=&quot;font-medium&quot;&gt;INV001&lt;/TableCell&gt;&lt;TableCell className=&quot;text-right&quot;&gt;&amp;euro;250.00&lt;/TableCell&gt;&lt;/TableRow&gt;
+  &lt;/TableBody&gt;
+&lt;/Table&gt;</code></pre>
+    <p class="small">In React, right-align numbers with <code>text-right</code> on the cell, as shadcn does. Enviolo CSS has no utility classes, so use <code>data-align="end"</code> on the header and its cells.</p>
+
+    <h3>Accessibility</h3>
+    <ul class="impl-list">
+      <li>Use <code>th</code> with <code>scope="col"</code> (or <code>scope="row"</code>) so screen readers announce the heading for each cell.</li>
+      <li>Add a <code>caption</code> when the table needs a name. Hide it visually only if a heading already names the table.</li>
+      <li>If the table scrolls, give the container <code>tabindex="0"</code>, <code>role="region"</code> and an <code>aria-label</code> so keyboard users can scroll it.</li>
+      <li>A table is for data. Don't use it for layout.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="examples">
+    <div class="section-head"><h2 id="examples">Examples</h2></div>
+
+    <h3 id="basic">Basic</h3>
+    <p class="small">A table with a caption, header row and rows. Numbers are right-aligned with <code>data-align="end"</code>.</p>
+    <div class="example"><div class="example-stage"><div style="width:100%"><div class="table-container">
+  <table class="table">
+    <caption>A list of your recent invoices.</caption>
+    <thead>
+      <tr>
+        <th scope="col">Invoice</th>
+        <th scope="col">Status</th>
+        <th scope="col">Method</th>
+        <th scope="col" data-align="end">Amount</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">INV001</th>
+        <td>Paid</td>
+        <td>Credit card</td>
+        <td data-align="end">&euro;250.00</td>
+      </tr>
+      <tr>
+        <th scope="row">INV002</th>
+        <td>Pending</td>
+        <td>PayPal</td>
+        <td data-align="end">&euro;150.00</td>
+      </tr>
+      <tr>
+        <th scope="row">INV003</th>
+        <td>Unpaid</td>
+        <td>Bank transfer</td>
+        <td data-align="end">&euro;350.00</td>
+      </tr>
+      <tr>
+        <th scope="row">INV004</th>
+        <td>Paid</td>
+        <td>Credit card</td>
+        <td data-align="end">&euro;450.00</td>
+      </tr>
+      <tr>
+        <th scope="row">INV005</th>
+        <td>Paid</td>
+        <td>PayPal</td>
+        <td data-align="end">&euro;550.00</td>
+      </tr>
+      <tr>
+        <th scope="row">INV006</th>
+        <td>Pending</td>
+        <td>Bank transfer</td>
+        <td data-align="end">&euro;200.00</td>
+      </tr>
+      <tr>
+        <th scope="row">INV007</th>
+        <td>Unpaid</td>
+        <td>Credit card</td>
+        <td data-align="end">&euro;300.00</td>
+      </tr>
+    </tbody>
+  </table>
+</div></div></div><pre class="code-block"><code>&lt;div class=&quot;table-container&quot;&gt;
+  &lt;table class=&quot;table&quot;&gt;
+    &lt;caption&gt;A list of your recent invoices.&lt;/caption&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;
+        &lt;th scope=&quot;col&quot;&gt;Invoice&lt;/th&gt;
+        &lt;th scope=&quot;col&quot;&gt;Status&lt;/th&gt;
+        &lt;th scope=&quot;col&quot;&gt;Method&lt;/th&gt;
+        &lt;th scope=&quot;col&quot; data-align=&quot;end&quot;&gt;Amount&lt;/th&gt;
+      &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;
+        &lt;th scope=&quot;row&quot;&gt;INV001&lt;/th&gt;
+        &lt;td&gt;Paid&lt;/td&gt;
+        &lt;td&gt;Credit card&lt;/td&gt;
+        &lt;td data-align=&quot;end&quot;&gt;&amp;euro;250.00&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;th scope=&quot;row&quot;&gt;INV002&lt;/th&gt;
+        &lt;td&gt;Pending&lt;/td&gt;
+        &lt;td&gt;PayPal&lt;/td&gt;
+        &lt;td data-align=&quot;end&quot;&gt;&amp;euro;150.00&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;th scope=&quot;row&quot;&gt;INV003&lt;/th&gt;
+        &lt;td&gt;Unpaid&lt;/td&gt;
+        &lt;td&gt;Bank transfer&lt;/td&gt;
+        &lt;td data-align=&quot;end&quot;&gt;&amp;euro;350.00&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;th scope=&quot;row&quot;&gt;INV004&lt;/th&gt;
+        &lt;td&gt;Paid&lt;/td&gt;
+        &lt;td&gt;Credit card&lt;/td&gt;
+        &lt;td data-align=&quot;end&quot;&gt;&amp;euro;450.00&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;th scope=&quot;row&quot;&gt;INV005&lt;/th&gt;
+        &lt;td&gt;Paid&lt;/td&gt;
+        &lt;td&gt;PayPal&lt;/td&gt;
+        &lt;td data-align=&quot;end&quot;&gt;&amp;euro;550.00&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;th scope=&quot;row&quot;&gt;INV006&lt;/th&gt;
+        &lt;td&gt;Pending&lt;/td&gt;
+        &lt;td&gt;Bank transfer&lt;/td&gt;
+        &lt;td data-align=&quot;end&quot;&gt;&amp;euro;200.00&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;th scope=&quot;row&quot;&gt;INV007&lt;/th&gt;
+        &lt;td&gt;Unpaid&lt;/td&gt;
+        &lt;td&gt;Credit card&lt;/td&gt;
+        &lt;td data-align=&quot;end&quot;&gt;&amp;euro;300.00&lt;/td&gt;
+      &lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</code></pre></div>
+
+    <h3 id="footer">Footer</h3>
+    <p class="small">Use the <code>tfoot</code> element to add a footer to the table.</p>
+    <div class="example"><div class="example-stage"><div style="width:100%"><div class="table-container">
+  <table class="table">
+    <caption>A list of your recent invoices.</caption>
+    <thead>
+      <tr>
+        <th scope="col">Invoice</th>
+        <th scope="col">Status</th>
+        <th scope="col">Method</th>
+        <th scope="col" data-align="end">Amount</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">INV001</th>
+        <td>Paid</td>
+        <td>Credit card</td>
+        <td data-align="end">&euro;250.00</td>
+      </tr>
+      <tr>
+        <th scope="row">INV002</th>
+        <td>Pending</td>
+        <td>PayPal</td>
+        <td data-align="end">&euro;150.00</td>
+      </tr>
+      <tr>
+        <th scope="row">INV003</th>
+        <td>Unpaid</td>
+        <td>Bank transfer</td>
+        <td data-align="end">&euro;350.00</td>
+      </tr>
+    </tbody>
+    <tfoot>
+      <tr>
+        <td colspan="3">Total</td>
+        <td data-align="end">&euro;750.00</td>
+      </tr>
+    </tfoot>
+  </table>
+</div></div></div><pre class="code-block"><code>&lt;div class=&quot;table-container&quot;&gt;
+  &lt;table class=&quot;table&quot;&gt;
+    &lt;caption&gt;A list of your recent invoices.&lt;/caption&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;
+        &lt;th scope=&quot;col&quot;&gt;Invoice&lt;/th&gt;
+        &lt;th scope=&quot;col&quot;&gt;Status&lt;/th&gt;
+        &lt;th scope=&quot;col&quot;&gt;Method&lt;/th&gt;
+        &lt;th scope=&quot;col&quot; data-align=&quot;end&quot;&gt;Amount&lt;/th&gt;
+      &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;
+        &lt;th scope=&quot;row&quot;&gt;INV001&lt;/th&gt;
+        &lt;td&gt;Paid&lt;/td&gt;
+        &lt;td&gt;Credit card&lt;/td&gt;
+        &lt;td data-align=&quot;end&quot;&gt;&amp;euro;250.00&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;th scope=&quot;row&quot;&gt;INV002&lt;/th&gt;
+        &lt;td&gt;Pending&lt;/td&gt;
+        &lt;td&gt;PayPal&lt;/td&gt;
+        &lt;td data-align=&quot;end&quot;&gt;&amp;euro;150.00&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;th scope=&quot;row&quot;&gt;INV003&lt;/th&gt;
+        &lt;td&gt;Unpaid&lt;/td&gt;
+        &lt;td&gt;Bank transfer&lt;/td&gt;
+        &lt;td data-align=&quot;end&quot;&gt;&amp;euro;350.00&lt;/td&gt;
+      &lt;/tr&gt;
+    &lt;/tbody&gt;
+    &lt;tfoot&gt;
+      &lt;tr&gt;
+        &lt;td colspan=&quot;3&quot;&gt;Total&lt;/td&gt;
+        &lt;td data-align=&quot;end&quot;&gt;&amp;euro;750.00&lt;/td&gt;
+      &lt;/tr&gt;
+    &lt;/tfoot&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</code></pre></div>
+
+    <h3 id="actions">Actions</h3>
+    <p class="small">A table with an actions column. shadcn opens a dropdown menu from the button; the dropdown menu is not built in Enviolo CSS yet (rules in design.md 7.3, no CSS), so here the button only shows the layout: a ghost icon button with an accessible name.</p>
+    <div class="example"><div class="example-stage"><div style="width:100%"><div class="table-container">
+  <table class="table">
+    <thead>
+      <tr>
+        <th scope="col">Product</th>
+        <th scope="col" data-align="end">Price</th>
+        <th scope="col" data-align="end">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Nuvinci N380 hub</th>
+        <td data-align="end">&euro;189.00</td>
+        <td data-align="end"><button type="button" class="btn" data-variant="ghost" data-size="icon-sm" aria-label="Open menu"><svg data-icon="more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></button></td>
+      </tr>
+      <tr>
+        <th scope="row">Shifter, left</th>
+        <td data-align="end">&euro;42.50</td>
+        <td data-align="end"><button type="button" class="btn" data-variant="ghost" data-size="icon-sm" aria-label="Open menu"><svg data-icon="more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></button></td>
+      </tr>
+      <tr>
+        <th scope="row">Cable set</th>
+        <td data-align="end">&euro;14.90</td>
+        <td data-align="end"><button type="button" class="btn" data-variant="ghost" data-size="icon-sm" aria-label="Open menu"><svg data-icon="more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></button></td>
+      </tr>
+    </tbody>
+  </table>
+</div></div></div><pre class="code-block"><code>&lt;div class=&quot;table-container&quot;&gt;
+  &lt;table class=&quot;table&quot;&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;
+        &lt;th scope=&quot;col&quot;&gt;Product&lt;/th&gt;
+        &lt;th scope=&quot;col&quot; data-align=&quot;end&quot;&gt;Price&lt;/th&gt;
+        &lt;th scope=&quot;col&quot; data-align=&quot;end&quot;&gt;Actions&lt;/th&gt;
+      &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;
+        &lt;th scope=&quot;row&quot;&gt;Nuvinci N380 hub&lt;/th&gt;
+        &lt;td data-align=&quot;end&quot;&gt;&amp;euro;189.00&lt;/td&gt;
+        &lt;td data-align=&quot;end&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;btn&quot; data-variant=&quot;ghost&quot; data-size=&quot;icon-sm&quot; aria-label=&quot;Open menu&quot;&gt;&lt;svg data-icon=&quot;more&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;th scope=&quot;row&quot;&gt;Shifter, left&lt;/th&gt;
+        &lt;td data-align=&quot;end&quot;&gt;&amp;euro;42.50&lt;/td&gt;
+        &lt;td data-align=&quot;end&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;btn&quot; data-variant=&quot;ghost&quot; data-size=&quot;icon-sm&quot; aria-label=&quot;Open menu&quot;&gt;&lt;svg data-icon=&quot;more&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;th scope=&quot;row&quot;&gt;Cable set&lt;/th&gt;
+        &lt;td data-align=&quot;end&quot;&gt;&amp;euro;14.90&lt;/td&gt;
+        &lt;td data-align=&quot;end&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;btn&quot; data-variant=&quot;ghost&quot; data-size=&quot;icon-sm&quot; aria-label=&quot;Open menu&quot;&gt;&lt;svg data-icon=&quot;more&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</code></pre></div>
+    <p class="small">shadcn also has a Data Table guide built on TanStack Table, and RTL. Enviolo CSS does not cover them.</p>
+
+  </section>
+
+</div>
+</main>
+<script src="../../tokens/icons.js"></script>
+<script src="../assets/display.js"></script>
+<script src="../assets/docs.js"></script>
+</body>
+</html>

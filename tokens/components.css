@@ -1,6 +1,6 @@
 /*
   Enviolo components.css (v0.7.6)
-  Plain-HTML component styles for websites and CMS templates: buttons, inputs, search, status pills, cards, alerts, segmented control, calendar.
+  Plain-HTML component styles for websites and CMS templates: buttons, inputs, search, status pills, cards, alerts, tables, segmented control, calendar.
   Uses semantic tokens only (tokens/tokens.css). No hard-coded colours except the inverted
   `.on-dark` variants, which sit on imagery.
   Markup: a base class plus attributes, like shadcn's <Button variant size>:
@@ -100,6 +100,25 @@
 .alert:where([data-variant="warning"]){--alert-accent:var(--warning-text);background:var(--warning-bg);border-color:var(--warning-border)}
 .alert:where([data-variant="success"]){--alert-accent:var(--success-text);background:var(--success-bg);border-color:var(--success-border)}
 .alert:where([data-variant="info"]){--alert-accent:var(--info-text);background:var(--info-bg);border-color:var(--info-border)}
+
+/* ---------- Table ---------- */
+/* shadcn/Basecoat table: no frame, text-sm, 1px row dividers (none under the last row), semibold header cells (shadcn: medium; Source Sans 3 at text-sm needs one step more), 12px cell padding.
+   Hover and selected rows use solid --muted (shadcn mixes bg-muted/50). Wrap in .table-container to scroll on narrow screens.
+   Right-align numbers with data-align="end" on th/td (shadcn: text-right).
+   <div class="table-container"><table class="table"><caption>…</caption><thead><tr><th>…</th></tr></thead><tbody><tr><td>…</td></tr></tbody><tfoot>…</tfoot></table></div> */
+.table-container{position:relative;width:100%;overflow-x:auto}
+.table{width:100%;caption-side:bottom;border-collapse:collapse;font-size:var(--text-sm);line-height:var(--text-sm--line-height);color:var(--foreground)}
+.table tr{border-bottom:1px solid var(--border);transition:background-color .15s}
+.table tbody tr:last-child{border-bottom:0}
+.table th{height:48px;padding:0 12px;text-align:left;vertical-align:middle;white-space:nowrap;font-weight:var(--font-weight-semibold);color:var(--foreground)}
+.table td,.table tbody th{padding:12px;vertical-align:middle;white-space:nowrap}
+.table tbody th{height:auto}
+.table tfoot{border-top:1px solid var(--border);background:var(--muted);font-weight:var(--font-weight-medium)}
+.table tfoot > tr:last-child{border-bottom:0}
+.table caption{margin-top:16px;font-size:var(--text-sm);line-height:var(--text-sm--line-height);color:var(--muted-foreground)}
+.table :is(th,td)[data-align="end"]{text-align:right}
+.table tr[data-state="selected"]{background:var(--muted)}
+@media (hover:hover){.table tbody tr:hover{background:var(--muted)}}
 
 /* ---------- Segmented control ---------- */
 /* A pill track for view switches and filters, not actions. The selected segment lifts to the page colour.

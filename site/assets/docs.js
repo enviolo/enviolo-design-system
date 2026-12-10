@@ -25,7 +25,8 @@
       {path:'components/alert.html',label:'Alert',desc:'A callout for an error, warning, confirmation or information'},
       {path:'components/buttons.html',label:'Buttons',desc:'Variants, sizes, states and usage'},
       {path:'components/calendar.html',label:'Calendar',desc:'Single date, range, and month and year selector'},
-      {path:'components/card.html',label:'Card',desc:'A bordered card or borderless panel with header, content and footer'}]},
+      {path:'components/card.html',label:'Card',desc:'A bordered card or borderless panel with header, content and footer'},
+      {path:'components/table.html',label:'Table',desc:'Rows of data with thin dividers, optional footer and caption'}]},
     {key:'patterns',label:'Patterns',items:[
       {path:'patterns/buttons.html',label:'Buttons',desc:'Choosing a variant, in-context examples, rules of thumb'},
       {path:'patterns/hero.html',label:'Hero',desc:'Sunrise backdrop for the page that introduces the product'}]}
@@ -67,6 +68,22 @@
     }).join('')+'</ul>'+'</nav>';
     document.querySelector('.topnav').insertAdjacentHTML('afterend',sidenavHTML);
   }
+  /* ---------- Code blocks: copy icon top right; long example snippets show 2 lines, then a centred outlined "See code" button ---------- */
+  [].slice.call(document.querySelectorAll('pre.code-block')).forEach(function(pre,n){
+    var wrap=document.createElement('div'); wrap.className='code-wrap';
+    pre.parentNode.insertBefore(wrap,pre); wrap.appendChild(pre);
+    var copy=document.createElement('button'); copy.type='button'; copy.className='btn code-copy'; copy.setAttribute('data-variant','ghost'); copy.setAttribute('data-size','icon-sm'); copy.setAttribute('aria-label','Copy code'); copy.title='Copy code';
+    copy.innerHTML='<svg class="ic" data-icon="copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>';
+    wrap.appendChild(copy);
+    if(window.EnvioloIcons) window.EnvioloIcons.render(copy);
+    copy.addEventListener('click',function(){ var c=pre.textContent; writeClipboard(c,function(){showToast('Copied code');},function(){showToast('Copy failed');}); });
+    if(!wrap.parentNode.classList.contains('example')||pre.textContent.split('\n').length<=8) return; /* short snippets stay open */
+    if(!pre.id) pre.id='code-'+n+'-'+Math.random().toString(36).slice(2,7);
+    var bar=document.createElement('div'); bar.className='code-toggle';
+    bar.innerHTML='<button type="button" class="btn" data-variant="outline" data-size="sm" aria-expanded="false" aria-controls="'+pre.id+'">See code</button>';
+    var b=bar.firstChild; pre.setAttribute('data-collapsed',''); wrap.parentNode.insertBefore(bar,wrap.nextSibling);
+    b.addEventListener('click',function(){ var open=pre.hasAttribute('data-collapsed'); if(open) pre.removeAttribute('data-collapsed'); else pre.setAttribute('data-collapsed',''); b.setAttribute('aria-expanded',String(open)); b.textContent=open?'Hide code':'See code'; });
+  });
   /* ---------- "On this page": a right-hand table of contents built from the page's headings ---------- */
   (function(){
     if(!IN_DOCS||topicList||!document.body.classList.contains('has-sidenav')) return;

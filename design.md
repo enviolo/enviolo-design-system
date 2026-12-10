@@ -2,7 +2,7 @@
 
 Single reference for design/build Enviolo interfaces across **web, app and AI-assisted development**. Written for people and AI tools (Claude, Cursor, Claude Code). Generating UI: follow file before any default habit.
 
-- **Version:** v0.7.6, December 2026
+- **Version:** v0.7.7 (draft), December 2026
 - **Repository:** [github.com/enviolo/enviolo-design-system](https://github.com/enviolo/enviolo-design-system). Latest tokens, components, docs site, changelog; released versions = git tags.
 
 Values (token definitions, hex, ramps) live in `tokens/tokens.css`, only token file products copy (with `tokens/fonts/` folder beside it). Not repeated here. Visual examples on docs site in repository (see section 12).
@@ -356,6 +356,14 @@ Tailwind: `--breakpoint-sm: 37.5rem` (600px), `--breakpoint-md: 55rem` (880px), 
 - **Look:** bordered card: default `--card` surface, 1px `--border`; status variants like shadcn's custom-colour alert, pale `--{status}-bg` fill, `--{status}-border`, `--{status}-text` icon and title. `--radius-xl`, 12px 16px padding (Luma `px-4 py-3`), 10px between icon and text, `text-sm`. Description stays `--muted-foreground`. Solid status tokens, no tints or opacity.
 - **Variants:** default (`--card-foreground`), `destructive` (`--destructive-text`, shadcn/Basecoat name), `warning`, `success`, `info` (Enviolo additions; `--{status}-text`, 3.3). Pill keeps `error` for same red.
 - **Rules:** pair status colour with matching icon (`error`, `warning`, `success`, `info`) and text, never colour alone. `role="alert"` only for messages that appear after an action. Title is not a heading.
+
+### 7.7 Table
+
+- **Structure** (shadcn/Basecoat): `<div class="table-container"><table class="table">` with `caption`, `thead`/`th scope="col"`, `tbody`, optional `tfoot`. Container scrolls sideways on narrow screens. Docs page: `site/components/table.html`.
+- **Look:** no frame. `text-sm`; header cells semibold (shadcn: medium; Source Sans 3 at `text-sm` needs one step more), 48px high, 12px side padding; body cells 12px padding; first column is a row header (`th scope="row"`, semibold; shadcn `font-medium` on first cell); 1px `--border` under every row, none under last body row. Footer: line above, `--muted` fill, medium weight. Cells don't wrap.
+- **States:** hover and `data-state="selected"` rows = solid `--muted` (shadcn mixes `bg-muted/50`; we use solid token, rule 7.1).
+- **Numbers:** right-align with `data-align="end"` on `th`/`td` (shadcn: `text-right`; Enviolo CSS has no utility classes). Caption shows centred below, as in shadcn.
+- **Accessibility:** `th scope`, `caption` when table needs a name, scrolling container gets `tabindex="0"`, `role="region"`, `aria-label`.
 
 ---
 

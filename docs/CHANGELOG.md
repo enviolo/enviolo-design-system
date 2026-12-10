@@ -4,6 +4,14 @@ What changed in repo, newest first: spec, tokens, docs site, sandboxes. Versions
 
 Planned work in [BACKLOG.md](BACKLOG.md).
 
+## v0.7.7
+
+Draft, not released.
+
+- **Docs: long example code starts collapsed.** Code blocks over 8 lines under an example show their first 2 lines with a fade, then a centred outlined "See code" button (becomes "Hide code"); short ones stay open. `aria-expanded` on the button. `site/assets/docs.js`, `site/assets/docs.css`.
+- **Docs: copy icon on every code block.** Ghost icon button, top right of each `.code-block`, copies the code and shows a "Copied code" toast. `site/assets/docs.js`, `site/assets/docs.css`.
+- **New component: Table.** `.table` in `tokens/components.css`, matching shadcn/Basecoat (no frame, row dividers, semibold header cells and row headers (first column as `th scope="row"`; shadcn: medium, too light in Source Sans 3 at text-sm), optional footer and caption, `.table-container` scroll wrapper), with solid `--muted` for hover and selected rows. Page modelled on shadcn's default invoices example (footer total, centred caption, right-aligned amounts via `data-align="end"`, the plain-HTML stand-in for `text-right`). Components page `site/components/table.html`, rule in design.md 7.7. Docs-site table styles are now scoped to `.table-wrap` so they don't leak into the component. Second of the display family. `tokens/components.css`, `design.md`, `site/components/table.html`, `site/assets/docs.css`, `site/assets/docs.js`.
+
 ## v0.7.6
 
 Released 2026-12-10.
