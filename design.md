@@ -180,6 +180,7 @@ Primitives: Tailwind v4.3 `red`, `amber`, `green`, `blue`. Each status token tak
 |---|---|---|---|
 | `--{status}-bg` | 50 | 950 | Pale background |
 | `--{status}-text` | 700 | 300 | Text on that background |
+| `--{status}-border` | 200 | 900 | Border on that background (shadcn custom-colour alert steps) |
 | `--destructive-hover` | red 100 | red 900 | Destructive button hover |
 
 ---
@@ -238,6 +239,8 @@ Two secondary fonts add character in small doses: Volte Rounded for product and 
 | `--radius-4xl` | 2rem (32px; full pill at our control heights, as in Basecoat Luma `.btn`) | Buttons, inputs, segmented controls, menu items, chips |
 | `--radius` | 10px | Small containers |
 | `--radius-xl` | 14px (`--radius` + 4px, shadcn `rounded-xl`) | Cards, menus, dialogs, frames |
+
+Off-tier on purpose: tiny marks (colour chips 3px, spacing bars and focus-ring corners 4px, inline `code` .25rem), device mockup (30px phone frame), Overview hero (18px). Everything else uses a tier token, never a raw px value.
 | — | 18px | Hero blocks |
 
 **Spacing.** 4px base; steps 4, 8, 12, 16, 24, 32, 48, 72. Button groups 8–10px gap, sections 72px, card padding 18–22px.
@@ -346,6 +349,13 @@ Tailwind: `--breakpoint-sm: 37.5rem` (600px), `--breakpoint-md: 55rem` (880px), 
 - **Look:** `--card` surface (white in light mode, so no visible fill; lifted a step in dark mode), 1px `--border`, `--radius-xl` (14px), 22px padding, 16px between parts. `data-size="sm"` = 16px padding, 12px between parts.
 - **Variants:** default, and **Panel** (`data-variant="panel"`): subtle `--muted` fill, no border, for grouped or linked content. Subtle fill for specific situations; default card has none. Outline button on Panel get solid `--background` fill (hover `--accent`), so it reads as button on muted fill. Panel has no shadcn/ui or Basecoat equivalent.
 - **Actions:** footer actions right-aligned, primary last. Use outline buttons on card (7.1). Card not interactive itself: to link whole card, make title the one link, stretch over card.
+
+### 7.6 Alert
+
+- **Structure** (shadcn's, `AlertAction` for the action): `<div class="alert" role="alert">` with optional leading `svg`, `.alert-title`, `.alert-description`, `.alert-action` top right (small default button, `data-size="sm"`, sits 10px from top and 12px from right, as in shadcn Luma; Nova uses 8px and 8px). Docs page: `site/components/alert.html`.
+- **Look:** bordered card: default `--card` surface, 1px `--border`; status variants like shadcn's custom-colour alert, pale `--{status}-bg` fill, `--{status}-border`, `--{status}-text` icon and title. `--radius-xl`, 12px 16px padding (Luma `px-4 py-3`), 10px between icon and text, `text-sm`. Description stays `--muted-foreground`. Solid status tokens, no tints or opacity.
+- **Variants:** default (`--card-foreground`), `destructive` (`--destructive-text`, shadcn/Basecoat name), `warning`, `success`, `info` (Enviolo additions; `--{status}-text`, 3.3). Pill keeps `error` for same red.
+- **Rules:** pair status colour with matching icon (`error`, `warning`, `success`, `info`) and text, never colour alone. `role="alert"` only for messages that appear after an action. Title is not a heading.
 
 ---
 

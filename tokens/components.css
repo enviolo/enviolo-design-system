@@ -1,6 +1,6 @@
 /*
   Enviolo components.css (v0.7.5)
-  Plain-HTML component styles for websites and CMS templates: buttons, inputs, search, status pills, cards, segmented control, calendar.
+  Plain-HTML component styles for websites and CMS templates: buttons, inputs, search, status pills, cards, alerts, segmented control, calendar.
   Uses semantic tokens only (tokens/tokens.css). No hard-coded colours except the inverted
   `.on-dark` variants, which sit on imagery.
   Markup: a base class plus attributes, like shadcn's <Button variant size>:
@@ -8,6 +8,7 @@
   Variants: primary (default, omit the attribute), secondary, outline, ghost, link, destructive.
   Sizes: sm, default (omit), lg, icon, icon-sm, icon-lg. React apps use shadcn/ui instead.
   Status pills: <span class="pill" data-variant="success"> (also warning, info, error).
+  Alerts (Luma spacing: 12px 16px, 10px icon gap; action 10px from top, 12px from right): <div class="alert" data-variant="warning" role="alert"> with .alert-title, .alert-description, .alert-action (variants: destructive, warning, success, info).
 */
 
 /* ---------- Buttons ---------- */
@@ -81,6 +82,25 @@
 .card > section > :last-child{margin-bottom:0}
 .card > footer{display:flex;align-items:center;justify-content:flex-end;gap:8px}
 
+/* ---------- Alert ---------- */
+/* Bordered card, like shadcn's: icon (optional svg), title, description, action (top right, like card-action).
+   Default is white (--card). Status variants (destructive, warning, success, info) follow shadcn's custom-colour alert:
+   pale fill, pale border and darker title/icon from the solid status tokens (-bg, -border, -text), no tints or mixes:
+   <div class="alert" role="alert"><svg>…</svg><div class="alert-title">…</div><div class="alert-description">…</div><div class="alert-action">…</div></div> */
+.alert{--alert-accent:var(--card-foreground);display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;row-gap:2px;align-items:start;padding:12px 16px;background:var(--card);color:var(--card-foreground);border:1px solid var(--border);border-radius:var(--radius-xl);font-size:var(--text-sm);line-height:var(--text-sm--line-height)}
+.alert:has(> svg){grid-template-columns:16px minmax(0,1fr) auto}
+.alert > svg{grid-column:1;grid-row:1 / span 2;width:16px;height:16px;margin-top:2px;color:var(--alert-accent)}
+.alert > .alert-title{grid-column:1;margin:0;font-weight:var(--font-weight-medium);color:var(--alert-accent)}
+.alert > .alert-description{grid-column:1;color:var(--muted-foreground)}
+.alert:has(> svg) > .alert-title,.alert:has(> svg) > .alert-description{grid-column:2}
+.alert > .alert-description > :last-child{margin-bottom:0}
+.alert > .alert-description a{color:inherit;text-decoration:underline;text-underline-offset:4px}
+.alert > .alert-action{grid-column:-2 / -1;grid-row:1 / span 2;align-self:start;margin:-2px -4px 0 12px}
+.alert:where([data-variant="destructive"]){--alert-accent:var(--destructive-text);background:var(--destructive-bg);border-color:var(--destructive-border)}
+.alert:where([data-variant="warning"]){--alert-accent:var(--warning-text);background:var(--warning-bg);border-color:var(--warning-border)}
+.alert:where([data-variant="success"]){--alert-accent:var(--success-text);background:var(--success-bg);border-color:var(--success-border)}
+.alert:where([data-variant="info"]){--alert-accent:var(--info-text);background:var(--info-bg);border-color:var(--info-border)}
+
 /* ---------- Segmented control ---------- */
 /* A pill track for view switches and filters, not actions. The selected segment lifts to the page colour.
    Markup: <div class="seg" role="group"><button class="btn" data-size="sm" aria-pressed="true">All</button> ... </div> */
@@ -135,8 +155,8 @@ enviolo-calendar td[data-inrange],enviolo-calendar td[data-preview]{background-c
 enviolo-calendar td[data-start]:not([data-end]):not([data-single]){background:linear-gradient(90deg,transparent 50%,var(--accent) 50%)}
 enviolo-calendar td[data-end]:not([data-start]){background:linear-gradient(90deg,var(--accent) 50%,transparent 50%)}
 /* Rounded caps: pill-shaped wherever a run of band days begins or ends (see _paintBand in the script) */
-enviolo-calendar td[data-edge-left]{border-top-left-radius:20px;border-bottom-left-radius:20px}
-enviolo-calendar td[data-edge-right]{border-top-right-radius:20px;border-bottom-right-radius:20px}
+enviolo-calendar td[data-edge-left]{border-top-left-radius:var(--radius-4xl);border-bottom-left-radius:var(--radius-4xl)}
+enviolo-calendar td[data-edge-right]{border-top-right-radius:var(--radius-4xl);border-bottom-right-radius:var(--radius-4xl)}
 enviolo-calendar td[data-start] .ec-day,enviolo-calendar td[data-end] .ec-day{background-color:var(--primary);color:var(--primary-foreground);font-weight:var(--font-weight-semibold)}
 /* Hover follows the button rules (design.md 7.1): a solid fill from a token, never a colour mix. The ends
    of the range are primary pills, so they hover like the primary button; days on the accent band go one

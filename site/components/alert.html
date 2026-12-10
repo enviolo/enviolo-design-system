@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<title>Alert · Enviolo Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/docs-base.css">
+<link rel="stylesheet" href="../../tokens/components.css">
+<link rel="stylesheet" href="../assets/display.css">
+<link rel="stylesheet" href="../assets/docs.css">
+<script src="../assets/theme-init.js"></script>
+</head>
+<body data-page="components/alert">
+<main class="wrap" id="main">
+<div class="view" data-view="components/alert">
+
+  <div class="view-head">
+    <h1>Alert</h1>
+    <p class="lede">Displays a callout for a message the person should notice: an error, a warning, a confirmation or a piece of information.</p>
+  </div>
+
+  <div class="example"><div class="example-stage"><div style="width:100%;max-width:560px"><div class="alert" role="alert">
+  <svg data-icon="info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
+  <div class="alert-title">Heads up</div>
+  <div class="alert-description">You can add components and dependencies to your app.</div>
+</div></div></div><pre class="code-block"><code>&lt;div class=&quot;alert&quot; role=&quot;alert&quot;&gt;
+  &lt;svg data-icon=&quot;info&quot; aria-hidden=&quot;true&quot;&gt;…&lt;/svg&gt;
+  &lt;div class=&quot;alert-title&quot;&gt;Heads up&lt;/div&gt;
+  &lt;div class=&quot;alert-description&quot;&gt;You can add components and dependencies to your app.&lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+
+  <section aria-labelledby="usage">
+    <div class="section-head"><h2 id="usage">Usage</h2><p class="small">Plain HTML uses an <code>.alert</code> container with an optional icon, title, description and action. React uses shadcn/ui's <code>Alert</code>.</p></div>
+
+    <h3>Include CSS</h3>
+    <pre class="code-block"><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;tokens/tokens.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;tokens/components.css&quot;&gt;</code></pre>
+
+    <h3>Add your alert HTML</h3>
+    <pre class="code-block"><code>&lt;div class=&quot;alert&quot; data-variant=&quot;warning&quot; role=&quot;alert&quot;&gt;
+  &lt;svg data-icon=&quot;warning&quot; aria-hidden=&quot;true&quot;&gt;…&lt;/svg&gt;
+  &lt;div class=&quot;alert-title&quot;&gt;Alert title&lt;/div&gt;
+  &lt;div class=&quot;alert-description&quot;&gt;Alert description&lt;/div&gt;
+  &lt;div class=&quot;alert-action&quot;&gt;…&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    <p class="small">The icon, description and action are all optional. The title is a plain element, not a heading, so it doesn't change the page outline.</p>
+
+    <h3>HTML structure</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Element</th><th>Enviolo CSS</th><th>shadcn/ui</th></tr></thead>
+        <tbody>
+          <tr><td>Container</td><td><code>&lt;div class="alert" role="alert"&gt;</code></td><td><code>Alert</code></td></tr>
+          <tr><td>Icon (optional)</td><td>an <code>svg</code> as the first child</td><td>an icon as the first child</td></tr>
+          <tr><td>Title</td><td><code>class="alert-title"</code></td><td><code>AlertTitle</code></td></tr>
+          <tr><td>Description (optional)</td><td><code>class="alert-description"</code></td><td><code>AlertDescription</code></td></tr>
+          <tr><td>Action (optional)</td><td><code>class="alert-action"</code>, top right</td><td><code>AlertAction</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">Basecoat puts the action in a <code>&lt;footer&gt;</code> child. Enviolo CSS follows shadcn's action slot instead, named like <code>card-action</code>.</p>
+
+    <h3>Variants</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Variant</th><th>Enviolo CSS</th><th>shadcn/ui</th><th>Fill, border, icon and title</th></tr></thead>
+        <tbody>
+          <tr><td>Default</td><td>omit the attribute</td><td><code>variant="default"</code></td><td><code>--card</code>, <code>--border</code>, <code>--card-foreground</code></td></tr>
+          <tr><td>Destructive</td><td><code>data-variant="destructive"</code></td><td><code>variant="destructive"</code></td><td><code>--destructive-bg</code>, <code>--destructive-border</code>, <code>--destructive-text</code></td></tr>
+          <tr><td>Warning</td><td><code>data-variant="warning"</code></td><td>none</td><td><code>--warning-bg</code>, <code>--warning-border</code>, <code>--warning-text</code></td></tr>
+          <tr><td>Success</td><td><code>data-variant="success"</code></td><td>none</td><td><code>--success-bg</code>, <code>--success-border</code>, <code>--success-text</code></td></tr>
+          <tr><td>Info</td><td><code>data-variant="info"</code></td><td>none</td><td><code>--info-bg</code>, <code>--info-border</code>, <code>--info-text</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">shadcn/ui and Basecoat only have default and destructive. Warning, success and info are Enviolo additions, in the same pattern as the status tokens (design.md 3.3). The default stays a white card with a 1px border. The status variants follow shadcn's custom-colour alert: a pale fill, a pale border and a darker icon and title, from the solid status tokens (<code>--{status}-bg</code>, <code>--{status}-border</code>, <code>--{status}-text</code>), light and dark. The description stays <code>--muted-foreground</code>.</p>
+
+    <h3>React (shadcn/ui)</h3>
+    <pre class="code-block"><code>import { Alert, AlertAction, AlertDescription, AlertTitle } from &quot;@/components/ui/alert&quot;
+
+&lt;Alert variant=&quot;destructive&quot;&gt;
+  &lt;AlertCircleIcon /&gt;
+  &lt;AlertTitle&gt;Payment failed&lt;/AlertTitle&gt;
+  &lt;AlertDescription&gt;Your card was declined.&lt;/AlertDescription&gt;
+  &lt;AlertAction&gt;&lt;Button size=&quot;sm&quot;&gt;Retry&lt;/Button&gt;&lt;/AlertAction&gt;
+&lt;/Alert&gt;</code></pre>
+    <p class="small">shadcn/ui's default and destructive map to ours. For warning, success and info in React, add the variants to the component with the same status text tokens.</p>
+
+    <h3>Accessibility</h3>
+    <ul class="impl-list">
+      <li>The container has <code>role="alert"</code> for messages that appear after something happens. Leave it off for an alert that is part of the page when it loads.</li>
+      <li>Colour is never the only signal: pair a status colour with the matching icon (<code>error</code>, <code>warning</code>, <code>success</code>, <code>info</code>) and with text (design.md 3.3).</li>
+      <li>Decorative icons get <code>aria-hidden="true"</code>.</li>
+      <li>Put a small default button in the action slot, like shadcn. It is the one primary action of the alert; keep other actions out of it (design.md 7.1).</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="examples">
+    <div class="section-head"><h2 id="examples">Examples</h2></div>
+
+    <h3 id="default">Default</h3>
+    <p class="small">A neutral alert with an icon, title and description.</p>
+    <div class="example"><div class="example-stage"><div style="width:100%;max-width:560px"><div class="alert" role="alert">
+  <svg data-icon="info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
+  <div class="alert-title">Heads up</div>
+  <div class="alert-description">You can add components and dependencies to your app.</div>
+</div></div></div><pre class="code-block"><code>&lt;div class=&quot;alert&quot; role=&quot;alert&quot;&gt;
+  &lt;svg data-icon=&quot;info&quot; aria-hidden=&quot;true&quot;&gt;…&lt;/svg&gt;
+  &lt;div class=&quot;alert-title&quot;&gt;Heads up&lt;/div&gt;
+  &lt;div class=&quot;alert-description&quot;&gt;You can add components and dependencies to your app.&lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+
+    <h3 id="destructive">Destructive</h3>
+    <p class="small">For errors the person has to fix. Use the <code>error</code> icon.</p>
+    <div class="example"><div class="example-stage"><div style="width:100%;max-width:560px"><div class="alert" data-variant="destructive" role="alert">
+  <svg data-icon="error" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
+  <div class="alert-title">Payment failed</div>
+  <div class="alert-description">Your card was declined. Check the details and try again.</div>
+</div></div></div><pre class="code-block"><code>&lt;div class=&quot;alert&quot; data-variant=&quot;destructive&quot; role=&quot;alert&quot;&gt;
+  &lt;svg data-icon=&quot;error&quot; aria-hidden=&quot;true&quot;&gt;…&lt;/svg&gt;
+  &lt;div class=&quot;alert-title&quot;&gt;Payment failed&lt;/div&gt;
+  &lt;div class=&quot;alert-description&quot;&gt;Your card was declined. Check the details and try again.&lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+
+    <h3 id="warning">Warning</h3>
+    <p class="small">For something that may need attention.</p>
+    <div class="example"><div class="example-stage"><div style="width:100%;max-width:560px"><div class="alert" data-variant="warning" role="alert">
+  <svg data-icon="warning" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
+  <div class="alert-title">Ships in 3 weeks</div>
+  <div class="alert-description">The Nuvinci hub is back-ordered. Your order will ship when stock arrives.</div>
+</div></div></div><pre class="code-block"><code>&lt;div class=&quot;alert&quot; data-variant=&quot;warning&quot; role=&quot;alert&quot;&gt;
+  &lt;svg data-icon=&quot;warning&quot; aria-hidden=&quot;true&quot;&gt;…&lt;/svg&gt;
+  &lt;div class=&quot;alert-title&quot;&gt;Ships in 3 weeks&lt;/div&gt;
+  &lt;div class=&quot;alert-description&quot;&gt;The Nuvinci hub is back-ordered. Your order will ship when stock arrives.&lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+
+    <h3 id="success">Success</h3>
+    <p class="small">For a confirmation after an action.</p>
+    <div class="example"><div class="example-stage"><div style="width:100%;max-width:560px"><div class="alert" data-variant="success" role="alert">
+  <svg data-icon="success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
+  <div class="alert-title">Firmware updated</div>
+  <div class="alert-description">Version 2.4 is installed. The hub restarts the next time you ride.</div>
+</div></div></div><pre class="code-block"><code>&lt;div class=&quot;alert&quot; data-variant=&quot;success&quot; role=&quot;alert&quot;&gt;
+  &lt;svg data-icon=&quot;success&quot; aria-hidden=&quot;true&quot;&gt;…&lt;/svg&gt;
+  &lt;div class=&quot;alert-title&quot;&gt;Firmware updated&lt;/div&gt;
+  &lt;div class=&quot;alert-description&quot;&gt;Version 2.4 is installed. The hub restarts the next time you ride.&lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+
+    <h3 id="info">Info</h3>
+    <p class="small">For neutral information that is not urgent.</p>
+    <div class="example"><div class="example-stage"><div style="width:100%;max-width:560px"><div class="alert" data-variant="info" role="alert">
+  <svg data-icon="info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
+  <div class="alert-title">New firmware available</div>
+  <div class="alert-description">Version 2.5 adds cadence presets. Update from the Enviolo app.</div>
+</div></div></div><pre class="code-block"><code>&lt;div class=&quot;alert&quot; data-variant=&quot;info&quot; role=&quot;alert&quot;&gt;
+  &lt;svg data-icon=&quot;info&quot; aria-hidden=&quot;true&quot;&gt;…&lt;/svg&gt;
+  &lt;div class=&quot;alert-title&quot;&gt;New firmware available&lt;/div&gt;
+  &lt;div class=&quot;alert-description&quot;&gt;Version 2.5 adds cadence presets. Update from the Enviolo app.&lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+
+    <h3 id="action">With action</h3>
+    <p class="small">An optional action in the top right, as a small default button (<code>data-size="sm"</code>, 32px), 10px from the top and 12px from the right, as in shadcn Luma. (Other shadcn styles use 8px on both.)</p>
+    <div class="example"><div class="example-stage"><div style="width:100%;max-width:560px"><div class="alert" data-variant="warning" role="alert">
+  <svg data-icon="warning" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
+  <div class="alert-title">Battery low</div>
+  <div class="alert-description">Charge the hub before your next ride.</div>
+  <div class="alert-action"><button type="button" class="btn" data-size="sm">Remind me</button></div>
+</div></div></div><pre class="code-block"><code>&lt;div class=&quot;alert&quot; data-variant=&quot;warning&quot; role=&quot;alert&quot;&gt;
+  &lt;svg data-icon=&quot;warning&quot; aria-hidden=&quot;true&quot;&gt;…&lt;/svg&gt;
+  &lt;div class=&quot;alert-title&quot;&gt;Battery low&lt;/div&gt;
+  &lt;div class=&quot;alert-description&quot;&gt;Charge the hub before your next ride.&lt;/div&gt;
+  &lt;div class=&quot;alert-action&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;btn&quot; data-size=&quot;sm&quot;&gt;Remind me&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+
+    <h3 id="no-icon">Without icon</h3>
+    <p class="small">The icon is optional; the text moves to the left edge.</p>
+    <div class="example"><div class="example-stage"><div style="width:100%;max-width:560px"><div class="alert" role="alert">
+  <div class="alert-title">Scheduled maintenance</div>
+  <div class="alert-description">The dealer portal is unavailable on Sunday from 02:00 to 04:00.</div>
+</div></div></div><pre class="code-block"><code>&lt;div class=&quot;alert&quot; role=&quot;alert&quot;&gt;
+  &lt;div class=&quot;alert-title&quot;&gt;Scheduled maintenance&lt;/div&gt;
+  &lt;div class=&quot;alert-description&quot;&gt;The dealer portal is unavailable on Sunday from 02:00 to 04:00.&lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+
+  </section>
+
+</div>
+</main>
+<script src="../../tokens/icons.js"></script>
+<script src="../assets/display.js"></script>
+<script src="../assets/docs.js"></script>
+</body>
+</html>

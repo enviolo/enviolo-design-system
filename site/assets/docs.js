@@ -22,6 +22,7 @@
       {path:'foundations/layout.html',label:'Layout',desc:'Grid, breakpoints, spacing, radius'},
       {path:'foundations/typography.html',label:'Typography',desc:'Families, roles, scale, weights, rules'}]},
     {key:'components',label:'Components',items:[
+      {path:'components/alert.html',label:'Alert',desc:'A callout for an error, warning, confirmation or information'},
       {path:'components/buttons.html',label:'Buttons',desc:'Variants, sizes, states and usage'},
       {path:'components/calendar.html',label:'Calendar',desc:'Single date, range, and month and year selector'},
       {path:'components/card.html',label:'Card',desc:'A bordered card or borderless panel with header, content and footer'}]},

@@ -3,7 +3,7 @@
 .settings-trigger{box-shadow:0 2px 10px rgba(0,0,0,.08);background:var(--background)}
 /* Tooltip for the icon buttons in the cluster: data-tip text above the button, on hover or keyboard focus */
 .settings-trigger[data-tip]{position:relative}
-.settings-trigger[data-tip]::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);padding:5px 10px;border-radius:8px;background:var(--foreground);color:var(--background);font:var(--font-weight-medium) var(--text-xs)/var(--text-xs--line-height) var(--font-sans);white-space:nowrap;pointer-events:none;visibility:hidden;z-index:30}
+.settings-trigger[data-tip]::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);padding:5px 10px;border-radius:var(--radius);background:var(--foreground);color:var(--background);font:var(--font-weight-medium) var(--text-xs)/var(--text-xs--line-height) var(--font-sans);white-space:nowrap;pointer-events:none;visibility:hidden;z-index:30}
 @media (hover:hover){.settings-trigger[data-tip]:hover::after{visibility:visible}}
 .settings-trigger[data-tip]:focus-visible::after{visibility:visible}
 .settings-trigger[data-tip][aria-expanded="true"]::after{visibility:hidden}
