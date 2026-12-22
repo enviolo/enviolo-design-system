@@ -2,7 +2,7 @@
 
 **Docs site:** [enviolo.github.io/enviolo-design-system](https://enviolo.github.io/enviolo-design-system/)
 
-[![The Enviolo Design System docs site: Overview page](docs/images/overview.png)](https://enviolo.github.io/enviolo-design-system/)
+![The Enviolo Design System docs site: Overview page](docs/images/overview.png)
 
 Questions, feedback or updates: **Ricardo Pereira**, [ricardo.pereira@enviolo.com](mailto:ricardo.pereira@enviolo.com)
 
@@ -21,9 +21,13 @@ See [docs/CHANGELOG.md](docs/CHANGELOG.md) and github tags for versions.
 
 ## Principles
 
-- **Two layers.** Fixed brand colours, plus Enviolo's own neutral ramps, Dawn for light and Nocturne for dark.
-- **Override at the token layer.** Don't restyle individual components.
-- **No hard-coded hex values in application code.** Everything goes through a token, so a rebrand is a one-file edit.
+- **Brand, neutrals, status.** Sunset (the brand ramp) is for brand moments: gradients, charts, illustration. Dawn and Nocturne, our own neutral ramps, carry the interface in light and dark mode. Status colours carry meaning only.
+- **Tokens, not values.** No hard-coded hex or radius in application code. Everything goes through a token, so a rebrand is a one-file edit.
+- **shadcn Luma, with our own shape.** We follow its components and defaults, and deviate on purpose where Foundations says so. Where we differ:
+  - **Three radii.** Pills for controls, soft corners for containers (14px) and small containers (10px), nothing in between.
+  - **Cards.** A 1px border, no shadow and no ring.
+  - **Focus ring.** A solid ring with an offset, not a border plus a faded halo, so it keeps 3:1 contrast.
+  - **Colour.** Solid token fills for every state, never opacity or computed mixes. Brand colours stay out of buttons, text and borders.
 
 ## Run locally
 
@@ -33,6 +37,7 @@ The docs site is plain HTML, CSS and JS. There is nothing to install or build.
 - In a IDE, run the CLI below inn terminal, then open  [http://localhost:8765/](http://localhost:8765/).
 
 ```sh
+pkill -f serve.py
 nohup python3 serve.py > serve.log 2>&1 &
 ```
 

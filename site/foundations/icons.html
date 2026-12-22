@@ -21,12 +21,12 @@
 <div class="view" data-view="foundations/icons">
   <div class="view-head">
     <h1>Icons</h1>
-    <p class="lede">One icon set, Tabler outline, drawn the same way everywhere. Reference icons by what they mean, never by which set they come from.</p>
+    <p class="lede">One icon set, Tabler outline, drawn the same way everywhere. Reference icons by their Tabler name.</p>
   </div>
 
   <div class="helper-bar" data-variant="panel" style="margin-top:32px">
     <span class="small">Source</span><b>Tabler</b><span class="icons-sample"><svg class="ic" data-icon="bike" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><svg class="ic" data-icon="settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><svg class="ic" data-icon="helmet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></span><span class="small">Outline style · MIT licence</span>
-    <div class="row"><a class="btn" href="https://tabler.io/icons" target="_blank" rel="noopener">Tabler Icons</a><a class="btn" data-variant="outline" href="https://github.com/tabler/tabler-icons" target="_blank" rel="noopener"><svg class="ic" data-icon="github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>GitHub</a></div>
+    <div class="row"><a class="btn" href="https://tabler.io/icons" target="_blank" rel="noopener"><svg class="ic" data-icon="brand-tabler" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>Tabler Icons</a><a class="btn" data-variant="outline" href="https://github.com/tabler/tabler-icons" target="_blank" rel="noopener"><svg class="ic" data-icon="brand-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>Tabler GitHub</a></div>
   </div>
 
   <section aria-labelledby="i-set">
@@ -40,14 +40,14 @@
           <tr><td>Grid</td><td>24px viewBox</td></tr>
           <tr><td>Stroke</td><td>2, round caps and round joins, no fill</td></tr>
           <tr><td>Colour</td><td><code>currentColor</code>, so an icon follows its text. Never a hard-coded colour.</td></tr>
-          <tr><td>Names</td><td>Semantic: <code>share</code>, <code>trash</code>, <code>download</code>. The set behind them can change without touching pages.</td></tr>
+          <tr><td>Names</td><td>Tabler's own: <code>share-2</code>, <code>trash</code>, <code>pencil</code>. A name here is the name you search on tabler.io/icons.</td></tr>
         </tbody>
       </table>
     </div>
   </section>
 
   <section aria-labelledby="i-lib">
-    <div class="section-head"><h2 id="i-lib">Library</h2><p class="small">Every icon we use, A to Z by semantic name. Select one to copy its name. Need another? Add it from Tabler (see Adding an icon).</p></div>
+    <div class="section-head has-action"><h2 id="i-lib">Library</h2><a class="btn" data-variant="outline" data-size="sm" href="https://tabler.io/icons" target="_blank" rel="noopener"><svg class="ic" data-icon="search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>Search Tabler</a><p class="small">The library, A to Z by Tabler name. Select one to copy its name. Need another? Search Tabler, then add it (see Adding an icon).</p></div>
     <div class="icon-grid" id="iconGrid"></div>
     <p class="small">Every path lives in one file, <code>tokens/icons.js</code>. Copy it into your project with <code>tokens.css</code>; it has no dependencies.</p>
   </section>
@@ -84,7 +84,7 @@ EnvioloIcons.render(container);
 EnvioloIcons.svg(&quot;share&quot;);  // markup string</code></pre>
     <h3 id="i-icononly">Icon only</h3>
     <p class="small">Needs a name for screen readers, and a <code>title</code> for the hover hint.</p>
-    <div class="example"><div class="example-stage"><button class="btn" data-variant="outline" data-size="icon" aria-label="Share" title="Share"><svg class="ic" data-icon="share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></button><button class="btn" data-variant="ghost" data-size="icon" aria-label="More options" title="More options"><svg class="ic" data-icon="more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></button></div><pre class="code-block"><code>&lt;button class=&quot;btn&quot; data-variant=&quot;outline&quot; data-size=&quot;icon&quot; aria-label=&quot;Share&quot; title=&quot;Share&quot;&gt;&lt;svg aria-hidden=&quot;true&quot;&gt;…&lt;/svg&gt;&lt;/button&gt;</code></pre></div>
+    <div class="example"><div class="example-stage"><button class="btn" data-variant="outline" data-size="icon" aria-label="Share" title="Share"><svg class="ic" data-icon="share-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></button><button class="btn" data-variant="ghost" data-size="icon" aria-label="More options" title="More options"><svg class="ic" data-icon="dots" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></button></div><pre class="code-block"><code>&lt;button class=&quot;btn&quot; data-variant=&quot;outline&quot; data-size=&quot;icon&quot; aria-label=&quot;Share&quot; title=&quot;Share&quot;&gt;&lt;svg aria-hidden=&quot;true&quot;&gt;…&lt;/svg&gt;&lt;/button&gt;</code></pre></div>
     <h3 id="i-react">React</h3>
     <p class="small">shadcn/ui can use Tabler as its icon library. Import from <code>@tabler/icons-react</code> and look names up at tabler.io/icons.</p>
   </section>
@@ -93,7 +93,7 @@ EnvioloIcons.svg(&quot;share&quot;);  // markup string</code></pre>
     <div class="section-head"><h2 id="i-rules">Rules</h2></div>
     <div class="rules">
       <div class="rule"><h3>Tabler only</h3><p>One set, one look. Don't mix in other sets, emoji or hand-drawn icons for the same job.</p></div>
-      <div class="rule"><h3>Name by meaning</h3><p>Call it <code>trash</code>, not the Tabler file name. If the set changes, only the table changes.</p></div>
+      <div class="rule"><h3>Use Tabler's names</h3><p>Call it <code>trash</code> or <code>pencil</code>, exactly as the file in Tabler is named, so anyone can find it on tabler.io/icons.</p></div>
       <div class="rule"><h3>Don't restyle</h3><p>No other stroke widths, fills or colours. Colour comes from the surrounding text.</p></div>
       <div class="rule"><h3>One icon, one meaning</h3><p>Don't use <code>settings</code> and <code>sliders</code> for the same thing on different screens.</p></div>
       <div class="rule"><h3>Label icon-only buttons</h3><p>Decorative icons get <code>aria-hidden="true"</code>; icon-only buttons get <code>aria-label</code>.</p></div>
@@ -105,7 +105,7 @@ EnvioloIcons.svg(&quot;share&quot;);  // markup string</code></pre>
     <div class="section-head"><h2 id="i-add">Adding an icon</h2></div>
     <ol class="impl-list">
       <li>Pick the Tabler outline icon at tabler.io/icons and check it isn't already in the library under another meaning.</li>
-      <li>Choose a semantic name, copy the SVG path data from the file in <a class="btn" data-variant="link" href="https://github.com/tabler/tabler-icons/tree/main/icons/outline" rel="noopener"><code>icons/outline</code></a> on GitHub (skip the first <code>stroke="none"</code> path), and add it to the table in <code>tokens/icons.js</code>.</li>
+      <li>Keep Tabler's file name as the name, copy the SVG path data from the file in <a class="btn" data-variant="link" href="https://github.com/tabler/tabler-icons/tree/main/icons/outline" rel="noopener"><code>icons/outline</code></a> on GitHub (skip the first <code>stroke="none"</code> path), and add it to the table in <code>tokens/icons.js</code>.</li>
       <li>Add the name to <code>design.md</code> section 8 and to the library above.</li>
     </ol>
   </section>

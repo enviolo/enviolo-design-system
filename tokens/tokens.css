@@ -14,88 +14,88 @@
 
 /* 1. Primitives ------------------------------------------------------------ */
 :root {
-  /* Brand ramp: sunset -> midnight. Step names (Ivory 50 … Pearl Black 950) are labels in the docs, not tokens. */
-  --brand-50: #FAEAC0;
-  --brand-100: #F9C1A3;
-  --brand-200: #ED9B85;
-  --brand-300: #C88273;
-  --brand-400: #AA6E65;
-  --brand-500: #895D58;
-  --brand-600: #674C4E;
-  --brand-700: #443E44;
-  --brand-800: #272D32;
-  --brand-900: #0B1D22;
-  --brand-950: #020D12;
+  /* Brand ramp: sunset -> midnight, in OKLCH like every other ramp; the official hex sits beside each step. Step names (Ivory 50 … Pearl Black 950) are labels in the docs, not tokens. */
+  --brand-50: oklch(93.94% 0.0572 89.65); /* #FAEAC0 */
+  --brand-100: oklch(85.38% 0.0762 49.48); /* #F9C1A3 */
+  --brand-200: oklch(76.63% 0.1039 35.73); /* #ED9B85 */
+  --brand-300: oklch(67.51% 0.0902 32.69); /* #C88273 */
+  --brand-400: oklch(59.96% 0.0784 28.91); /* #AA6E65 */
+  --brand-500: oklch(52.4% 0.0588 26.45); /* #895D58 */
+  --brand-600: oklch(44.59% 0.0368 13.7); /* #674C4E */
+  --brand-700: oklch(37.21% 0.0129 325.83); /* #443E44 */
+  --brand-800: oklch(29.34% 0.0124 243.27); /* #272D32 */
+  --brand-900: oklch(21.78% 0.0257 217.98); /* #0B1D22 */
+  --brand-950: oklch(14.94% 0.0225 223.9); /* #020D12 */
 
   /* Neutrals: Dawn is the light ramp, Nocturne the dark one (Enviolo-made, tinted from the brand ramp) */
-  --dawn-50: oklch(98.6% 0.006 44);
-  --dawn-100: oklch(96% 0.008 41);
-  --dawn-200: oklch(92% 0.011 37);
-  --dawn-300: oklch(84% 0.015 31);
-  --dawn-400: oklch(70% 0.022 23);
-  --dawn-500: oklch(54.7% 0.027 13);
-  --dawn-600: oklch(45.2% 0.025 0);
-  --dawn-700: oklch(37.7% 0.019 325);
-  --dawn-800: oklch(31.5% 0.016 289);
-  --dawn-900: oklch(26.3% 0.018 254);
-  --dawn-950: var(--brand-900); /* Midnight */
-  --nocturne-50: oklch(98.7% 0.003 205);
-  --nocturne-100: oklch(96.3% 0.004 205);
-  --nocturne-200: oklch(92.5% 0.006 212);
-  --nocturne-300: oklch(87.2% 0.008 217);
-  --nocturne-400: oklch(72.3% 0.015 214);
-  --nocturne-500: oklch(56% 0.021 213.5);
-  --nocturne-600: oklch(45% 0.019 214);
-  --nocturne-700: oklch(37.8% 0.018 216);
-  --nocturne-800: oklch(27.5% 0.018 218);
-  --nocturne-900: var(--brand-900);
-  --nocturne-950: var(--brand-950);
+  --dawn-50: oklch(98.6% 0.006 44); /* #FEF9F7 */
+  --dawn-100: oklch(96% 0.008 41); /* #F7F0EE */
+  --dawn-200: oklch(92% 0.011 37); /* #ECE2DF */
+  --dawn-300: oklch(84% 0.015 31); /* #D4C7C5 */
+  --dawn-400: oklch(70% 0.022 23); /* #AC9998 */
+  --dawn-500: oklch(54.7% 0.027 13); /* #806B6C */
+  --dawn-600: oklch(45.2% 0.025 0); /* #625055 */
+  --dawn-700: oklch(37.7% 0.019 325); /* #473E47 */
+  --dawn-800: oklch(31.5% 0.016 289); /* #313039 */
+  --dawn-900: oklch(26.3% 0.018 254); /* #1F252D */
+  --dawn-950: var(--brand-900); /* #0B1D22, Midnight */
+  --nocturne-50: oklch(98.7% 0.003 205); /* #F9FBFC */
+  --nocturne-100: oklch(96.3% 0.004 205); /* #F0F4F4 */
+  --nocturne-200: oklch(92.5% 0.006 212); /* #E2E7E8 */
+  --nocturne-300: oklch(87.2% 0.008 217); /* #CFD6D8 */
+  --nocturne-400: oklch(72.3% 0.015 214); /* #9BA8AB */
+  --nocturne-500: oklch(56% 0.021 213.5); /* #67787C */
+  --nocturne-600: oklch(45% 0.019 214); /* #4A585C */
+  --nocturne-700: oklch(37.8% 0.018 216); /* #374448 */
+  --nocturne-800: oklch(27.5% 0.018 218); /* #1E2A2E */
+  --nocturne-900: var(--brand-900); /* #0B1D22 */
+  --nocturne-950: var(--brand-950); /* #020D12 */
 
-  /* Status: Tailwind v4.3 values (red, amber, green, blue) */
-  --red-50: oklch(97.1% 0.013 17.38);
-  --red-100: oklch(93.6% 0.032 17.717);
-  --red-200: oklch(88.5% 0.062 18.334);
-  --red-300: oklch(80.8% 0.114 19.571);
-  --red-400: oklch(70.4% 0.191 22.216);
-  --red-500: oklch(63.7% 0.237 25.331);
-  --red-600: oklch(57.7% 0.245 27.325);
-  --red-700: oklch(50.5% 0.213 27.518);
-  --red-800: oklch(44.4% 0.177 26.899);
-  --red-900: oklch(39.6% 0.141 25.723);
-  --red-950: oklch(25.8% 0.092 26.042);
-  --amber-50: oklch(98.7% 0.022 95.277);
-  --amber-100: oklch(96.2% 0.059 95.617);
-  --amber-200: oklch(92.4% 0.12 95.746);
-  --amber-300: oklch(87.9% 0.169 91.605);
-  --amber-400: oklch(82.8% 0.189 84.429);
-  --amber-500: oklch(76.9% 0.188 70.08);
-  --amber-600: oklch(66.6% 0.179 58.318);
-  --amber-700: oklch(55.5% 0.163 48.998);
-  --amber-800: oklch(47.3% 0.137 46.201);
-  --amber-900: oklch(41.4% 0.112 45.904);
-  --amber-950: oklch(27.9% 0.077 45.635);
-  --green-50: oklch(98.2% 0.018 155.826);
-  --green-100: oklch(96.2% 0.044 156.743);
-  --green-200: oklch(92.5% 0.084 155.995);
-  --green-300: oklch(87.1% 0.15 154.449);
-  --green-400: oklch(79.2% 0.209 151.711);
-  --green-500: oklch(72.3% 0.219 149.579);
-  --green-600: oklch(62.7% 0.194 149.214);
-  --green-700: oklch(52.7% 0.154 150.069);
-  --green-800: oklch(44.8% 0.119 151.328);
-  --green-900: oklch(39.3% 0.095 152.535);
-  --green-950: oklch(26.6% 0.065 152.934);
-  --blue-50: oklch(97% 0.014 254.604);
-  --blue-100: oklch(93.2% 0.032 255.585);
-  --blue-200: oklch(88.2% 0.059 254.128);
-  --blue-300: oklch(80.9% 0.105 251.813);
-  --blue-400: oklch(70.7% 0.165 254.624);
-  --blue-500: oklch(62.3% 0.214 259.815);
-  --blue-600: oklch(54.6% 0.245 262.881);
-  --blue-700: oklch(48.8% 0.243 264.376);
-  --blue-800: oklch(42.4% 0.199 265.638);
-  --blue-900: oklch(37.9% 0.146 265.522);
-  --blue-950: oklch(28.2% 0.091 267.935);
+  /* Status: Tailwind v4.3 values (red, amber, green, blue). Hex comments marked "clipped" are outside sRGB: the hex is the nearest sRGB colour (Figma), browsers on wide-gamut screens show the more vivid OKLCH value. */
+  --red-50: oklch(97.1% 0.013 17.38); /* #FEF2F2 */
+  --red-100: oklch(93.6% 0.032 17.717); /* #FFE2E2 */
+  --red-200: oklch(88.5% 0.062 18.334); /* #FFC9C9 clipped */
+  --red-300: oklch(80.8% 0.114 19.571); /* #FFA2A2 clipped */
+  --red-400: oklch(70.4% 0.191 22.216); /* #FF6467 clipped */
+  --red-500: oklch(63.7% 0.237 25.331); /* #FB2C36 */
+  --red-600: oklch(57.7% 0.245 27.325); /* #E7000B clipped */
+  --red-700: oklch(50.5% 0.213 27.518); /* #C10007 clipped */
+  --red-800: oklch(44.4% 0.177 26.899); /* #9F0712 */
+  --red-900: oklch(39.6% 0.141 25.723); /* #82181A */
+  --red-950: oklch(25.8% 0.092 26.042); /* #460809 */
+  --amber-50: oklch(98.7% 0.022 95.277); /* #FFFBEB clipped */
+  --amber-100: oklch(96.2% 0.059 95.617); /* #FEF3C6 */
+  --amber-200: oklch(92.4% 0.12 95.746); /* #FEE685 */
+  --amber-300: oklch(87.9% 0.169 91.605); /* #FFD230 clipped */
+  --amber-400: oklch(82.8% 0.189 84.429); /* #FFB900 clipped */
+  --amber-500: oklch(76.9% 0.188 70.08); /* #FE9A00 clipped */
+  --amber-600: oklch(66.6% 0.179 58.318); /* #E17100 clipped */
+  --amber-700: oklch(55.5% 0.163 48.998); /* #BB4D00 clipped */
+  --amber-800: oklch(47.3% 0.137 46.201); /* #973C00 clipped */
+  --amber-900: oklch(41.4% 0.112 45.904); /* #7B3306 */
+  --amber-950: oklch(27.9% 0.077 45.635); /* #461901 */
+  --green-50: oklch(98.2% 0.018 155.826); /* #F0FDF4 */
+  --green-100: oklch(96.2% 0.044 156.743); /* #DCFCE7 */
+  --green-200: oklch(92.5% 0.084 155.995); /* #B9F8CF */
+  --green-300: oklch(87.1% 0.15 154.449); /* #7BF1A8 */
+  --green-400: oklch(79.2% 0.209 151.711); /* #05DF72 */
+  --green-500: oklch(72.3% 0.219 149.579); /* #00C950 clipped */
+  --green-600: oklch(62.7% 0.194 149.214); /* #00A63E clipped */
+  --green-700: oklch(52.7% 0.154 150.069); /* #008236 clipped */
+  --green-800: oklch(44.8% 0.119 151.328); /* #016630 */
+  --green-900: oklch(39.3% 0.095 152.535); /* #0D542B */
+  --green-950: oklch(26.6% 0.065 152.934); /* #032E15 */
+  --blue-50: oklch(97% 0.014 254.604); /* #EFF6FF */
+  --blue-100: oklch(93.2% 0.032 255.585); /* #DBEAFE */
+  --blue-200: oklch(88.2% 0.059 254.128); /* #BEDBFF clipped */
+  --blue-300: oklch(80.9% 0.105 251.813); /* #8EC5FF clipped */
+  --blue-400: oklch(70.7% 0.165 254.624); /* #51A2FF clipped */
+  --blue-500: oklch(62.3% 0.214 259.815); /* #2B7FFF clipped */
+  --blue-600: oklch(54.6% 0.245 262.881); /* #155DFC */
+  --blue-700: oklch(48.8% 0.243 264.376); /* #1447E6 */
+  --blue-800: oklch(42.4% 0.199 265.638); /* #193CB8 */
+  --blue-900: oklch(37.9% 0.146 265.522); /* #1C398E */
+  --blue-950: oklch(28.2% 0.091 267.935); /* #162456 */
 
   /* Type scale: Tailwind v4 values and names. Use size and line height as a pair:
      font-size: var(--text-sm); line-height: var(--text-sm--line-height); */

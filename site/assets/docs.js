@@ -18,7 +18,7 @@
   var TOPICS=[
     {key:'foundations',label:'Foundations',items:[
       {path:'foundations/colour.html',label:'Colour',desc:'Brand ramp, gradients, brand neutrals, status'},
-      {path:'foundations/icons.html',label:'Icons',desc:'Tabler set, semantic names, sizes, rules'},
+      {path:'foundations/icons.html',label:'Icons',desc:'Tabler set, names, sizes, rules'},
       {path:'foundations/layout.html',label:'Layout',desc:'Grid, breakpoints, spacing, radius'},
       {path:'foundations/typography.html',label:'Typography',desc:'Families, roles, scale, weights, rules'}]},
     {key:'components',label:'Components',items:[
@@ -46,10 +46,10 @@
     +'<p>Markup is a base class plus attributes (<code>class="btn" data-variant="secondary"</code>), the same split shadcn/ui makes with <code>&lt;Button variant="secondary"&gt;</code>. Colour and radius tokens use <a class="btn" data-variant="link" href="https://ui.shadcn.com/docs/theming" rel="noopener">shadcn/ui</a> naming (<code>--primary</code>, <code>--secondary</code>, <code>--muted</code>, <code>--border</code>), so the same tokens drop into a React shadcn setup or a Figma variables file. The visual style is based on Luma, which brings the pill-shaped controls. Enviolo-specific choices on top: a two-ramp neutral system for light and dark, and the Enviolo colour ramp.</p>'
     +'<p>New components start from <a class="btn" data-variant="link" href="https://basecoatui.com" rel="noopener">Basecoat</a> as a reference, then get ported into our own stylesheet and checked in both modes, so every state follows the same rules.</p>'
     +'</div>';
-  var INFO_TOGGLE='<button class="btn settings-trigger" data-variant="outline" data-size="icon-sm" id="infoToggle" type="button" aria-expanded="false" aria-controls="infoPanel" aria-label="About this site" data-tip="About this site"><svg class="ic" data-icon="info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></button>';
-  var MENU_TOGGLE='<button class="btn menu-toggle" data-variant="outline" data-size="icon-sm" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu" title="Menu"><svg class="ic" data-icon="menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></button>';
+  var INFO_TOGGLE='<button class="btn settings-trigger" data-variant="outline" data-size="icon-sm" id="infoToggle" type="button" aria-expanded="false" aria-controls="infoPanel" aria-label="About this site" data-tip="About this site"><svg class="ic" data-icon="info-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></button>';
+  var MENU_TOGGLE='<button class="btn menu-toggle" data-variant="outline" data-size="icon-sm" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu" title="Menu"><svg class="ic" data-icon="menu-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></button>';
   var mobileMenu='<div class="mobile-menu" id="mobileMenu" hidden>'+TOPICS.map(function(t){return '<p class="mobile-label">'+t.label+'</p>'+t.items.map(function(i){return '<a class="mobile-link" href="'+href(i.path)+'" data-sub="'+pageKey(i)+'">'+i.label+'</a>';}).join('');}).join('')+'</div>';
-  var GITHUB_LINK='<a class="btn settings-trigger" data-variant="outline" data-size="icon-sm" href="https://github.com/enviolo/enviolo-design-system" target="_blank" rel="noopener" aria-label="Enviolo design system on GitHub" data-tip="Open GitHub"><svg class="ic" data-icon="github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></a>';
+  var GITHUB_LINK='<a class="btn settings-trigger" data-variant="outline" data-size="icon-sm" href="https://github.com/enviolo/enviolo-design-system" target="_blank" rel="noopener" aria-label="Enviolo design system on GitHub" data-tip="Open GitHub"><svg class="ic" data-icon="brand-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></a>';
   document.body.insertAdjacentHTML('afterbegin','<header class="topnav"><div class="topnav-inner">'+BRAND+'<nav class="mainnav" aria-label="Main">'+navLinks+'</nav>'+MENU_TOGGLE+'</div>'+mobileMenu+navPanels+'</header>');
   /* The "about this site" info toggle lives in the bottom-right settings cluster display.js builds, not the top nav. */
   var modeToggleEl=document.getElementById('modeToggle');
@@ -210,18 +210,18 @@
     [].forEach.call(document.querySelectorAll('.token span[data-light]'),function(s){s.textContent=s.getAttribute('data-'+mode);});
   }
   function markStatus(){
-    var mode=isDark()?'dark':'light', m=mode==='dark'?{bg:950,text:300}:{bg:50,text:700}; /* --{status}-bg / -text steps, design.md 3.3 */
+    var mode=isDark()?'dark':'light', m=mode==='dark'?{bg:950,text:300,border:900}:{bg:50,text:700,border:200}; /* --{status}-bg / -text / -border steps, design.md 3.3 */
     document.querySelectorAll('.status-block .neutral-row button').forEach(function(b){
       if(!b.dataset.base) b.dataset.base=b.getAttribute('aria-label');
-      var step=parseInt(b.title,10), role=step===m.bg?'Bg':(step===m.text?'Text':'');
+      var step=parseInt(b.title,10), roles=[['Bg',m.bg,'background'],['Text',m.text,'text'],['Border',m.border,'border']].filter(function(r){return r[1]===step;}), role=roles.length;
       b.classList.toggle('used',!!role);
-      b.innerHTML=role?'<span>'+role+'</span>':'';
+      b.innerHTML=roles.map(function(r){return '<span>'+r[0]+'</span>';}).join('');
       b.style.color='';
       if(role){var hx=toHex(b), r=parseInt(hx.substr(1,2),16), g=parseInt(hx.substr(3,2),16), bl=parseInt(hx.substr(5,2),16); b.style.color=(0.299*r+0.587*g+0.114*bl)>150?'#1c1917':'#FFFFFF';}
-      b.setAttribute('aria-label',b.dataset.base+(role?(role==='Bg'?', background colour':', text colour')+' in '+mode+' mode':''));
+      b.setAttribute('aria-label',b.dataset.base+(role?', '+roles.map(function(r){return r[2];}).join(' and ')+' colour in '+mode+' mode':''));
     });
     var key=document.getElementById('statusKey');
-    if(key) key.innerHTML='Outlined for <b>'+mode+' mode</b>: <b>Bg</b> is step '+m.bg+' (<code>--{status}-bg</code>), <b>Text</b> is step '+m.text+' (<code>--{status}-text</code>). They follow the Display theme.';
+    if(key) key.innerHTML='Outlined for <b>'+mode+' mode</b>: <b>Bg</b> is step '+m.bg+' (<code>--{status}-bg</code>), <b>Text</b> is step '+m.text+' (<code>--{status}-text</code>), <b>Border</b> is step '+m.border+' (<code>--{status}-border</code>, used by Alert). They follow the Display theme.';
   }
   function renderDocs(){
     function row(id,titleId,key,mode){

@@ -2,7 +2,7 @@
 
 Single reference for design/build Enviolo interfaces across **web, app and AI-assisted development**. Written for people and AI tools (Claude, Cursor, Claude Code). Generating UI: follow file before any default habit.
 
-- **Version:** v0.7.7, December 2026
+- **Version:** v0.8 (draft), December 2026
 - **Repository:** [github.com/enviolo/enviolo-design-system](https://github.com/enviolo/enviolo-design-system). Latest tokens, components, docs site, changelog; released versions = git tags.
 
 Values (token definitions, hex, ramps) live in `tokens/tokens.css`, only token file products copy (with `tokens/fonts/` folder beside it). Not repeated here. Visual examples on docs site in repository (see section 12).
@@ -16,7 +16,7 @@ Values (token definitions, hex, ramps) live in `tokens/tokens.css`, only token f
 3. **Never rename tokens.** Enviolo change values, not names. Keep shadcn naming so components stay drop-in.
 4. **One primary action per view.** Second rank by surface: secondary on plain backgrounds, outline on cards, dialogs, imagery. Repeated actions = ghost.
 5. **Pills act, corners hold.** Controls use `--radius-4xl` (pill). Containers use soft corners.
-6. **Icons by semantic name**, from Tabler. Label icon-only buttons.
+6. **Icons by Tabler name.** Label icon-only buttons.
 7. **Brand colour for brand moments only.** Enviolo ramp go in gradients, charts, illustrations, never buttons, text, borders.
 8. **Must work in light and dark**, no horizontal scroll from 320px.
 9. **Sentence case**, actions named by outcome ("Place order", not "Submit").
@@ -104,6 +104,8 @@ Names = contract.
 
 For gradients, chart bars, volumetric effects. Imitate sky, so hue shift warm at light end to teal at dark end on purpose.
 
+Tokens written in OKLCH, same as every ramp; official hex in comment beside each step (Figma, brand guidelines). OKLCH values round-trip to exact hex.
+
 | Step | 50 | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900 | 950 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Name | Ivory | Orange | Coral | Copper | Clay | Dusk | Twilight | Coffee | Nightfall | Midnight | Pearl Black |
@@ -113,10 +115,11 @@ Tokens: `--brand-50…950`. Names = labels only, no `--brand-coral`. Hex values:
 **Gradient recipes** (numbers = ramp steps)
 
 - **Organic hero** (preferred): `radial-gradient(ellipse 1200px 760px at 100% 100%, 50 0%, 100 10%, 200 20%, … 900 90%, 950 100%)`: all 11 steps at even 10% intervals, glow in bottom right corner, dark far side under text. Even spacing avoid visible bands where step spacing change. Optional one-time sunrise on load: centre rise from below bottom edge while opacity go .25 to 1 (CSS `@property`, ~10s; static under `prefers-reduced-motion`). Faint noise overlay (~7% white) so dark steps don't band. Spec and CSS: docs site Patterns › Hero (`site/patterns/hero.html`).
-- **Sky**: `linear-gradient(180deg, 950, 900, 800, 700, 600, 500, 300, 200, 100, 50)`
-- **Full ramp, 11 steps**: `linear-gradient(90deg, 50 0%, 100 10%, 200 20%, … 900 90%, 950 100%)`, even 10% intervals. **Sunset, 4 steps**: `linear-gradient(90deg, 50 0%, 200 20%, 800 80%, 950 100%)`: same strip with fewer stops, max 10/255 per colour channel off (computed in sRGB), not visible.
-- **Sunset glow**: `linear-gradient(120deg, 50, 100, 200)` · **Dusk**: `linear-gradient(120deg, 200, 500, 700)` · **Night**: `linear-gradient(180deg, 800, 900, 950)`
-- **Volume** (hubs, spheres, product glow): `radial-gradient(circle at 34% 30%, 50, 100, 200, 300, 400, 600, 700, 800, 900)`
+- **Sunset, 11 steps**: `linear-gradient(90deg, 50 0%, 100 10%, 200 20%, … 900 90%, 950 100%)`, even 10% intervals. **Sunset, 4 steps**: `linear-gradient(90deg, 50 0%, 200 20%, 800 80%, 950 100%)`: same strip with fewer stops, max 10/255 per colour channel off (computed in sRGB), not visible.
+- **Sky, 10 steps**: `linear-gradient(180deg, 950, 900, 800, 700, 600, 500, 300, 200, 100, 50)`, night on top, horizon below.
+- **Glow, 3 steps**: `linear-gradient(120deg, 50, 100, 200)` · **Dusk, 3 steps**: `linear-gradient(120deg, 200, 500, 700)` · **Night, 3 steps**: `linear-gradient(180deg, 800, 900, 950)`
+- **Horizon, 3 steps**: `radial-gradient(ellipse at 50% 100%, 200 0%, 500 45%, 900 100%)` · **Corner glow, 11 steps**: `radial-gradient(ellipse at 100% 100%, 50 0%, 100 10%, … 950 100%)`, size-agnostic version of Organic hero without motion or noise.
+- **Volume, 9 steps** (hubs, spheres, product glow): `radial-gradient(circle at 34% 30%, 50, 100, 200, 300, 400, 600, 700, 800, 900)`
 
 **Rules**
 
@@ -124,7 +127,7 @@ Tokens: `--brand-50…950`. Names = labels only, no `--brand-coral`. Hex values:
 - Never on buttons, text, borders, UI chrome. Primary buttons stay neutral (ink in light, near-white in dark).
 - Cool end (Nightfall, Midnight, Pearl Black) pairs with Nocturne in dark mode.
 
-**Charts.** Series follow ramp, lightest first, up to five: light 100 / 200 / 400 / 600 / 900, dark 50 / 100 / 200 / 400 / 600. Pale steps weak contrast, sit close in dark mode, so label every bar, don't rely on colour alone. Single series use `--chart-3`, first step clearing 3:1 in both modes. Bars = flat fills. **Sparklines** in stat cards are exception: one smooth line stroked `--chart-4` to `--chart-3` over fade from `--chart-3` to transparent. Decorative; value always in text beside them.
+**Charts.** Series follow ramp, lightest first, up to five: light 100 / 200 / 400 / 600 / 900, dark 50 / 100 / 200 / 400 / 600. Pale steps weak contrast, sit close in dark mode, so label every bar, don't rely on colour alone. Single series use `--chart-3`, first step clearing 3:1 in both modes. Bars = flat fills. **Gradient charts** (one value on one scale: gradient bar, gauge) run through `--chart-1…5`, no extra tokens; pale end weak against the track, value always in text; colours stay fixed along the track, the fill only reveals them (size the gradient to the track, not the fill). **Sparklines** in stat cards are exception: one smooth line stroked `--chart-4` to `--chart-3` over fade from `--chart-3` to transparent. Decorative; value always in text beside them.
 
 ### 3.2 Neutrals
 
@@ -387,7 +390,7 @@ Tailwind: `--breakpoint-sm: 37.5rem` (600px), `--breakpoint-md: 55rem` (880px), 
 ## 8. Icons
 
 - **Tabler** (outline, MIT, source `github.com/tabler/tabler-icons`) = icon set. Stroke 2, round caps and joins, 24px viewBox, `currentColor`. Library, sizes, usage: docs site Foundations › Icons (`site/foundations/icons.html`).
-- Reference icons by semantic name (`share`, `trash`, `download`, `search`, `plus`, `edit`, `settings`, `warning`, `success`, `error`, …), never by set. Full list and usage: Foundations › Icons (69 icons, one file `tokens/icons.js`: copy it with `tokens.css`, `<svg data-icon="name">`).
+- Reference icons by their Tabler file name (`share-2`, `trash`, `download`, `search`, `plus`, `pencil`, `settings`, `alert-triangle`, `circle-check`, `alert-circle`, …), so a name in the library is the name on tabler.io/icons. Full list and usage: Foundations › Icons (163 icons, one file `tokens/icons.js`: copy it with `tokens.css`, `<svg data-icon="name">`).
 - Decorative icons get `aria-hidden="true"`; icon-only buttons get `aria-label` (and `title`).
 - No arrow glyphs appended to button text.
 
@@ -426,7 +429,7 @@ Tailwind: `--breakpoint-sm: 37.5rem` (600px), `--breakpoint-md: 55rem` (880px), 
 - [ ] One primary action, last on desktop, top on mobile; second rank by surface; repeated actions ghost
 - [ ] Pill controls, soft-cornered containers
 - [ ] Works in light and dark, with Dawn and Nocturne
-- [ ] Icons by semantic name; icon-only buttons labelled
+- [ ] Icons by Tabler name; icon-only buttons labelled
 - [ ] No horizontal scroll at 320px; two columns hold on tablet where content allows
 - [ ] Focus visible and ≥ 3:1; reduced motion respected; text contrast AA
 - [ ] Sentence case; actions named by outcome
