@@ -6,7 +6,7 @@ Planned work in [BACKLOG.md](BACKLOG.md).
 
 ## v0.8
 
-Draft, not released.
+Released 2026-12-22.
 
 - **Hex comments on every colour primitive.** Dawn, Nocturne and the status ramps carry their sRGB hex beside each step in `tokens/tokens.css`, like the brand ramp; the 19 status values outside sRGB are marked "clipped" (nearest sRGB hex, for Figma). `tokens/tokens.css`.
 - **Brand ramp in OKLCH.** `--brand-50…950` now OKLCH like Dawn, Nocturne and the status primitives (one notation across `tokens/tokens.css`); official hex kept as a comment on each step and verified to round-trip exactly, so rendered colours and Figma hex do not change. `tokens/tokens.css`, `design.md`.
