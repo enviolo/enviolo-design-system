@@ -6,7 +6,7 @@ Planned work in [BACKLOG.md](BACKLOG.md).
 
 ## v0.8.2
 
-Draft, not released.
+Released 2026-12-23.
 
 - **Dropdown menu: tall menu stays on screen** on short windows. `tokens/enviolo-menu.js`.
 - **Calendar: stacked range box fits one month, centred**, not left aligned in a wide box. `tokens/components.css`.
