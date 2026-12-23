@@ -5,6 +5,7 @@ Work still to do on design system. Rules live in `design.md`; this file track wo
 ## Decide first
 
 - [x] **Version label.** Settled: release tagged `v0.3.12`, every header say v0.3.12. If Rhea replace Luma, next release v0.4.
+- [ ] **Browse old docs versions.** Version selector links to GitHub tag pages only. GitHub Action publishing latest at `/` plus chosen tags at `/v/<tag>/` (Pages source → GitHub Actions), banner on old copies.
 - [ ] **Brand system.** Brand guidelines merge into this design system, which then become brand system (logo, colour, voice etc. alongside product rules). Not scoped yet: decide what move in, where it live (Foundations topic or new Brand topic), what happen to current guidelines. Replace "publish the Enviolo ramp to the brand guidelines": ramp final, already live here.
 - [ ] **Rollout.** Which product adopt system first (not decided).
 - [ ] **Dialog policy.** Product owner of compatibility tool prefer no dialogs for help content (serial number helper now inline on tablet and phone). Decide: system recommend inline help first, Dialog only for confirmations and tasks? See `docs/research/shadcn-components-gap.md` section 4.

@@ -2,7 +2,7 @@
 
 Single reference for design/build Enviolo interfaces across **web, app and AI-assisted development**. Written for people and AI tools (Claude, Cursor, Claude Code). Generating UI: follow file before any default habit.
 
-- **Version:** v0.8.1, December 2026
+- **Version:** v0.8.2, December 2026
 - **Repository:** [github.com/enviolo/enviolo-design-system](https://github.com/enviolo/enviolo-design-system). Latest tokens, components, docs site, changelog; released versions = git tags.
 
 Values (token definitions, hex, ramps) live in `tokens/tokens.css`, only token file products copy (with `tokens/fonts/` folder beside it). Not repeated here. Visual examples on docs site in repository (see section 12).
@@ -155,8 +155,8 @@ Tokens: `--dawn-50…950`, `--nocturne-50…950`. Values: `tokens/tokens.css`.
 | 600 | — | — |
 | 700 | — | `--secondary-hover` |
 | 800 | `--primary-hover` | `--border`, `--input`, `--secondary`, `--accent` |
-| 900 | `--secondary-foreground` | `--muted`, `--popover`, `--primary-foreground` |
-| 950 | `--foreground`, `--primary` | `--background`, `--card` |
+| 900 | `--secondary-foreground` | `--muted`, `--primary-foreground` |
+| 950 | `--foreground`, `--primary` | `--background`, `--card`, `--popover` |
 
 Light mode: `--background`, `--card`, `--popover` white (`#ffffff`), not Dawn step.
 
@@ -250,7 +250,9 @@ Off-tier on purpose: tiny marks (colour chips 3px, spacing bars and focus-ring c
 
 **Spacing.** 4px base; steps 4, 8, 12, 16, 24, 32, 48, 72. Button groups 8–10px gap, sections 72px, card padding 18–22px.
 
-**Elevation.** Borders by default. Menus and popovers `0 12px 32px rgba(0,0,0,.16)`; dialogs `0 12px 32px rgba(0,0,0,.12)`; selected segment `0 1px 2px rgba(0,0,0,.08)`.
+**Elevation.** Borders by default. Three lifts, tokens only: `--shadow-sm` (`0 1px 2px rgba(0,0,0,.08)`) selected segment; `--shadow-md` (`0 6px 16px rgba(0,0,0,.12)`) menus, popovers, toasts; `--shadow-lg` (`0 16px 40px rgba(0,0,0,.16)`) dialogs. Higher = larger and darker. Cards none. Shadow only on floating or selected things. Same values both modes; near invisible in dark, fine: border separates, shadow reads faintly over `--muted`. Docs: Foundations › Effects.
+
+**Blur.** Frosted surface for cards over photography and sticky bars over scrolling content (top nav, toolbar); never cards on plain page, menus, popovers, dialogs, long text. Card over photo: muted card (`data-variant="muted"`, no border), fill `color-mix(in srgb, var(--muted) 72%, transparent)`, description in `--foreground` (muted grey too weak over photo), follows light/dark, solid `--muted` under reduced transparency; check contrast over brightest and darkest part. Bar: fill `color-mix(in srgb, var(--background) 86%, transparent)`, `backdrop-filter: saturate(1.4) blur(var(--blur-md))` (12px, plus `-webkit-` prefix), 1px `--border` on the scrolling edge. One exception to solid fills: mix is for surface behind, never for states. `prefers-reduced-transparency: reduce` → solid `--background`, no filter. Docs: Foundations › Effects.
 
 **Motion.** 150ms colour transitions; menus enter with 140ms fade and 4px rise. Respect `prefers-reduced-motion`.
 
@@ -327,7 +329,7 @@ Tailwind: `--breakpoint-sm: 37.5rem` (600px), `--breakpoint-md: 55rem` (880px), 
 
 - **Input:** pill, 40px (sm 32px), 1px `--border`, `--background` fill, 18px padding; on focus ring replace border.
 - **Search:** leading icon 14px from left, padding-left 38px.
-- **Segmented control:** pill track in `--muted`, 4px inset; selected segment get `--background`, foreground text, 1px shadow (`aria-pressed` or `aria-current`). For view switches and filters, not actions. Segments share width evenly when tight, or track scrolls.
+- **Segmented control:** pill track in `--muted`, 4px inset; selected segment get `--background`, foreground text, `--shadow-sm` (`aria-pressed` or `aria-current`). For view switches and filters, not actions. Segments share width evenly when tight, or track scrolls.
 - **Status pill:** `<span class="pill" data-variant="success">` (also `warning`, `info`, `error`); pill radius (`--radius-4xl`), `text-xs`, medium; `--{status}-bg` with `--{status}-text` (3.3).
 - **Card:** see 7.5.
 
@@ -353,7 +355,7 @@ Tailwind: `--breakpoint-sm: 37.5rem` (600px), `--breakpoint-md: 55rem` (880px), 
 - **Structure** (Basecoat's, in shadcn vocabulary): `<div class="card">` with optional `<header>` (`.card-title`, `.card-description`, and `.card-action` top right, a link button), `<section>` for content, optional `<footer>`. shadcn/ui: `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardAction`, `CardContent`, `CardFooter`. Card with only title and description still works.
 - **Look:** `--card` surface = page background in both modes (white; Pearl Black), so no visible fill; border separates, 1px `--border`, `--radius-xl` (14px), 22px padding, 16px between parts. `data-size="sm"` = 16px padding, 12px between parts.
 - **Variants:** default, and **Muted** (`data-variant="muted"`): subtle `--muted` fill, no border, for grouped or linked content. Subtle fill for specific situations; default card has none. Outline button on Muted get solid `--background` fill (hover `--accent`), so it reads as button on muted fill. Muted has no shadcn/ui or Basecoat equivalent.
-- **Muted section:** `data-variant="muted"` on card `<section>` or `<footer>`: full-width band, `--muted` (dark: nocturne-900, lifted), 1px `--border` dividers, padding follows card size. For secondary part: details, code, summary. Card itself stays unfilled. Not `--popover` (floating surfaces only; white in light mode).
+- **Muted section:** `data-variant="muted"` on card `<section>` or `<footer>`: full-width band, `--muted` (dark: nocturne-900, lifted), 1px `--border` dividers, padding follows card size. For secondary part: details, code, summary. Card itself stays unfilled. Not `--popover` (floating surfaces; page background in both modes).
 - **Actions:** footer actions right-aligned, primary last. Use outline buttons on card (7.1). Card not interactive itself: to link whole card, make title the one link, stretch over card.
 
 ### 7.6 Alert
@@ -374,7 +376,7 @@ Tailwind: `--breakpoint-sm: 37.5rem` (600px), `--breakpoint-md: 55rem` (880px), 
 ### 7.8 Dropdown menu
 
 - **Structure** (Basecoat's markup): `.dropdown-menu` wrapper, trigger `button` (`aria-haspopup="menu"`, `aria-expanded`), `[data-popover]` (`aria-hidden`, `data-side` top/bottom, `data-align` start/center/end) holding `role="menu"` with `role="menuitem"`, `role="group"` + `data-group-label`, `hr role="separator"`, `kbd` shortcut. Behaviour: `tokens/enviolo-menu.js` (no dependencies). Docs page: `site/components/dropdown-menu.html`.
-- **Look** (shadcn Luma): panel min 12rem, 6px padding, `--popover`, 1px `--border`, menu shadow, radius `--radius-xl` (Luma 24px; we keep our tier, 5). Rows = pills (`--radius-4xl`), 12px 8px padding, 10px icon gap, medium weight; hover/focus solid `--accent`; destructive item `--destructive-text` on `--destructive-bg` (shadcn mixes `destructive/10`). Popover fixed-positioned, flips above when no room.
+- **Look** (shadcn Luma): panel min 12rem, 6px padding, `--popover`, 1px `--border`, `--shadow-md`, radius `--radius-xl` (Luma 24px; we keep our tier, 5). Rows = pills (`--radius-4xl`), 12px 8px padding, 10px icon gap, medium weight; hover/focus solid `--accent`; destructive item `--destructive-text` on `--destructive-bg` (shadcn mixes `destructive/10`). Popover fixed-positioned, flips above when no room.
 - **Keyboard:** trigger Enter/Space/↓ opens first item, ↑ last; ↑/↓ move, Home/End jump, Enter/Space activate, Esc closes and returns focus, Tab closes. Outside click, scroll, resize close. Activated item fires bubbling `select` event.
 - **Not covered yet:** submenus, checkbox and radio items, type-ahead (shadcn has them).
 

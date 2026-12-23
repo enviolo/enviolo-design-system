@@ -11,7 +11,7 @@
 .settings-trigger[aria-expanded="true"] .chev{transform:rotate(180deg)}
 .menu{position:absolute;right:0;bottom:calc(100% + 8px);width:272px;padding:6px;
   background:var(--background);color:var(--foreground);border:1px solid var(--border);border-radius:var(--radius-xl);
-  box-shadow:0 12px 32px rgba(0,0,0,.16);transform-origin:bottom right;max-height:calc(100dvh - 90px);overflow-y:auto}
+  box-shadow:var(--shadow-md);transform-origin:bottom right;max-height:calc(100dvh - 90px);overflow-y:auto}
 .menu[hidden]{display:none}
 .menu:not([hidden]){animation:menu-in .14s ease-out}
 @keyframes menu-in{from{opacity:0;transform:translateY(4px) scale(.98)}to{opacity:1;transform:none}}

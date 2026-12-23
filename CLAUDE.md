@@ -29,7 +29,7 @@ User types `release` in chat = explicit ask for every step below (merge, tag, pu
 
 1. **Check.** On `dev`. `git status`: only `versions/` may stay untracked. Commit leftover work first as `vX.Y (draft): summary`.
 2. **Pick version.** Take from top `docs/CHANGELOG.md` heading (draft). Minor bump if file paths, structure or token names change (breaking); patch for content-only. Heading wrong → ask.
-3. **Bump on `dev`.** `docs/CHANGELOG.md`: "Draft, not released." → "Released YYYY-MM-DD." `design.md` `Version:` line → `vX.Y, Month YYYY`. Root `index.html` meta line → `vX.Y · Updated Month YYYY`. Header comments in `tokens/tokens.css` and `tokens/components.css` → `(vX.Y)`, drop "draft". Dashboard sandbox footer (`sandboxes/html-dashboard/index.html`, local) → `design.md vX.Y`. Move done items in `docs/BACKLOG.md` to ticked.
+3. **Bump on `dev`.** `docs/CHANGELOG.md`: "Draft, not released." → "Released YYYY-MM-DD." `design.md` `Version:` line → `vX.Y, Month YYYY`. Root `index.html` meta line → `vX.Y · Updated Month YYYY`. Header comments in `tokens/tokens.css` and `tokens/components.css` → `(vX.Y)`, drop "draft". Dashboard sandbox footer (`sandboxes/html-dashboard/index.html`, local) → `design.md vX.Y`. Add new tag and date to top of `VERSIONS` in `site/assets/docs.js` (header version selector). Move done items in `docs/BACKLOG.md` to ticked.
 4. **Commit on `dev`.** Message `vX.Y: short summary`.
 5. **Merge.** `git checkout main`, `git merge --ff-only dev`. Not fast-forward → stop, report.
 6. **Tag on `main`.** Annotated, no spaces or prefix: `git tag -a vX.Y -m "design.md vX.Y: short summary"` (summary = key changes, same style as old tags: `git tag -n1`).

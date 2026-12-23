@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<title>Effects · Enviolo Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/docs-base.css">
+<link rel="stylesheet" href="../../tokens/components.css">
+<link rel="stylesheet" href="../assets/display.css">
+<link rel="stylesheet" href="../assets/docs.css">
+<script src="../assets/theme-init.js"></script>
+</head>
+<body data-page="foundations/effects">
+<main class="wrap" id="main">
+<div class="view" data-view="foundations/effects">
+  <div class="view-head">
+    <h1>Effects</h1>
+    <p class="lede">Surface treatments on top of colour and borders. Blur and shadows.</p>
+  </div>
+
+  <section aria-labelledby="e-blur">
+    <div class="section-head"><h2 id="e-blur">Blur</h2><p class="small">A frosted surface that lets what is behind it show through: cards over photography, and bars that stay in place while content scrolls under them.</p></div>
+    <div class="example"><div class="example-stage"><div class="blur-photo" role="group" aria-label="Photo of a rider on an e-bike with an enviolo hub, with a blurred card on top">
+      <div class="card blur-card" data-variant="muted" data-size="sm">
+        <header>
+          <h3 class="card-title">Automatic shifting</h3>
+          <p class="card-description">Set your cadence once. The hub does the rest.</p>
+        </header>
+        <footer><button type="button" class="btn" data-size="sm">Learn more</button></footer>
+      </div>
+    </div></div><pre class="code-block"><code>/* on &lt;div class=&quot;card blur-card&quot; data-variant=&quot;muted&quot;&gt; */
+.card.blur-card {
+  background: color-mix(in srgb, var(--muted) 72%, transparent);
+  -webkit-backdrop-filter: saturate(1.4) blur(var(--blur-md));
+  backdrop-filter: saturate(1.4) blur(var(--blur-md));
+}
+.blur-card .card-description {
+  color: var(--foreground);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .card.blur-card {
+    background: var(--muted);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}</code></pre></div>
+
+    <h3>Values</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Part</th><th>Value</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>Fill</td><td>Card over a photo: <code>--muted</code> at 72%. Bar: <code>--background</code> at 86%</td><td>Keeps text readable over what is behind</td></tr>
+          <tr><td>Blur</td><td><code>--blur-md</code> (12px)</td><td>Shapes stay, words don't compete</td></tr>
+          <tr><td>Saturation</td><td><code>saturate(1.4)</code></td><td>Stops the colour behind turning grey</td></tr>
+          <tr><td>Edge</td><td>1px <code>--border</code></td><td>Bar only. The muted card has no border</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>When to use</h3>
+    <ul class="impl-list">
+      <li>Cards over photography.</li>
+      <li>Sticky top bars and toolbars over scrolling content.</li>
+      <li>Not on cards on a plain page, menus, popovers, dialogs or behind long text. These stay solid.</li>
+      <li>Check text contrast over the brightest part of the photo.</li>
+      <li>It is the one exception to solid fills, and never a way to style a hover or pressed state.</li>
+      <li>With <code>prefers-reduced-transparency</code>, the surface is solid: <code>--muted</code> on a card, <code>--background</code> on a bar.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="e-shadows">
+    <div class="section-head"><h2 id="e-shadows">Shadows</h2><p class="small">Borders separate surfaces. A shadow only supports them, on things that float or are selected.</p></div>
+    <div class="example"><div class="example-stage shadow-stage"><p class="small">On <code>--background</code></p><div class="shadow-surface"><div class="shadow-box sh-sm"><b>--shadow-sm</b><span>Selected</span></div><div class="shadow-box sh-md"><b>--shadow-md</b><span>Menus</span></div><div class="shadow-box sh-lg"><b>--shadow-lg</b><span>Dialogs</span></div></div><p class="small">On <code>--muted</code></p><div class="shadow-surface on-muted"><div class="shadow-box sh-sm"><b>--shadow-sm</b><span>Selected</span></div><div class="shadow-box sh-md"><b>--shadow-md</b><span>Menus</span></div><div class="shadow-box sh-lg"><b>--shadow-lg</b><span>Dialogs</span></div></div></div></div>
+
+    <h3>Shadow values</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Token</th><th>Value</th><th>Used on</th></tr></thead>
+        <tbody>
+          <tr><td>none</td><td>1px <code>--border</code> or <code>--muted</code> fill</td><td>Cards, alerts, anything that sits in the page</td></tr>
+          <tr><td><code>--shadow-sm</code></td><td><code>0 1px 2px rgba(0,0,0,.08)</code></td><td>Selected segment</td></tr>
+          <tr><td><code>--shadow-md</code></td><td><code>0 6px 16px rgba(0,0,0,.12)</code></td><td>Menus, popovers, toasts</td></tr>
+          <tr><td><code>--shadow-lg</code></td><td><code>0 16px 40px rgba(0,0,0,.16)</code></td><td>Dialogs</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Shadow rules</h3>
+    <ul class="impl-list">
+      <li>Start with a border. Don't add a shadow to lift a card.</li>
+      <li>The higher something sits, the larger and darker its shadow. Pick a token, don't write new values.</li>
+      <li>In dark mode shadows barely show, and don't need to. The border does the work; a shadow reads faintly over a <code>--muted</code> background.</li>
+      <li>Same values in both modes. No stronger shadow for dark.</li>
+    </ul>
+  </section>
+</div>
+</main>
+<script src="../../tokens/icons.js"></script>
+<script src="../assets/display.js"></script>
+<script src="../assets/docs.js"></script>
+</body>
+</html>

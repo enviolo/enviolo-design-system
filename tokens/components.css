@@ -1,5 +1,5 @@
 /*
-  Enviolo components.css (v0.8.1)
+  Enviolo components.css (v0.8.2)
   Plain-HTML component styles for websites and CMS templates: buttons, inputs, search, status pills, cards, alerts, tables, items, dropdown menus (with enviolo-menu.js), segmented control, calendar.
   Uses semantic tokens only (tokens/tokens.css). No hard-coded colours except the inverted
   `.on-dark` variants, which sit on imagery.
@@ -165,7 +165,7 @@ hr.item-separator{height:1px;margin:8px 0;border:0;background:var(--border)}
    The popover is position:fixed (placed by the script), so a scrolling parent such as a table container can't clip it.
    Panel radius: --radius-xl (14px; Luma uses 24px, we keep our tier, see Foundations > Layout > Radius). Rows are pills, as Luma's rounded-2xl rows are at 36px. */
 .dropdown-menu{position:relative;display:inline-block}
-.dropdown-menu > [data-popover]{position:fixed;z-index:50;min-width:12rem;max-height:calc(100dvh - 16px);overflow-y:auto;padding:6px;background:var(--popover);color:var(--popover-foreground);border:1px solid var(--border);border-radius:var(--radius-xl);box-shadow:0 12px 32px rgba(0,0,0,.16);font-size:var(--text-sm);line-height:var(--text-sm--line-height)}
+.dropdown-menu > [data-popover]{position:fixed;z-index:50;min-width:12rem;max-height:calc(100dvh - 16px);overflow-y:auto;padding:6px;background:var(--popover);color:var(--popover-foreground);border:1px solid var(--border);border-radius:var(--radius-xl);box-shadow:var(--shadow-md);font-size:var(--text-sm);line-height:var(--text-sm--line-height)}
 .dropdown-menu > [data-popover][aria-hidden="true"]{display:none}
 .dropdown-menu > [data-popover]:not([aria-hidden="true"]){animation:dd-in .14s ease-out}
 @keyframes dd-in{from{opacity:0;transform:translateY(-4px) scale(.98)}to{opacity:1;transform:none}}
@@ -189,7 +189,7 @@ hr.item-separator{height:1px;margin:8px 0;border:0;background:var(--border)}
 .seg{display:inline-flex;gap:4px;padding:4px;background:var(--muted);border-radius:var(--radius-4xl)}
 .seg .btn{background:transparent;color:var(--muted-foreground);--btn-hover:transparent}
 .seg .btn:hover{color:var(--foreground)}
-.seg .btn[aria-pressed="true"]{background:var(--background);color:var(--foreground);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.seg .btn[aria-pressed="true"]{background:var(--background);color:var(--foreground);box-shadow:var(--shadow-sm)}
 
 /* ---------- Calendar ---------- */
 /* <enviolo-calendar>: the web component script is tokens/enviolo-calendar.js (no dependencies, renders into

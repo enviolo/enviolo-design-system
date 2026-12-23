@@ -69,7 +69,7 @@
 
 /* dialog */
 .dialog-demo{padding:28px;background:var(--muted);display:grid;place-items:center}
-.dialog{width:min(420px,100%);background:var(--background);border:1px solid var(--border);border-radius:var(--radius-xl);padding:22px;box-shadow:0 12px 32px rgba(0,0,0,.12)}
+.dialog{width:min(420px,100%);background:var(--background);border:1px solid var(--border);border-radius:var(--radius-xl);padding:22px;box-shadow:var(--shadow-lg)}
 .dialog .row{justify-content:flex-end;margin-top:18px}
 
 /* cards */
@@ -172,8 +172,14 @@ a.ghost-card:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
 .btn.is-focus{outline:2px solid var(--ring);outline-offset:2px}
 
 /* ---------- Site navigation ---------- */
-.topnav{position:sticky;top:0;z-index:15;background:color-mix(in srgb,var(--background) 86%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--border)}
+.topnav{position:sticky;top:0;z-index:15;background:color-mix(in srgb,var(--background) 86%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(var(--blur-md));backdrop-filter:saturate(1.4) blur(var(--blur-md));border-bottom:1px solid var(--border)}
+@media (prefers-reduced-transparency:reduce){.topnav{background:var(--background);-webkit-backdrop-filter:none;backdrop-filter:none}}
 .topnav-inner{padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand-group{display:flex;align-items:center;gap:8px;min-width:0}
+.version-menu .btn{color:var(--muted-foreground)}
+.version-menu [data-popover]{max-height:min(420px,calc(100dvh - 80px))}
+.version-menu a[role="menuitem"]{justify-content:space-between;gap:24px;color:inherit;text-decoration:none;white-space:nowrap}
+.version-menu .version-date{color:var(--muted-foreground);font-weight:var(--font-weight-normal);font-variant-numeric:tabular-nums}
 .brandmark{display:inline-flex;align-items:baseline;gap:12px;color:var(--foreground);text-decoration:none;white-space:nowrap}
 .brandmark svg{height:18px;width:auto;display:block}
 .brandmark span{color:var(--muted-foreground);font-size:var(--text-lg);font-weight:var(--font-weight-medium);padding-left:12px;border-left:1px solid var(--border);line-height:1.2}
@@ -198,7 +204,7 @@ a.ghost-card:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
 .nav-trigger[aria-expanded="true"] .nav-chev{transform:rotate(180deg)}
 .nav-trigger[aria-expanded="true"]{background:var(--accent);color:var(--foreground)}
 @media (max-width:420px){.nav-trigger .nav-chev{display:none}.mainnav .btn{padding:0 8px}}
-.navdd{position:absolute;width:280px;max-width:calc(100vw - 16px);padding:6px;background:var(--background);color:var(--foreground);border:1px solid var(--border);border-radius:var(--radius-xl);box-shadow:0 12px 32px rgba(0,0,0,.16);z-index:25}
+.navdd{position:absolute;width:280px;max-width:calc(100vw - 16px);padding:6px;background:var(--background);color:var(--foreground);border:1px solid var(--border);border-radius:var(--radius-xl);box-shadow:var(--shadow-md);z-index:25}
 .navdd[hidden]{display:none}
 .navdd:not([hidden]){animation:menu-in .14s ease-out}
 .navdd a{display:grid;gap:2px;padding:10px 12px;border-radius:var(--radius);color:var(--foreground);text-decoration:none}
@@ -380,7 +386,7 @@ body.has-sidenav>.topnav{grid-column:1/-1}
 .token i{width:36px;height:36px;border-radius:var(--radius);flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
 .token b{display:block;font:var(--font-weight-semibold) var(--text-xs)/var(--text-xs--line-height) var(--font-mono)}
 .token span{font-size:var(--text-xs);color:var(--muted-foreground);line-height:var(--text-xs--line-height)}
-.toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--primary);color:var(--primary-foreground);padding:8px 16px;border-radius:var(--radius-4xl);font-size:var(--text-sm);font-weight:var(--font-weight-semibold);z-index:30;box-shadow:0 8px 24px rgba(0,0,0,.18);line-height:var(--text-sm--line-height)}
+.toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--primary);color:var(--primary-foreground);padding:8px 16px;border-radius:var(--radius-4xl);font-size:var(--text-sm);font-weight:var(--font-weight-semibold);z-index:30;box-shadow:var(--shadow-md);line-height:var(--text-sm--line-height)}
 .toast[hidden]{display:none}
 
 /* ---------- Typography ---------- */
@@ -442,3 +448,21 @@ body.has-sidenav>.topnav{grid-column:1/-1}
 .radii span{display:block;width:150px;height:56px;border:1px solid var(--border);background:var(--muted)}
 
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ---------- Effects: blur demo ---------- */
+/* Card sits bottom right so the hub stays in view; colour under the photo shows while it loads */
+.blur-photo{width:100%;min-height:420px;display:flex;align-items:flex-end;justify-content:flex-end;padding:20px;border-radius:var(--radius-xl);background:var(--brand-900) url(blur-photo.jpg) center/cover}
+.card.blur-card{width:min(100%,340px);background:color-mix(in srgb,var(--muted) 72%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(var(--blur-md));backdrop-filter:saturate(1.4) blur(var(--blur-md))}
+.card.blur-card footer{justify-content:flex-start}
+.card.blur-card .card-description{color:var(--foreground)}
+@media (prefers-reduced-transparency:reduce){.card.blur-card{background:var(--muted);-webkit-backdrop-filter:none;backdrop-filter:none}}
+/* ---------- Effects: shadow samples ---------- */
+.shadow-stage{flex-direction:column;align-items:stretch}
+.shadow-stage>p{margin:0}
+.shadow-surface{display:flex;flex-wrap:wrap;gap:24px;justify-content:center;padding:28px 20px 40px;border-radius:var(--radius-xl)}
+.shadow-surface.on-muted{background:var(--muted)}
+.shadow-box{display:grid;place-items:center;align-content:center;gap:2px;width:180px;height:96px;border:1px solid var(--border);border-radius:var(--radius-xl);background:var(--background);font-size:var(--text-sm);line-height:var(--text-sm--line-height)}
+.shadow-box b{font:var(--font-weight-semibold) var(--text-sm)/var(--text-sm--line-height) var(--font-mono)}
+.shadow-box span{color:var(--muted-foreground)}
+.sh-sm{box-shadow:var(--shadow-sm)}
+.sh-md{box-shadow:var(--shadow-md)}
+.sh-lg{box-shadow:var(--shadow-lg)}

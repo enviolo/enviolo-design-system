@@ -18,6 +18,7 @@
   var TOPICS=[
     {key:'foundations',label:'Foundations',items:[
       {path:'foundations/colour.html',label:'Colour',desc:'Brand ramp, gradients, brand neutrals, status'},
+      {path:'foundations/effects.html',label:'Effects',desc:'Blur and shadows'},
       {path:'foundations/icons.html',label:'Icons',desc:'Tabler set, names, sizes, rules'},
       {path:'foundations/layout.html',label:'Layout',desc:'Grid, breakpoints, spacing, radius'},
       {path:'foundations/typography.html',label:'Typography',desc:'Families, roles, scale, weights, rules'}]},
@@ -50,7 +51,46 @@
   var MENU_TOGGLE='<button class="btn menu-toggle" data-variant="outline" data-size="icon-sm" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu" title="Menu"><svg class="ic" data-icon="menu-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></button>';
   var mobileMenu='<div class="mobile-menu" id="mobileMenu" hidden>'+TOPICS.map(function(t){return '<p class="mobile-label">'+t.label+'</p>'+t.items.map(function(i){return '<a class="mobile-link" href="'+href(i.path)+'" data-sub="'+pageKey(i)+'">'+i.label+'</a>';}).join('');}).join('')+'</div>';
   var GITHUB_LINK='<a class="btn settings-trigger" data-variant="outline" data-size="icon-sm" href="https://github.com/enviolo/enviolo-design-system" target="_blank" rel="noopener" aria-label="Enviolo design system on GitHub" data-tip="Open GitHub"><svg class="ic" data-icon="brand-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></a>';
-  document.body.insertAdjacentHTML('afterbegin','<header class="topnav"><div class="topnav-inner">'+BRAND+'<nav class="mainnav" aria-label="Main">'+navLinks+'</nav>'+MENU_TOGGLE+'</div>'+mobileMenu+navPanels+'</header>');
+  /* Version selector next to the brand: every git tag, newest first, each opening its GitHub release page. Add the new tag here at release (CLAUDE.md). */
+  var VERSIONS=[
+    ['v0.8.2','2026-12-23'],
+    ['v0.8.1','2026-12-23'],
+    ['v0.8','2026-12-22'],
+    ['v0.7.7','2026-12-10'],
+    ['v0.7.6','2026-12-10'],
+    ['v0.7.5','2026-12-02'],
+    ['v0.7.4','2026-12-02'],
+    ['v0.7.3','2026-12-02'],
+    ['v0.7.2','2026-12-02'],
+    ['v0.7.1','2026-12-02'],
+    ['v0.7','2026-12-02'],
+    ['v0.6.2','2026-12-01'],
+    ['v0.6.1','2026-11-27'],
+    ['v0.6','2026-11-27'],
+    ['v0.5.1','2026-11-26'],
+    ['v0.5','2026-11-25'],
+    ['v0.4.1','2026-11-24'],
+    ['v0.4','2026-11-24'],
+    ['v0.3.12','2026-10-09'],
+    ['v0.3.11','2026-10-09'],
+    ['v0.3.10','2026-10-09'],
+    ['v0.3.9','2026-10-09'],
+    ['v0.3.8','2026-10-09'],
+    ['v0.3.7','2026-10-09'],
+    ['v0.3.6','2026-10-09'],
+    ['v0.3.5','2026-10-09'],
+    ['v0.3.4','2026-10-09'],
+    ['v0.2','2026-10-08']
+  ];
+  var REPO='https://github.com/enviolo/enviolo-design-system';
+  var VERSION_MENU='<div class="dropdown-menu version-menu"><button type="button" class="btn" data-variant="ghost" data-size="sm" id="versionTrigger" aria-haspopup="menu" aria-controls="versionMenu" aria-expanded="false" aria-label="Version '+VERSIONS[0][0]+', list all versions">'+VERSIONS[0][0]+CHEV+'</button>'
+    +'<div data-popover aria-hidden="true" data-side="bottom" data-align="start"><div role="menu" id="versionMenu" aria-labelledby="versionTrigger">'
+    +VERSIONS.map(function(v,i){return '<a role="menuitem" href="'+REPO+'/releases/tag/'+v[0]+'" target="_blank" rel="noopener"><span>'+v[0]+(i?'':' · latest')+'</span><span class="version-date">'+v[1]+'</span></a>';}).join('')
+    +'<hr role="separator"><a role="menuitem" href="'+REPO+'/blob/main/docs/CHANGELOG.md" target="_blank" rel="noopener">Full changelog</a></div></div></div>';
+  document.body.insertAdjacentHTML('afterbegin','<header class="topnav"><div class="topnav-inner"><div class="brand-group">'+BRAND+VERSION_MENU+'</div><nav class="mainnav" aria-label="Main">'+navLinks+'</nav>'+MENU_TOGGLE+'</div>'+mobileMenu+navPanels+'</header>');
+  /* The menu's behaviour script: most pages don't include it, so load it here (a plain script tag, works from file://). */
+  if(window.EnvioloMenu) window.EnvioloMenu.init(document);
+  else { var menuScript=document.createElement('script'); menuScript.src=TO_ROOT+'tokens/enviolo-menu.js'; document.head.appendChild(menuScript); }
   /* The "about this site" info toggle lives in the bottom-right settings cluster display.js builds, not the top nav. */
   var modeToggleEl=document.getElementById('modeToggle');
   if(modeToggleEl) modeToggleEl.insertAdjacentHTML('beforebegin',GITHUB_LINK+INFO_TOGGLE+INFO_PANEL);
