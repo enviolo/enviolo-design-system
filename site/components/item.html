@@ -80,11 +80,11 @@
         <thead><tr><th>Attribute</th><th>Values</th><th>What it does</th></tr></thead>
         <tbody>
           <tr><td><code>data-variant</code></td><td>omit, <code>outline</code>, <code>muted</code></td><td>No border or fill; 1px <code>--border</code>; solid <code>--muted</code> fill (shadcn mixes <code>bg-muted/50</code>)</td></tr>
-          <tr><td><code>data-size</code></td><td>omit, <code>sm</code>, <code>xs</code></td><td>Padding 16px by 14px, 14px by 12px, 12px by 10px (xs also tightens the gap to 10px)</td></tr>
+          <tr><td><code>data-size</code></td><td>omit, <code>sm</code>, <code>xs</code></td><td>Padding 16px by 14px, 14px by 12px, 10px by 8px (xs also tightens the gap to 10px)</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="small">Radius is <code>--radius-2xl</code> (18px) at every size, as in Luma.</p>
+    <p class="small">Radius is <code>--radius-2xl</code> (18px) at every size, as in Rhea.</p>
 
     <h3>React (shadcn/ui)</h3>
     <pre class="code-block"><code>import {
@@ -330,7 +330,7 @@
   &lt;div class=&quot;item-actions&quot;&gt;&lt;svg data-icon=&quot;chevron-right&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;&lt;/div&gt;
 &lt;/a&gt;</code></pre></div>
     <h3 id="dropdown">In a dropdown menu</h3>
-    <p class="small">Items with a description work as rows in a Dropdown menu panel: use <code>data-size="xs"</code> and <code>role="menuitem"</code>. One-line action rows stay pills; they share the menu row radius.</p>
+    <p class="small">Items with a description work as rows in a Dropdown menu panel: use <code>data-size="xs"</code> and <code>role="menuitem"</code>. Rows inside a menu use the menu row radius.</p>
     <div class="example"><div class="example-stage"><div style="width:100%;max-width:560px;display:grid;gap:16px;justify-items:center"><div class="dropdown-menu">
   <button type="button" id="im-trigger" class="btn" data-variant="outline" aria-haspopup="menu" aria-controls="im-menu" aria-expanded="false">Components</button>
   <div data-popover aria-hidden="true" data-side="bottom" data-align="start">

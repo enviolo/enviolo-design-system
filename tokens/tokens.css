@@ -133,6 +133,8 @@
   --popover: var(--background);
   --popover-foreground: var(--foreground);
   --input: var(--dawn-200);
+  --slider-thumb: #ffffff; /* white in both modes, as shadcn */
+  --slider-thumb-border: rgb(0 0 0 / .1);
   --ring: var(--brand-300); /* Copper, 3.1:1 on white */
 
   --destructive: var(--red-600);  --destructive-foreground: #ffffff;

@@ -1,6 +1,6 @@
 /*
   Enviolo components.css (v0.8.2)
-  Plain-HTML component styles for websites and CMS templates: buttons, inputs, search, status pills, cards, alerts, tables, items, dropdown menus (with enviolo-menu.js), navigation menu (with enviolo-navigation-menu.js), sidebar, sheet and tooltip (each with its enviolo-*.js), segmented control, calendar.
+  Plain-HTML component styles for websites and CMS templates, sized after shadcn Rhea: buttons, inputs, slider, search, status pills, cards, alerts, tables, items, dropdown menus (with enviolo-menu.js), navigation menu (with enviolo-navigation-menu.js), sidebar, sheet and tooltip (each with its enviolo-*.js), segmented control, calendar.
   Uses semantic tokens only (tokens/tokens.css). No hard-coded colours except the inverted
   `.on-dark` variants, which sit on imagery.
   Markup: a base class plus attributes, like shadcn's <Button variant size>:
@@ -8,14 +8,14 @@
   Variants: primary (default, omit the attribute), secondary, outline, ghost, link, destructive.
   Sizes: sm, default (omit), lg, icon, icon-sm, icon-lg. React apps use shadcn/ui instead.
   Status pills: <span class="pill" data-variant="success"> (also warning, info, error).
-  Alerts (Luma spacing: 12px 16px, 10px icon gap; action 10px from top, 12px from right): <div class="alert" data-variant="warning" role="alert"> with .alert-title, .alert-description, .alert-action (variants: destructive, warning, success, info).
+  Alerts (shadcn spacing: 12px 16px, 10px icon gap; action 10px from top, 12px from right): <div class="alert" data-variant="warning" role="alert"> with .alert-title, .alert-description, .alert-action (variants: destructive, warning, success, info).
 */
 
 /* ---------- Buttons ---------- */
 .btn{
-  --h:36px;
+  --h:32px;
   display:inline-flex;align-items:center;justify-content:center;gap:6px;
-  height:var(--h);padding:0 12px;border-radius:var(--radius-4xl);
+  height:var(--h);padding:0 12px;border-radius:var(--radius-2xl);
   font:var(--font-weight-medium) var(--text-sm)/var(--text-sm--line-height) var(--font-sans);white-space:nowrap;cursor:pointer;
   border:1px solid transparent;background:var(--primary);color:var(--primary-foreground);
   transition:background-color .15s,border-color .15s,color .15s,opacity .15s;text-decoration:none;
@@ -34,36 +34,52 @@
 /* No underline at rest, underline on hover, no colour or opacity change (shadcn). */
 @media (hover:hover){.btn:where([data-variant="link"]):not(:disabled):hover{text-decoration:underline}}
 .btn:where([data-variant="destructive"]){background:var(--destructive-bg);color:var(--destructive-text);--btn-hover:var(--destructive-hover)}
-.btn:where([data-size="sm"]){--h:32px;gap:4px;padding:0 12px}
-.btn:where([data-size="lg"]){--h:40px;padding:0 16px;font-size:var(--text-base);line-height:var(--text-base--line-height)}
+.btn:where([data-size="sm"]){--h:28px;gap:4px;padding:0 12px}
+.btn:where([data-size="lg"]){--h:36px;padding:0 16px;font-size:var(--text-base);line-height:var(--text-base--line-height)}
 .btn:where([data-size="icon"]){width:var(--h);padding:0}
-.btn:where([data-size="icon-sm"]){--h:32px;width:32px;padding:0}
-.btn:where([data-size="icon-lg"]){--h:40px;width:40px;padding:0;font-size:var(--text-base);line-height:var(--text-base--line-height)}
+.btn:where([data-size="icon-sm"]){--h:28px;width:28px;padding:0}
+.btn:where([data-size="icon-lg"]){--h:36px;width:36px;padding:0;font-size:var(--text-base);line-height:var(--text-base--line-height)}
 .btn svg{width:18px;height:18px;flex:none}
 .btn:where([data-size="sm"],[data-size="icon-sm"]) svg{width:16px;height:16px}
 
-/* input — same pill affordance as buttons */
-.input{height:36px;padding:0 12px;border-radius:var(--radius-4xl);border:1px solid var(--border);background:var(--background);color:var(--foreground);font:var(--font-weight-normal) var(--text-sm)/var(--text-sm--line-height) var(--font-sans);min-width:0}
+/* input: same corners as buttons */
+.input{height:32px;padding:0 10px;border-radius:var(--radius-2xl);border:1px solid var(--border);background:var(--background);color:var(--foreground);font:var(--font-weight-normal) var(--text-sm)/var(--text-sm--line-height) var(--font-sans);min-width:0}
 .input::placeholder{color:var(--muted-foreground)}
 .input:focus-visible{outline:2px solid var(--ring);outline-offset:2px;border-color:transparent}
-.input-sm{height:32px;padding:0 12px}
+.input-sm{height:28px;padding:0 10px}
 .search{position:relative;display:inline-flex;align-items:center}
-.search svg{position:absolute;left:12px;width:16px;height:16px;color:var(--muted-foreground);pointer-events:none}
-.search .input{padding-left:36px}
+.search svg{position:absolute;left:10px;width:16px;height:16px;color:var(--muted-foreground);pointer-events:none}
+.search .input{padding-left:32px}
 
 /* inverted variants for dark imagery */
 .on-dark .btn{background:#FFFFFF;color:#17181B;--btn-hover:rgba(255,255,255,.88)}
 .on-dark .btn:where([data-variant="outline"]){background:transparent;color:#FFFFFF;border-color:rgba(255,255,255,.45);--btn-hover:rgba(255,255,255,.1)}
 
+/* ---------- Slider ---------- */
+/* shadcn Rhea's Slider on a native <input type="range" class="slider">: 4px track, round 16px thumb.
+   tokens/enviolo-slider.js sets --slider-value so the filled part follows the thumb (Firefox fills by itself).
+   Name it with a <label> or aria-label. */
+.slider{--slider-value:50%;appearance:none;-webkit-appearance:none;display:block;width:100%;height:16px;margin:0;background:transparent;cursor:pointer}
+.slider::-webkit-slider-runnable-track{height:4px;border-radius:var(--radius-2xl);background:linear-gradient(90deg,var(--primary) var(--slider-value),var(--input) var(--slider-value))}
+.slider::-moz-range-track{height:4px;border-radius:var(--radius-2xl);background:var(--input)}
+.slider::-moz-range-progress{height:4px;border-radius:var(--radius-2xl);background:var(--primary)}
+.slider::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-6px;border:1px solid var(--slider-thumb-border);border-radius:var(--radius-2xl);background:var(--slider-thumb);box-shadow:var(--shadow-md)}
+.slider::-moz-range-thumb{box-sizing:border-box;width:16px;height:16px;border:1px solid var(--slider-thumb-border);border-radius:var(--radius-2xl);background:var(--slider-thumb);box-shadow:var(--shadow-md)}
+@media (hover:hover){.slider:not(:disabled):hover::-webkit-slider-thumb{box-shadow:0 0 0 4px var(--accent)}.slider:not(:disabled):hover::-moz-range-thumb{box-shadow:0 0 0 4px var(--accent)}}
+.slider:focus-visible{outline:none}
+.slider:focus-visible::-webkit-slider-thumb{outline:2px solid var(--ring);outline-offset:2px}
+.slider:focus-visible::-moz-range-thumb{outline:2px solid var(--ring);outline-offset:2px}
+.slider:disabled{opacity:.45;cursor:not-allowed}
+
 /* ---------- Status pills ---------- */
-.pill{display:inline-block;padding:2px 10px;border-radius:var(--radius-4xl);font-size:var(--text-xs);line-height:var(--text-xs--line-height);font-weight:var(--font-weight-medium);background:var(--muted)}
+.pill{display:inline-block;padding:2px 10px;border-radius:var(--radius-2xl);font-size:var(--text-xs);line-height:var(--text-xs--line-height);font-weight:var(--font-weight-medium);background:var(--muted)}
 .pill:where([data-variant="success"]){background:var(--success-bg);color:var(--success-text)}
 .pill:where([data-variant="warning"]){background:var(--warning-bg);color:var(--warning-text)}
 .pill:where([data-variant="info"]){background:var(--info-bg);color:var(--info-text)}
 .pill:where([data-variant="error"]){background:var(--destructive-bg);color:var(--destructive-text)}
 
 /* ---------- Cards ---------- */
-.card{--card-padding:24px;display:flex;flex-direction:column;gap:24px;padding:var(--card-padding);background:var(--card);color:var(--card-foreground);border:1px solid var(--border);border-radius:var(--radius-4xl)}
+.card{--card-padding:20px;--card-radius:min(var(--radius-4xl),24px);display:flex;flex-direction:column;gap:20px;padding:var(--card-padding);background:var(--card);color:var(--card-foreground);border:1px solid var(--border);border-radius:var(--card-radius)}
 .card-title{margin:0;font-size:var(--text-base);line-height:var(--text-base--line-height);font-weight:var(--font-weight-semibold)}
 .card-description{margin:6px 0 0;font-size:var(--text-sm);line-height:var(--text-sm--line-height);color:var(--muted-foreground)}
 /* Optional parts, in Basecoat's structure and shadcn's vocabulary (a card without them renders as before):
@@ -87,8 +103,8 @@
 .card > footer > .card-description{margin:0 auto 0 0}
 /* Muted section or footer: a full-width filled band, divided from the rest by a border. */
 .card > :is(section,footer)[data-variant="muted"]{margin-inline:calc(-1 * var(--card-padding));padding:var(--card-padding);border-block:1px solid var(--border);background:var(--muted)}
-.card > :is(section,footer)[data-variant="muted"]:first-child{margin-top:calc(-1 * var(--card-padding));border-top:0;border-radius:calc(var(--radius-4xl) - 1px) calc(var(--radius-4xl) - 1px) 0 0}
-.card > :is(section,footer)[data-variant="muted"]:last-child{margin-bottom:calc(-1 * var(--card-padding));border-bottom:0;border-radius:0 0 calc(var(--radius-4xl) - 1px) calc(var(--radius-4xl) - 1px)}
+.card > :is(section,footer)[data-variant="muted"]:first-child{margin-top:calc(-1 * var(--card-padding));border-top:0;border-radius:calc(var(--card-radius) - 1px) calc(var(--card-radius) - 1px) 0 0}
+.card > :is(section,footer)[data-variant="muted"]:last-child{margin-bottom:calc(-1 * var(--card-padding));border-bottom:0;border-radius:0 0 calc(var(--card-radius) - 1px) calc(var(--card-radius) - 1px)}
 
 /* ---------- Alert ---------- */
 /* Bordered card, like shadcn's: icon (optional svg), title, description, action (top right, like card-action).
@@ -110,7 +126,7 @@
 .alert:where([data-variant="info"]){--alert-accent:var(--info-text);background:var(--info-bg);border-color:var(--info-border)}
 
 /* ---------- Table ---------- */
-/* shadcn/Basecoat table: no frame, text-sm, 1px row dividers (none under the last row), semibold header cells (shadcn: medium; Source Sans 3 at text-sm needs one step more), 12px cell padding.
+/* shadcn/Basecoat table: no frame, text-sm, 1px row dividers (none under the last row), semibold header cells (shadcn: medium; Source Sans 3 at text-sm needs one step more), 8px cell padding.
    Hover and selected rows use solid --muted (shadcn mixes bg-muted/50). Wrap in .table-container to scroll on narrow screens.
    Right-align numbers with data-align="end" on th/td (shadcn: text-right).
    <div class="table-container"><table class="table"><caption>…</caption><thead><tr><th>…</th></tr></thead><tbody><tr><td>…</td></tr></tbody><tfoot>…</tfoot></table></div> */
@@ -118,8 +134,8 @@
 .table{width:100%;caption-side:bottom;border-collapse:collapse;font-size:var(--text-sm);line-height:var(--text-sm--line-height);color:var(--foreground)}
 .table tr{border-bottom:1px solid var(--border);transition:background-color .15s}
 .table tbody tr:last-child{border-bottom:0}
-.table th{height:48px;padding:0 12px;text-align:left;vertical-align:middle;white-space:nowrap;font-weight:var(--font-weight-semibold);color:var(--foreground)}
-.table td,.table tbody th{padding:12px;vertical-align:middle;white-space:nowrap}
+.table th{height:40px;padding:0 8px;text-align:left;vertical-align:middle;white-space:nowrap;font-weight:var(--font-weight-semibold);color:var(--foreground)}
+.table td,.table tbody th{padding:8px;vertical-align:middle;white-space:nowrap}
 .table tbody th{height:auto}
 .table tfoot{border-top:1px solid var(--border);background:var(--muted);font-weight:var(--font-weight-medium)}
 .table tfoot > tr:last-child{border-bottom:0}
@@ -132,7 +148,7 @@
 @media (hover:hover){.table tbody tr:not(:hover):not(:focus-within):not(:has([aria-expanded="true"])) .row-actions > .btn{opacity:0}}
 
 /* ---------- Item ---------- */
-/* shadcn Luma's Item: a row with optional media, content (title and description), actions. Plain by default; a link Item gets a hover fill.
+/* shadcn's Item: a row with optional media, content (title and description), actions. Plain by default; a link Item gets a hover fill.
    Variants (default, outline, muted) and sizes (default, sm, xs) as attributes. Radius --radius (multi-line rows, see Foundations > Layout > Radius).
    <a class="item" href="#" data-variant="outline" data-size="sm"><div class="item-media" data-variant="icon"><svg>…</svg></div>
      <div class="item-content"><div class="item-title">…</div><div class="item-description">…</div></div><div class="item-actions">…</div></a> */
@@ -140,7 +156,7 @@
 .item:where([data-variant="outline"]){border-color:var(--border)}
 .item:where([data-variant="muted"]){background:var(--muted)}
 .item:where([data-size="sm"]){padding:12px 14px}
-.item:where([data-size="xs"]){gap:10px;padding:10px 12px}
+.item:where([data-size="xs"]){gap:8px;padding:8px 10px}
 a.item:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
 @media (hover:hover){a.item:hover{background:var(--muted)}a.item:where([data-variant="muted"]):hover{background:var(--secondary-hover)}}
 .item-media{display:flex;flex:none;align-items:center;justify-content:center;gap:8px}
@@ -162,25 +178,25 @@ a.item:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
 .item-group:has(> .item[data-size="xs"]){gap:8px}
 hr.item-separator{height:1px;margin:8px 0;border:0;background:var(--border)}
 /* An Item inside a Dropdown menu panel keeps the Item look (radius, padding), not the pill menu row */
-.dropdown-menu .item[role="menuitem"]{width:100%;padding:10px 12px;border-radius:var(--radius-2xl);font-weight:inherit}
+.dropdown-menu .item[role="menuitem"]{width:100%;padding:6px 8px;border-radius:var(--radius-xl);font-weight:inherit}
 .dropdown-menu .item[role="menuitem"] + .item[role="menuitem"]{margin-top:2px}
 
 /* ---------- Dropdown menu ---------- */
-/* Basecoat's markup with shadcn Luma's look. Behaviour: tokens/enviolo-menu.js (open/close, Esc, outside click, arrow keys, focus).
+/* Basecoat's markup with shadcn Rhea's look. Behaviour: tokens/enviolo-menu.js (open/close, Esc, outside click, arrow keys, focus).
    <div class="dropdown-menu"><button aria-haspopup="menu" aria-expanded="false" aria-controls="m">…</button>
      <div data-popover aria-hidden="true" data-side="bottom" data-align="start"><div role="menu" id="m">
        <div role="group"><div data-group-label>Label</div><div role="menuitem">Item <kbd>⌘K</kbd></div></div><hr role="separator">
        <div role="menuitem" data-variant="destructive">Delete</div></div></div></div>
    The popover is position:fixed (placed by the script), so a scrolling parent such as a table container can't clip it.
-   Panel radius: --radius-3xl (22px), rows --radius-2xl (18px), as Luma. Rows are pills, as Luma's rounded-2xl rows are at 36px. */
+   Panel radius: --radius-2xl (18px), rows --radius-xl (14px), as Rhea. */
 .dropdown-menu{position:relative;display:inline-block}
-.dropdown-menu > [data-popover]{position:fixed;z-index:50;min-width:12rem;max-height:calc(100dvh - 16px);overflow-y:auto;padding:6px;background:var(--popover);color:var(--popover-foreground);border:1px solid var(--border);border-radius:var(--radius-3xl);box-shadow:var(--shadow-md);font-size:var(--text-sm);line-height:var(--text-sm--line-height)}
+.dropdown-menu > [data-popover]{position:fixed;z-index:50;min-width:12rem;max-height:calc(100dvh - 16px);overflow-y:auto;padding:4px;background:var(--popover);color:var(--popover-foreground);border:1px solid var(--border);border-radius:var(--radius-2xl);box-shadow:var(--shadow-md);font-size:var(--text-sm);line-height:var(--text-sm--line-height)}
 .dropdown-menu > [data-popover][aria-hidden="true"]{display:none}
 .dropdown-menu > [data-popover]:not([aria-hidden="true"]){animation:dd-in .14s ease-out}
 @keyframes dd-in{from{opacity:0;transform:translateY(-4px) scale(.98)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.dropdown-menu > [data-popover]:not([aria-hidden="true"]){animation:none}}
 .dropdown-menu [role="menu"]{outline:none}
-.dropdown-menu :is([role="menuitem"],[role="menuitemcheckbox"],[role="menuitemradio"]){display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:var(--radius-2xl);font-weight:var(--font-weight-medium);cursor:default;user-select:none;outline:none}
+.dropdown-menu :is([role="menuitem"],[role="menuitemcheckbox"],[role="menuitemradio"]){display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:var(--radius-xl);font-weight:var(--font-weight-medium);cursor:default;user-select:none;outline:none}
 .dropdown-menu :is([role="menuitem"],[role="menuitemcheckbox"],[role="menuitemradio"]):is(:focus,:focus-visible,[data-active]){background:var(--accent);color:var(--accent-foreground)}
 @media (hover:hover){.dropdown-menu :is([role="menuitem"],[role="menuitemcheckbox"],[role="menuitemradio"]):hover{background:var(--accent);color:var(--accent-foreground)}}
 .dropdown-menu [aria-disabled="true"]{opacity:.5;pointer-events:none}
@@ -189,21 +205,21 @@ hr.item-separator{height:1px;margin:8px 0;border:0;background:var(--border)}
 @media (hover:hover){.dropdown-menu [role="menuitem"][data-variant="destructive"]:hover{background:var(--destructive-bg);color:var(--destructive-text)}}
 .dropdown-menu [role="menuitem"] svg{width:16px;height:16px;flex:none;pointer-events:none}
 .dropdown-menu [role="menuitem"] kbd{margin-left:auto;font:inherit;font-size:var(--text-xs);letter-spacing:.1em;color:var(--muted-foreground)}
-.dropdown-menu [data-group-label]{padding:10px 12px;font-size:var(--text-xs);line-height:var(--text-xs--line-height);color:var(--muted-foreground)}
-.dropdown-menu hr[role="separator"]{height:1px;margin:6px -6px;border:0;background:var(--border)}
+.dropdown-menu [data-group-label]{padding:4px 8px;font-size:var(--text-xs);line-height:var(--text-xs--line-height);color:var(--muted-foreground)}
+.dropdown-menu hr[role="separator"]{height:1px;margin:4px -4px;border:0;background:var(--border)}
 
 /* ---------- Navigation menu ---------- */
-/* shadcn's Navigation Menu: a site's top bar of page links, some opening a panel. Behaviour: tokens/enviolo-navigation-menu.js. Triggers are ghost .btn with .navigation-menu-trigger; rows --radius-2xl. */
+/* shadcn's Navigation Menu: a site's top bar of page links, some opening a panel. Behaviour: tokens/enviolo-navigation-menu.js. Triggers are ghost .btn with .navigation-menu-trigger; rows --radius-xl. */
 .navigation-menu{display:flex;gap:4px;min-width:0;padding:4px;margin:-4px;overflow-x:auto;scrollbar-width:none}
-.navigation-menu-trigger{height:40px;padding:0 18px;gap:4px;border-radius:var(--radius-3xl)}
+.navigation-menu-trigger{height:32px;padding:0 10px;gap:4px;border-radius:var(--radius-2xl)}
 .navigation-menu-trigger svg{width:14px;height:14px;transition:transform .15s}
 .navigation-menu-trigger[aria-expanded="true"]{background:var(--accent);color:var(--foreground)}
 .navigation-menu-trigger[aria-expanded="true"] svg{transform:rotate(180deg)}
-.navigation-menu-content{position:absolute;z-index:25;display:grid;gap:2px;width:280px;max-width:calc(100vw - 16px);padding:10px;background:var(--popover);color:var(--popover-foreground);border:1px solid var(--border);border-radius:var(--radius-3xl);box-shadow:var(--shadow-md);animation:nm-in .14s ease-out}
+.navigation-menu-content{position:absolute;z-index:25;display:grid;gap:2px;width:280px;max-width:calc(100vw - 16px);padding:6px;background:var(--popover);color:var(--popover-foreground);border:1px solid var(--border);border-radius:var(--radius-2xl);box-shadow:var(--shadow-md);animation:nm-in .14s ease-out}
 .navigation-menu-content[hidden]{display:none}
 @keyframes nm-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.navigation-menu-content{animation:none}}
-.navigation-menu-link{display:grid;gap:6px;padding:12px;border-radius:var(--radius-2xl);color:inherit;text-decoration:none;outline:none}
+.navigation-menu-link{display:grid;gap:8px;padding:8px;border-radius:var(--radius-xl);color:inherit;text-decoration:none;outline:none}
 .navigation-menu-link:focus-visible{background:var(--accent)}
 @media (hover:hover){.navigation-menu-link:hover{background:var(--accent)}}
 .navigation-menu-link[aria-current="page"]{background:var(--secondary)}
@@ -217,13 +233,14 @@ hr.item-separator{height:1px;margin:8px 0;border:0;background:var(--border)}
 .sidebar-content{display:flex;flex:1;flex-direction:column;gap:16px;min-height:0;overflow-y:auto;overflow-x:hidden;padding:2px;margin:-2px}
 .sidebar-group-label{padding:4px 12px;font-size:var(--text-xs);line-height:var(--text-xs--line-height);font-weight:var(--font-weight-medium);color:var(--muted-foreground);white-space:nowrap}
 .sidebar-menu{display:grid;gap:2px;margin:0;padding:0;list-style:none}
-.sidebar-menu-button{display:flex;align-items:center;gap:8px;width:100%;height:36px;padding:0 12px;border:0;border-radius:var(--radius-xl);background:transparent;color:var(--muted-foreground);font:var(--font-weight-medium) var(--text-sm)/var(--text-sm--line-height) var(--font-sans);text-align:left;text-decoration:none;white-space:nowrap;cursor:pointer}
+.sidebar-menu-button{display:flex;align-items:center;gap:8px;width:100%;height:32px;padding:0 12px 0 10px;border:0;border-radius:var(--radius-xl);background:transparent;color:var(--muted-foreground);font:var(--font-weight-medium) var(--text-sm)/var(--text-sm--line-height) var(--font-sans);text-align:left;text-decoration:none;white-space:nowrap;cursor:pointer}
 .sidebar-menu-button svg{width:16px;height:16px;flex:none}
 .sidebar-menu-button:focus-visible{outline:2px solid var(--ring);outline-offset:-2px}
 @media (hover:hover){.sidebar-menu-button:hover{background:var(--accent);color:var(--foreground)}}
 .sidebar-menu-button[aria-current="page"]{background:var(--secondary);color:var(--secondary-foreground)}
-.sidebar[data-state="collapsed"]{width:53px}
-.sidebar[data-state="collapsed"] .sidebar-menu-button{width:36px;padding:0 10px} /* 16px icon, centred */
+.sidebar[data-state="collapsed"]{width:49px}
+.sidebar[data-state="collapsed"] .sidebar-menu-button{width:32px;padding:0 8px} /* 16px icon, centred */
+.sidebar[data-state="collapsed"] :is(.sidebar-header,.sidebar-footer) > [data-size="icon-sm"]{margin-inline:2px} /* centre 28px button over 32px rows */
 .sidebar[data-state="collapsed"] :is(.sidebar-group-label,.sidebar-menu-button > span,.sidebar-header > span,.sidebar-footer > span){position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.sidebar{transition:none}}
 
@@ -248,23 +265,23 @@ body:has(.sheet[open]){overflow:hidden}
 .tooltip{position:fixed;z-index:60;max-width:240px;padding:6px 12px;border-radius:var(--radius-xl);background:var(--foreground);color:var(--background);font:var(--font-weight-medium) var(--text-xs)/var(--text-xs--line-height) var(--font-sans);pointer-events:none}
 
 /* ---------- Segmented control ---------- */
-/* A pill track for view switches and filters, not actions. The selected segment lifts to the page colour.
+/* A rounded track for view switches and filters, not actions. The selected segment lifts to the page colour.
    Markup: <div class="seg" role="group"><button class="btn" data-size="sm" aria-pressed="true">All</button> ... </div> */
-.seg{display:inline-flex;gap:4px;padding:4px;background:var(--muted);border-radius:var(--radius-4xl)}
+.seg{display:inline-flex;gap:4px;padding:4px;background:var(--muted);border-radius:var(--radius-2xl)}
 .seg .btn{background:transparent;color:var(--muted-foreground);--btn-hover:transparent}
 .seg .btn:hover{color:var(--foreground)}
 .seg .btn[aria-pressed="true"]{background:var(--background);color:var(--foreground);box-shadow:var(--shadow-sm)}
 
 /* ---------- Calendar ---------- */
 /* <enviolo-calendar>: the web component script is tokens/enviolo-calendar.js (no dependencies, renders into
-   the light DOM so these tokens apply directly). Days are pills ("pills act"). The two ends of a range are
-   solid --primary pills, the days between sit on an --accent band painted on the table cells so it runs
+   the light DOM so these tokens apply directly). Days are rounded (--radius-2xl). The two ends of a range are
+   solid --primary, the days between sit on an --accent band painted on the table cells so it runs
    unbroken across a week. */
 enviolo-calendar{position:relative;display:block;width:max-content;max-width:100%;color:var(--foreground);font-size:var(--text-sm);line-height:var(--text-sm--line-height)}
 enviolo-calendar .ec-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 enviolo-calendar .ec-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* card: the calendar drawn as a bordered, outline-style card (page background, border, soft corners, padding), like shadcn's calendar in a card */
-enviolo-calendar[card]{padding:12px;background:var(--background);border:1px solid var(--border);border-radius:var(--radius-4xl)}
+enviolo-calendar[card]{padding:12px;background:var(--background);border:1px solid var(--border);border-radius:min(var(--radius-4xl),24px)}
 enviolo-calendar .ec-months{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 32px}
 /* Two months: full width when both fit beside each other, one month wide when they stack, never in between. 224px = one month (7 x 32px), 480px = two plus the gap; card adds 26px of padding and border. */
 enviolo-calendar:has(.ec-month + .ec-month){--ec-one:224px;--ec-two:480px;width:clamp(var(--ec-one),calc((100% - var(--ec-two)) * 999 + var(--ec-two)),var(--ec-two))}
@@ -273,12 +290,12 @@ enviolo-calendar[card]:has(.ec-month + .ec-month){--ec-one:250px;--ec-two:506px}
 enviolo-calendar .ec-caption{display:flex;align-items:center;justify-content:space-between;height:32px;margin-bottom:8px}
 enviolo-calendar .ec-title{font-size:var(--text-base);line-height:var(--text-base--line-height);font-weight:var(--font-weight-semibold)}
 enviolo-calendar .ec-nav,enviolo-calendar .ec-nav-spacer{width:32px;height:32px}
-enviolo-calendar .ec-nav{display:inline-flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:var(--radius-4xl);background:transparent;color:var(--foreground);cursor:pointer}
+enviolo-calendar .ec-nav{display:inline-flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:var(--radius-2xl);background:transparent;color:var(--foreground);cursor:pointer}
 enviolo-calendar .ec-nav svg{width:18px;height:18px}
-/* caption-layout="dropdown": month and year as pill selects, centred between previous and next */
+/* caption-layout="dropdown": month and year as rounded selects, centred between previous and next */
 enviolo-calendar .ec-dropdowns{display:inline-flex;align-items:center;gap:4px}
 enviolo-calendar .ec-select{position:relative;display:inline-flex;align-items:center}
-enviolo-calendar .ec-select select{appearance:none;-webkit-appearance:none;height:32px;padding:0 28px 0 12px;border:0;border-radius:var(--radius-4xl);background:transparent;color:var(--foreground);font:var(--font-weight-semibold) var(--text-base)/var(--text-base--line-height) var(--font-sans);cursor:pointer}
+enviolo-calendar .ec-select select{appearance:none;-webkit-appearance:none;height:32px;padding:0 28px 0 12px;border:0;border-radius:var(--radius-2xl);background:transparent;color:var(--foreground);font:var(--font-weight-semibold) var(--text-base)/var(--text-base--line-height) var(--font-sans);cursor:pointer}
 enviolo-calendar .ec-select select:hover{background-color:var(--accent)}
 enviolo-calendar .ec-select select:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
 enviolo-calendar .ec-select option{background:var(--popover);color:var(--popover-foreground);font-weight:var(--font-weight-normal)}
@@ -293,7 +310,7 @@ enviolo-calendar .ec-grid{border-collapse:collapse;border-spacing:0;width:auto;m
 enviolo-calendar .ec-grid td{border:0}
 enviolo-calendar .ec-grid th{width:32px;height:32px;padding:0;border:0;background:none;font-size:var(--text-xs);line-height:var(--text-xs--line-height);font-weight:var(--font-weight-medium);color:var(--muted-foreground);text-align:center}
 enviolo-calendar .ec-cell{width:32px;height:32px;padding:0;text-align:center}
-enviolo-calendar .ec-day{width:32px;height:32px;padding:0;border:0;border-radius:var(--radius-4xl);background:transparent;color:inherit;font:inherit;cursor:pointer}
+enviolo-calendar .ec-day{width:32px;height:32px;padding:0;border:0;border-radius:var(--radius-2xl);background:transparent;color:inherit;font:inherit;cursor:pointer}
 enviolo-calendar .ec-day:hover:not(:disabled){background-color:var(--accent)}
 enviolo-calendar .ec-day:focus-visible,enviolo-calendar .ec-nav:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
 enviolo-calendar .ec-day:disabled{opacity:.4;cursor:not-allowed}
@@ -303,12 +320,12 @@ enviolo-calendar td[data-today]:not([data-start]):not([data-end]) .ec-day{box-sh
 enviolo-calendar td[data-inrange],enviolo-calendar td[data-preview]{background-color:var(--accent)}
 enviolo-calendar td[data-start]:not([data-end]):not([data-single]){background:linear-gradient(90deg,transparent 50%,var(--accent) 50%)}
 enviolo-calendar td[data-end]:not([data-start]){background:linear-gradient(90deg,var(--accent) 50%,transparent 50%)}
-/* Rounded caps: pill-shaped wherever a run of band days begins or ends (see _paintBand in the script) */
-enviolo-calendar td[data-edge-left]{border-top-left-radius:var(--radius-4xl);border-bottom-left-radius:var(--radius-4xl)}
-enviolo-calendar td[data-edge-right]{border-top-right-radius:var(--radius-4xl);border-bottom-right-radius:var(--radius-4xl)}
+/* Rounded caps: rounded wherever a run of band days begins or ends (see _paintBand in the script) */
+enviolo-calendar td[data-edge-left]{border-top-left-radius:var(--radius-2xl);border-bottom-left-radius:var(--radius-2xl)}
+enviolo-calendar td[data-edge-right]{border-top-right-radius:var(--radius-2xl);border-bottom-right-radius:var(--radius-2xl)}
 enviolo-calendar td[data-start] .ec-day,enviolo-calendar td[data-end] .ec-day{background-color:var(--primary);color:var(--primary-foreground);font-weight:var(--font-weight-semibold)}
 /* Hover follows the button rules (design.md 7.1): a solid fill from a token, never a colour mix. The ends
-   of the range are primary pills, so they hover like the primary button; days on the accent band go one
+   of the range are primary fills, so they hover like the primary button; days on the accent band go one
    step further, like the secondary button; every other day hovers like a ghost button. */
 enviolo-calendar td[data-start] .ec-day:hover:not(:disabled),enviolo-calendar td[data-end] .ec-day:hover:not(:disabled){background-color:var(--primary-hover)}
 enviolo-calendar td[data-inrange] .ec-day:hover:not(:disabled),enviolo-calendar td[data-preview]:not([data-start]) .ec-day:hover:not(:disabled){background-color:var(--secondary-hover)}

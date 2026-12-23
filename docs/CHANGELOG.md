@@ -8,16 +8,15 @@ Planned work in [BACKLOG.md](BACKLOG.md).
 
 Released 2026-12-23.
 
-- **Radius and spacing follow shadcn Luma.** New `--radius-2xl`, `--radius-3xl`; `--radius-xl` 14px, `--radius-4xl` 26px (cards). Buttons and inputs 36px (lg 40px), card padding and gap 24px, calendar cells 32px, sheet padding 24px, navigation menu panel 10px. `tokens/tokens.css`, `tokens/components.css`, `design.md`, docs.
+- **Style is shadcn Rhea** (compact Luma), replaces Luma. Buttons and inputs 32px (sm 28px, lg 36px), radius 18px; card radius 24px, padding and gap 20px; menu panel 18px, rows 14px; sidebar rows 32px; table cells 8px; navigation menu tighter. Radius scale tokens same (new `--radius-2xl`, `--radius-3xl`; `--radius-xl` 14px, `--radius-4xl` 26px). `tokens/components.css`, `design.md`, docs.
+- **Slider** (draft): 4px track, round thumb, on native range input. New `tokens/enviolo-slider.js`, tokens `--slider-thumb`, `--slider-thumb-border`. `tokens/components.css`, `design.md` 7.14, Slider page.
 - **Dropdown menu: tall menu stays on screen** on short windows. `tokens/enviolo-menu.js`.
 - **Calendar: stacked range box fits one month, centred**, not left aligned in a wide box. `tokens/components.css`.
 - **Calendar: focus stays in the calendar** when a month button reaches `min` / `max`. `tokens/enviolo-calendar.js`.
 - **Calendar: screen reader announcer kept across renders.** Not yet checked with a real screen reader. `tokens/enviolo-calendar.js`.
 - **Dropdown menu snippets use `pencil`** (`edit` is no icon name). `site/components/dropdown-menu.html`.
 - **Card description on Components index** says muted card, not borderless panel. `site/assets/docs.js`.
-- **Container radius 14px to 24px** (`--radius-xl`, same name): cards, menus, dialogs, alerts, frames curve parallel to pill rows and buttons. `tokens/tokens.css`, `design.md` 5, Layout and Dropdown pages.
 - **Table: row quick actions.** `.row-actions`: three icon buttons on row hover; "More actions" menu lists every action with icons. Snippet icon name fixed (`dots`). `tokens/components.css`, `design.md` 7.7, Table page.
-- **Two-line rows 18px** (`--radius-xl` minus 6px): Item, Item in menus, top nav rows, with 2px gap. `tokens/components.css`, `design.md` 5 and 7.9, docs CSS.
 - **Docs index grids use `.item`** (`.ghost-card` removed). `site/assets/docs.js`, `site/assets/docs.css`.
 - **New component: Navigation menu** (shadcn name), draft. `.navigation-menu`, `tokens/enviolo-navigation-menu.js`, `design.md` 7.10, docs page; docs top bar uses it, `.navdd` removed.
 - **New components: Sidebar, Sheet, Tooltip**, all draft. `tokens/components.css`, `tokens/enviolo-sidebar.js`, `-sheet.js`, `-tooltip.js`, `design.md` 7.11-7.13, docs pages; docs side list uses `.sidebar-menu-button` (rows now pills).

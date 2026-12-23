@@ -11,7 +11,7 @@ Work still to do on design system. Rules live in `design.md`; this file track wo
 - [ ] **Dialog policy.** Product owner of compatibility tool prefer no dialogs for help content (serial number helper now inline on tablet and phone). Decide: system recommend inline help first, Dialog only for confirmations and tasks? See `docs/research/shadcn-components-gap.md` section 4.
 - [ ] **Where app components live.** `enviolo-partner-tools` use `ot-` classes shared across tools and `cf-` classes specific to finder. Decide which become `enviolo-` system components, which stay in app.
 - [ ] **How behaviour ships.** System is plain HTML and CSS plus one web component (calendar). Dialog, Menu, Tabs, Tooltip need behaviour: small web components or documented script pattern? Decide before overlay family.
-- [x] **Style: try Rhea against Luma.** Decided: stay Luma.
+- [x] **Style: try Rhea against Luma.** Decided stay Luma; 2026-12-23 reversed, Rhea adopted in v0.8.2.
 - [x] **Calendar.** Promoted: `<enviolo-calendar>` now in web component set (`tokens/components.css` plus `tokens/enviolo-calendar.js`), specified in design.md 7.4, docs page at `site/components/calendar.html`. React apps still use react-day-picker.
 
 ## Next
@@ -34,7 +34,7 @@ Work still to do on design system. Rules live in `design.md`; this file track wo
   - [ ] **2. Display family: Table, Alert, Item.** Item done (v0.7.7 draft, `.item`, design.md 7.9; decisions: all 3 variants, sizes default/sm/xs, media + actions + group, `--radius`). Next: make header nav rows Items in a Dropdown menu panel, so drift ends. Table done (v0.7.7 draft, `.table`, design.md 7.7, shadcn look, modelled on shadcn invoices example). Alert done (v0.7.6, `.alert`, design.md 7.6, decisions: bordered like shadcn, variants default/destructive/warning/success/info, optional svg icon, `.alert-action` top right). Mostly layout plus existing status tokens (3.3). App: `cf-changes-table`, `ot-table`, `cf-alert`, `cf-note`, `cf-item`. Table needs tabular numbers, row tone for status, horizontal scroll on narrow screens.
   - [ ] **3. Tabs.** App: `CodeTabs`. Keyboard: arrows move, Home and End jump.
   - [ ] **4. Form controls: Checkbox, Radio group, Switch, Label, Textarea, form layout.** Before next tool needs a form. Error and hint text placement (app: `ot-field`, option tiles).
-  - [ ] **5. On demand:** Accordion and Collapsible (builds on disclosure rule), Progress bar, Slider, Separator, Sheet, Alert dialog, Toast, Avatar, Skeleton, Breadcrumb, Pagination, Combobox, Command, Navigation menu, Scroll area, Hover card, Carousel.
+  - [ ] **5. On demand:** Accordion and Collapsible (builds on disclosure rule), Progress bar, Separator, Sheet, Alert dialog, Toast, Avatar, Skeleton, Breadcrumb, Pagination, Combobox, Command, Navigation menu, Scroll area, Hover card, Carousel.
 - [ ] **Lint design.md rule 0.** `design.md` research (`docs/research/design-md-best-practices.md`) flag several AI rules checkable: no hex/oklch/palette classes in components, one `btn` without `data-variant` per view, `aria-label` on icon-only buttons. Turn into stylelint rule, grep pre-commit hook, or Claude Code hook, so violations not rely on prose alone.
 - [ ] **Confirm docs-site-only vs product patterns.** `design.md` 7.3 and 9.2 trimmed (Nov 2026) to keep only general menu/theming rules; docs site's top nav, topic dropdown, cards-as-links, Display menu UI stay site/sandbox-only (`site/assets/docs.js`, `display.js`). Decide if any become real components in `components.css` before first product need them.
 

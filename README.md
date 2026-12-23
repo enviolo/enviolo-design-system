@@ -44,7 +44,7 @@ python3 serve.py
 | Path | What it is |
 | ---- | ---------- |
 | [design.md](design.md) | Source of truth: rules, tokens, components, layout, accessibility. |
-| [tokens/](tokens/) | `tokens.css` (decided design tokens), `icons.js` (Tabler icons by name), `enviolo-menu.js` (dropdown menu behaviour), `components.css` (plain-HTML components) and the `<enviolo-calendar>` web component. |
+| [tokens/](tokens/) | `tokens.css` (decided design tokens), `icons.js` (Tabler icons by name), `enviolo-menu.js` (dropdown menu behaviour, plus `enviolo-*.js` for other components), `components.css` (plain-HTML components) and the `<enviolo-calendar>` web component. |
 | [index.html](index.html), [site/](site/) | Docs site. Overview is `index.html`; Foundations and Components pages are in `site/`. |
 | [docs/](docs/) | Project notes: backlog, changelog, research. |
 | [CLAUDE.md](CLAUDE.md) | Instructions for AI work on this repo itself. |

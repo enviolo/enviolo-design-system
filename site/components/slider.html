@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<title>Slider · Enviolo Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/docs-base.css">
+<link rel="stylesheet" href="../../tokens/components.css">
+<link rel="stylesheet" href="../assets/display.css">
+<link rel="stylesheet" href="../assets/docs.css">
+<script src="../assets/theme-init.js"></script>
+</head>
+<body data-page="components/slider">
+<main class="wrap" id="main">
+<div class="view" data-view="components/slider">
+
+  <div class="view-head">
+    <h1>Slider</h1>
+    <p class="lede">Pick a value from a range by dragging a thumb along a track.</p>
+  </div>
+
+  <div class="example"><div class="example-stage"><div style="width:min(320px,100%)"><input type="range" class="slider" min="0" max="100" value="60" aria-label="Assist level"></div></div><pre class="code-block"><code>&lt;input type=&quot;range&quot; class=&quot;slider&quot; min=&quot;0&quot; max=&quot;100&quot; value=&quot;60&quot; aria-label=&quot;Assist level&quot;&gt;</code></pre></div>
+
+  <section aria-labelledby="usage">
+    <div class="section-head"><h2 id="usage">Usage</h2><p class="small">Add <code>class="slider"</code> to a native range input. React uses shadcn/ui's <code>Slider</code>. Use it when the rough position matters more than the exact number.</p></div>
+
+    <h3>Include CSS and script</h3>
+    <pre class="code-block"><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;tokens/tokens.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;tokens/components.css&quot;&gt;
+&lt;script src=&quot;tokens/enviolo-slider.js&quot;&gt;&lt;/script&gt;</code></pre>
+
+    <h3>HTML structure</h3>
+    <div class="table-wrap"><table><thead><tr><th>Element</th><th>Enviolo CSS</th><th>shadcn/ui</th></tr></thead><tbody><tr><td>Slider</td><td><code>input[type="range"].slider</code></td><td><code>Slider</code></td></tr><tr><td>Range</td><td><code>min</code>, <code>max</code>, <code>step</code>, <code>value</code></td><td><code>min</code>, <code>max</code>, <code>step</code>, <code>defaultValue</code></td></tr></tbody></table></div>
+
+    <h3>Keyboard and accessibility</h3>
+    <ul class="impl-list"><li>Arrow keys step, Home and End jump to the ends (native behaviour).</li><li>Name it with a <code>&lt;label&gt;</code> or <code>aria-label</code>; show the value as text if the number matters.</li></ul>
+
+    <h3>Not covered yet</h3>
+    <p class="small">Two thumbs for a range, vertical.</p>
+  </section>
+
+  <section aria-labelledby="examples">
+    <div class="section-head"><h2 id="examples">Examples</h2></div>
+    <h3>Disabled</h3>
+    <div class="example"><div class="example-stage"><div style="width:min(320px,100%)"><input type="range" class="slider" value="30" aria-label="Assist level" disabled></div></div><pre class="code-block"><code>&lt;input type=&quot;range&quot; class=&quot;slider&quot; value=&quot;30&quot; aria-label=&quot;Assist level&quot; disabled&gt;</code></pre></div>
+  </section>
+
+</div>
+</main>
+<script src="../../tokens/icons.js"></script>
+<script src="../../tokens/enviolo-slider.js"></script>
+<script src="../assets/display.js"></script>
+<script src="../assets/docs.js"></script>
+</body>
+</html>
