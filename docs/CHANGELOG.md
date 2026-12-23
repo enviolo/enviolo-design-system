@@ -16,7 +16,7 @@ Released 2026-12-23.
 - **Button sizes: default unless shadcn uses small** (Item actions, sheet close, sidebar trigger, segmented control, small card). Table row actions `data-size="icon"`. `design.md`, docs.
 - **Layout page ready.** Radius list on page grid; phone page margin 16px (was 24px).
 - **Mobile menu scrolls by itself**, dividers between sections. `site/assets/docs.css`, `site/assets/docs.js`.
-- **Hero: no thin dark edge** at rounded corners; dark base only during sunrise. `site/assets/docs.css`, `site/patterns/hero.html`.
+- **Hero: no thin dark edge.** Glow and grain now the box's own background, no pseudo-element layers. Sunrise starts further below, no opacity fade, smoother dark end (800 eases to 950). `site/assets/docs.css`, `site/patterns/hero.html`.
 - **Corner fixes:** xs Item image 10px, corner button tooltip 14px. Item examples use square e badge (`site/assets/e-badge.svg`).
 
 ## v0.8.2
