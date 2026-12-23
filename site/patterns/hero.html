@@ -35,7 +35,8 @@
     <h3 id="h-css">Add the CSS</h3>
     <p class="small">Pure CSS, no JavaScript. It reads the Sunset ramp tokens from <code>tokens/tokens.css</code>.</p>
     <pre class="code-block"><code>/* Host: give it its own radius, padding and white text. Content goes inside as normal children. */
-.sunrise{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(160deg,var(--brand-700) 0%,var(--brand-800) 35%,var(--brand-900) 70%,var(--brand-950) 100%)}
+.sunrise{position:relative;overflow:hidden;isolation:isolate;animation:hero-base 10s step-end} /* dark base only while the glow rises: left under rounded corners it shows as a thin dark edge */
+@keyframes hero-base{from{background-image:linear-gradient(160deg,var(--brand-700) 0%,var(--brand-800) 35%,var(--brand-900) 70%,var(--brand-950) 100%)}to{background-image:none}}
 @property --hero-x{syntax:&quot;&lt;percentage&gt;&quot;;inherits:false;initial-value:100%}
 @property --hero-y{syntax:&quot;&lt;percentage&gt;&quot;;inherits:false;initial-value:100%}
 .sunrise::before,.sunrise::after{content:&quot;&quot;;position:absolute;inset:0;z-index:0;pointer-events:none}
@@ -44,7 +45,7 @@
   animation:hero-rise 10s cubic-bezier(.25,.6,.3,1) both}
 .sunrise::after{background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; width=&#x27;200&#x27; height=&#x27;200&#x27;%3E%3Cfilter id=&#x27;n&#x27;%3E%3CfeTurbulence type=&#x27;fractalNoise&#x27; baseFrequency=&#x27;.85&#x27; numOctaves=&#x27;2&#x27; stitchTiles=&#x27;stitch&#x27;/%3E%3CfeColorMatrix values=&#x27;0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0&#x27;/%3E%3C/filter%3E%3Crect width=&#x27;100%25&#x27; height=&#x27;100%25&#x27; filter=&#x27;url(%23n)&#x27;/%3E%3C/svg%3E&quot;);opacity:.07}
 @keyframes hero-rise{from{--hero-x:92%;--hero-y:170%;opacity:.25}to{--hero-x:100%;--hero-y:100%;opacity:1}}
-@media (prefers-reduced-motion:reduce){.sunrise::before{animation:none}}
+@media (prefers-reduced-motion:reduce){.sunrise,.sunrise::before{animation:none}}
 .sunrise &gt; *{position:relative;z-index:1}</code></pre>
     <h3 id="h-html">Add your HTML</h3>
     <p class="small">Put <code>sunrise</code> on the container, with your own radius and padding. Children sit above the effect automatically.</p>

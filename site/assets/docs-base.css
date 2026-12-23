@@ -8,6 +8,7 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 80px)}
 body{margin:0;background:var(--background);color:var(--foreground);font-family:var(--font-sans);font-size:var(--text-base);line-height:var(--text-base--line-height);-webkit-font-smoothing:antialiased}
 img{max-width:100%}
 .wrap{width:100%;max-width:1080px;margin:0 auto;padding:40px 24px 120px}
+@media (max-width:599px){.wrap{padding-left:16px;padding-right:16px}} /* phone margin, design.md 6 */
 h1{font-size:var(--text-4xl);line-height:var(--text-4xl--line-height);font-weight:var(--font-weight-extrabold);letter-spacing:var(--tracking-tight);margin:0 0 16px;max-width:16ch}
 h2{font-size:var(--text-3xl);line-height:var(--text-3xl--line-height);font-weight:var(--font-weight-semibold);letter-spacing:var(--tracking-tight);margin:0 0 6px}
 h3{font-size:var(--text-lg);line-height:var(--text-lg--line-height);font-weight:var(--font-weight-semibold);letter-spacing:var(--tracking-tight);margin:0 0 4px}

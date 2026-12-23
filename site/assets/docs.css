@@ -188,7 +188,11 @@ code{overflow-wrap:anywhere}
   .topnav-inner{padding:10px 16px}
   .mainnav{display:none}
   .menu-toggle{display:inline-flex}
-  .mobile-menu:not([hidden]){display:grid;gap:2px;padding:6px 16px 16px;border-bottom:1px solid var(--border);background:var(--background)}
+  /* The open menu scrolls by itself: the sticky bar never grows past the screen. */
+  .topnav{display:flex;flex-direction:column;max-height:100vh;max-height:100dvh}
+  .topnav-inner{width:100%;flex:none}
+  .mobile-menu:not([hidden]){display:grid;gap:2px;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:6px 16px 72px;border-bottom:1px solid var(--border);background:var(--background)} /* 72px: last link clears the corner buttons */
+  .mobile-sep{width:auto;height:0;margin:8px 12px 0;border:0;border-top:1px solid var(--border)} /* inset to the link text */
   .mobile-label{margin:10px 0 0;padding:0 12px;font-size:var(--text-xs);font-weight:var(--font-weight-semibold);color:var(--muted-foreground);line-height:var(--text-xs--line-height)}
   .mobile-link{display:block;padding:10px 12px;border-radius:var(--radius);color:var(--foreground);text-decoration:none;font-size:var(--text-sm);font-weight:var(--font-weight-medium);line-height:var(--text-sm--line-height)}
   .mobile-link:hover,.mobile-link:focus-visible{background:var(--accent);outline:none}
@@ -218,7 +222,8 @@ body.has-sidenav>.topnav{grid-column:1/-1}
 }
 
 /* ---------- Overview ---------- */
-.sunrise{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(160deg,var(--brand-700) 0%,var(--brand-800) 35%,var(--brand-900) 70%,var(--brand-950) 100%)}
+.sunrise{position:relative;overflow:hidden;isolation:isolate;animation:hero-base 10s step-end} /* dark base only while the glow rises: left under rounded corners it shows as a thin dark edge */
+@keyframes hero-base{from{background-image:linear-gradient(160deg,var(--brand-700) 0%,var(--brand-800) 35%,var(--brand-900) 70%,var(--brand-950) 100%)}to{background-image:none}}
 /* Sunrise backdrop (Patterns › Hero): one radial gradient (Sky recipe, 50 at the glow centre to 950 at the far corner). On load the glow rises from below the bottom edge to rest in the bottom right corner, darker at first and brightening as it climbs, like a sunrise. A faint noise veil dithers the dark steps so they don't band. The resting state is the default, so reduced motion or a browser without @property shows the finished sunrise. */
 @property --hero-x{syntax:"<percentage>";inherits:false;initial-value:100%}
 @property --hero-y{syntax:"<percentage>";inherits:false;initial-value:100%}
@@ -228,7 +233,7 @@ body.has-sidenav>.topnav{grid-column:1/-1}
   animation:hero-rise 10s cubic-bezier(.25,.6,.3,1) both}
 .sunrise::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.07}
 @keyframes hero-rise{from{--hero-x:92%;--hero-y:170%;opacity:.25}to{--hero-x:100%;--hero-y:100%;opacity:1}}
-@media (prefers-reduced-motion:reduce){.sunrise::before{animation:none}}
+@media (prefers-reduced-motion:reduce){.sunrise,.sunrise::before{animation:none}}
 .sunrise > *{position:relative;z-index:1}
 .ov-hero{border-radius:18px;padding:56px 40px 64px;color:#fff;min-height:380px;display:grid;align-content:end}
 .ov-hero h1{color:#fff;max-width:14ch}
@@ -429,9 +434,16 @@ body.has-sidenav>.topnav{grid-column:1/-1}
 .space{display:grid;gap:8px}
 .space div{display:grid;grid-template-columns:44px 1fr;align-items:center;gap:12px;font:var(--font-weight-semibold) var(--text-xs)/var(--text-xs--line-height) var(--font-mono);color:var(--muted-foreground)}
 .space i{display:block;height:14px;border-radius:4px;background:var(--brand-200)}
-.radii{display:flex;gap:14px;flex-wrap:wrap}
-.radii div{display:grid;gap:8px;font-size:var(--text-sm);color:var(--muted-foreground);line-height:var(--text-sm--line-height)}
-.radii span{display:block;width:150px;height:56px;border:1px solid var(--border);background:var(--muted)}
+/* Radius ladder sits on the page grid (design.md 6): 4 / 8 / 12 columns, gutters 16 / 20 / 24 */
+.radii{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:28px 20px;align-items:start;margin-bottom:28px}
+.radii div{grid-column:span 2;display:grid;gap:6px;align-content:start;font-size:var(--text-sm);color:var(--muted-foreground);line-height:var(--text-sm--line-height)}
+.radii span{display:block;height:56px;margin-bottom:4px;border:1px solid var(--border);background:var(--muted)}
+.radii b{font-weight:var(--font-weight-semibold);color:var(--foreground)}
+.radii small{font-size:inherit}
+@media (min-width:880px){.radii{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}.radii div{grid-column:span 3}}
+@media (min-width:1120px){.radii div{grid-column:span 2}}
+/* phones: one row per step, shape on the first column, text on the other three */
+@media (max-width:599px){.radii{grid-template-columns:minmax(0,1fr);row-gap:20px}.radii div{grid-column:auto;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:16px;row-gap:4px}.radii div>*{grid-column:2 / -1;justify-self:start}.radii div>span{grid-column:1;grid-row:1 / span 3;justify-self:stretch;margin:0}}
 
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 /* ---------- Effects: blur demo ---------- */
@@ -452,3 +464,6 @@ body.has-sidenav>.topnav{grid-column:1/-1}
 .sh-sm{box-shadow:var(--shadow-sm)}
 .sh-md{box-shadow:var(--shadow-md)}
 .sh-lg{box-shadow:var(--shadow-lg)}
+@media (max-width:599px){.sidenav.sidebar{padding-left:16px;padding-right:16px}} /* same phone margin as .wrap */
+/* 320px phones: make room in the top bar for default-size buttons */
+@media (max-width:360px){.topnav-inner{gap:8px}.brandmark{gap:8px}.brandmark span{padding-left:8px}.menu-toggle{flex:none}}

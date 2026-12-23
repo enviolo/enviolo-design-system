@@ -174,7 +174,7 @@ a.item:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
 .item-media:where([data-variant="image"]){width:40px;height:40px;overflow:hidden;border-radius:var(--radius-xl)}
 .item-media:where([data-variant="image"]) img{width:100%;height:100%;object-fit:cover}
 .item:where([data-size="sm"]) .item-media:where([data-variant="image"]){width:32px;height:32px}
-.item:where([data-size="xs"]) .item-media:where([data-variant="image"]){width:24px;height:24px}
+.item:where([data-size="xs"]) .item-media:where([data-variant="image"]){width:24px;height:24px;border-radius:var(--radius)}
 .item-content{display:flex;flex:1;flex-direction:column;gap:4px;min-width:0}
 .item:where([data-size="xs"]) .item-content{gap:2px}
 .item-content + .item-content{flex:none}

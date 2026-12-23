@@ -308,7 +308,7 @@ Tailwind: `--breakpoint-sm: 37.5rem` (600px), `--breakpoint-md: 55rem` (880px), 
 4. Primary go last: right-aligned on desktop, top of stack on mobile.
 5. Destructive never default focus.
 
-**Sizes** (`data-size`): sm 28px / 12px padding · default 32px / 12px · lg 36px / 16px · icon, icon-sm, icon-lg square at same heights. Icons 16px. Icon beside label: `data-inline="start"` / `"end"` on svg, that side padding 10px (sm 8px, lg 12px). Active: 1px press down (not on menu triggers). Mobile stacks use lg; tablet may step lg down to default.
+**Sizes** (`data-size`): sm 28px / 12px padding · default 32px / 12px · lg 36px / 16px · icon, icon-sm, icon-lg square at same heights. Icons 16px. Icon beside label: `data-inline="start"` / `"end"` on svg, that side padding 10px (sm 8px, lg 12px). Active: 1px press down (not on menu triggers). Mobile stacks use lg; tablet may step lg down to default. **Use default.** Small only where shadcn does: Item actions, alert action, sheet close, sidebar trigger, segmented control, `data-size="sm"` card.
 
 **States.** Hover = solid fill from token, never opacity change or computed mix: primary `--primary-hover`, secondary `--secondary-hover`, outline and ghost `--accent`, destructive `--destructive-hover`, link underlines on hover (no underline at rest, no colour change). Focus-visible is `2px solid var(--ring)` with 2px offset. Disabled = 45% opacity.
 
@@ -374,7 +374,7 @@ Tailwind: `--breakpoint-sm: 37.5rem` (600px), `--breakpoint-md: 55rem` (880px), 
 - **Look:** no frame. `text-sm`; header cells semibold (shadcn: medium; Source Sans 3 at `text-sm` needs one step more), 40px high, 8px side padding; body cells 8px padding; first column is a row header (`th scope="row"`, semibold; shadcn `font-medium` on first cell); 1px `--border` under every row, none under last body row. Footer: line above, `--muted` fill, medium weight. Cells don't wrap.
 - **States:** hover and `data-state="selected"` rows = solid `--muted` (shadcn mixes `bg-muted/50`; we use solid token, rule 7.1).
 - **Numbers:** right-align with `data-align="end"` on `th`/`td` (shadcn: `text-right`; Enviolo CSS has no utility classes). Caption shows centred below, as in shadcn.
-- **Row actions:** `.row-actions` in end-aligned cell: max three quick ghost icon buttons (`data-size="icon-sm"`, `aria-label`, `title`), then "More actions" Dropdown menu (7.8) listing every action, quick ones repeated, icons matching; one separator before destructive. (Quick actions hover-only, so menu is complete list.) With mouse, quick actions show on row hover, focus or open menu; touch: always shown.
+- **Row actions:** `.row-actions` in end-aligned cell: max three quick ghost icon buttons (`data-size="icon"`, `aria-label`, `title`), then "More actions" Dropdown menu (7.8) listing every action, quick ones repeated, icons matching; one separator before destructive. (Quick actions hover-only, so menu is complete list.) With mouse, quick actions show on row hover, focus or open menu; touch: always shown.
 - **Accessibility:** `th scope`, `caption` when table needs a name, scrolling container gets `tabindex="0"`, `role="region"`, `aria-label`.
 
 ### 7.8 Dropdown menu
