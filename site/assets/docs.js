@@ -63,6 +63,7 @@
   var GITHUB_LINK='<a class="btn settings-trigger" data-variant="outline" data-size="icon-sm" href="https://github.com/enviolo/enviolo-design-system" target="_blank" rel="noopener" aria-label="Enviolo design system on GitHub" data-tip="Open GitHub"><svg class="ic" data-icon="brand-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></a>';
   /* Version selector next to the brand: every git tag, newest first, each opening its GitHub release page. Add the new tag here at release (CLAUDE.md). */
   var VERSIONS=[
+    ['v0.8.3','2026-12-23'],
     ['v0.8.2','2026-12-23'],
     ['v0.8.1','2026-12-23'],
     ['v0.8','2026-12-22'],
