@@ -158,10 +158,10 @@
 
   --blur-md: 12px;           /* backdrop blur of sticky bars (Tailwind's blur-md) */
 
-  /* Three lifts, same in light and dark (near invisible on dark, borders separate there) */
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .08);   /* selected segment */
-  --shadow-md: 0 6px 16px rgba(0, 0, 0, .12);  /* menus, popovers, toasts */
-  --shadow-lg: 0 16px 40px rgba(0, 0, 0, .16); /* dialogs */
+  /* Three lifts, Tailwind's own values, same in light and dark (near invisible on dark, borders separate there) */
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / .1), 0 1px 2px -1px rgb(0 0 0 / .1);   /* selected segment */
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / .1), 0 2px 4px -2px rgb(0 0 0 / .1);  /* menus, popovers, toasts */
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / .1), 0 4px 6px -4px rgb(0 0 0 / .1); /* dialogs */
 
   --font-sans: "Source Sans 3", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;

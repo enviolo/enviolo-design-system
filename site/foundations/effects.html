@@ -34,44 +34,28 @@
         </header>
         <footer><button type="button" class="btn" data-size="sm">Learn more</button></footer>
       </div>
-    </div></div><pre class="code-block"><code>/* on &lt;div class=&quot;card blur-card&quot; data-variant=&quot;muted&quot;&gt; */
-.card.blur-card {
-  background: color-mix(in srgb, var(--muted) 72%, transparent);
-  -webkit-backdrop-filter: saturate(1.4) blur(var(--blur-md));
-  backdrop-filter: saturate(1.4) blur(var(--blur-md));
-}
-.blur-card .card-description {
-  color: var(--foreground);
-}
-@media (prefers-reduced-transparency: reduce) {
-  .card.blur-card {
-    background: var(--muted);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
+    </div></div><pre class="code-block"><code>.blur {
+  background: color-mix(in srgb, var(--muted) 70%, transparent);
+  -webkit-backdrop-filter: blur(var(--blur-md));
+  backdrop-filter: blur(var(--blur-md));
 }</code></pre></div>
 
     <h3>Values</h3>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Part</th><th>Value</th><th>Why</th></tr></thead>
+        <thead><tr><th>Part</th><th>Value</th></tr></thead>
         <tbody>
-          <tr><td>Fill</td><td>Card over a photo: <code>--muted</code> at 72%. Bar: <code>--background</code> at 86%</td><td>Keeps text readable over what is behind</td></tr>
-          <tr><td>Blur</td><td><code>--blur-md</code> (12px)</td><td>Shapes stay, words don't compete</td></tr>
-          <tr><td>Saturation</td><td><code>saturate(1.4)</code></td><td>Stops the colour behind turning grey</td></tr>
-          <tr><td>Edge</td><td>1px <code>--border</code></td><td>Bar only. The muted card has no border</td></tr>
+          <tr><td>Blur</td><td><code>--blur-md</code> (12px)</td></tr>
+          <tr><td>Fill on a card over a photo</td><td><code>--muted</code> at 70%</td></tr>
+          <tr><td>Fill on a sticky bar</td><td><code>--background</code> at 80%</td></tr>
         </tbody>
       </table>
     </div>
 
     <h3>When to use</h3>
     <ul class="impl-list">
-      <li>Cards over photography.</li>
-      <li>Sticky top bars and toolbars over scrolling content.</li>
-      <li>Not on cards on a plain page, menus, popovers, dialogs or behind long text. These stay solid.</li>
-      <li>Check text contrast over the brightest part of the photo.</li>
-      <li>It is the one exception to solid fills, and never a way to style a hover or pressed state.</li>
-      <li>With <code>prefers-reduced-transparency</code>, the surface is solid: <code>--muted</code> on a card, <code>--background</code> on a bar.</li>
+      <li>Cards over photography, and sticky bars over scrolling content.</li>
+      <li>Everything else stays solid.</li>
     </ul>
   </section>
 
@@ -85,9 +69,9 @@
         <thead><tr><th>Token</th><th>Value</th><th>Used on</th></tr></thead>
         <tbody>
           <tr><td>none</td><td>1px <code>--border</code> or <code>--muted</code> fill</td><td>Cards, alerts, anything that sits in the page</td></tr>
-          <tr><td><code>--shadow-sm</code></td><td><code>0 1px 2px rgba(0,0,0,.08)</code></td><td>Selected segment</td></tr>
-          <tr><td><code>--shadow-md</code></td><td><code>0 6px 16px rgba(0,0,0,.12)</code></td><td>Menus, popovers, toasts</td></tr>
-          <tr><td><code>--shadow-lg</code></td><td><code>0 16px 40px rgba(0,0,0,.16)</code></td><td>Dialogs</td></tr>
+          <tr><td><code>--shadow-sm</code></td><td><code>0 1px 3px 0 rgb(0 0 0 / .1), 0 1px 2px -1px rgb(0 0 0 / .1)</code></td><td>Selected segment</td></tr>
+          <tr><td><code>--shadow-md</code></td><td><code>0 4px 6px -1px rgb(0 0 0 / .1), 0 2px 4px -2px rgb(0 0 0 / .1)</code></td><td>Menus, popovers, toasts</td></tr>
+          <tr><td><code>--shadow-lg</code></td><td><code>0 10px 15px -3px rgb(0 0 0 / .1), 0 4px 6px -4px rgb(0 0 0 / .1)</code></td><td>Dialogs</td></tr>
         </tbody>
       </table>
     </div>

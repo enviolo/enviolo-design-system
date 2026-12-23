@@ -79,8 +79,12 @@
 .card > header .card-description{margin:0}
 .card > header > .card-action{grid-column:2;grid-row:1 / span 2;align-self:start}
 .card > section{margin:0}
+/* Divider between sections: an <hr>, inset with the card padding (not full width). */
+.card > hr{width:100%;margin:0;border:0;border-top:1px solid var(--border)}
 .card > section > :last-child{margin-bottom:0}
 .card > footer{display:flex;align-items:center;justify-content:flex-end;gap:8px}
+/* Small note in a footer sits left, actions stay right */
+.card > footer > .card-description{margin:0 auto 0 0}
 /* Muted section or footer: a full-width filled band, divided from the rest by a border. */
 .card > :is(section,footer)[data-variant="muted"]{margin-inline:calc(-1 * var(--card-padding));padding:var(--card-padding);border-block:1px solid var(--border);background:var(--muted)}
 .card > :is(section,footer)[data-variant="muted"]:first-child{margin-top:calc(-1 * var(--card-padding));border-top:0;border-radius:calc(var(--radius-xl) - 1px) calc(var(--radius-xl) - 1px) 0 0}

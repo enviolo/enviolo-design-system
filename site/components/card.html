@@ -200,26 +200,36 @@
     &lt;button type=&quot;button&quot; class=&quot;btn&quot; data-size=&quot;sm&quot;&gt;Install&lt;/button&gt;
   &lt;/footer&gt;
 &lt;/div&gt;</code></pre></div>
-    <h3 id="muted-section">Muted section</h3>
-    <p class="small">A full-width band for the secondary part of a card: details, code, a summary.</p>
+    <h3 id="sections">Sections</h3>
+    <p class="small">An <code>&lt;hr&gt;</code> divides the header from a default section, inset with the card's padding. A muted footer below is a full-width band that holds the actions.</p>
     <div class="example"><div class="example-stage"><div style="width:100%;max-width:380px"><div class="card">
   <header>
     <h3 class="card-title">Hub firmware</h3>
     <p class="card-description">Version 2.4 is ready to install.</p>
-    <div class="card-action"><button type="button" class="btn" data-size="sm">Install</button></div>
   </header>
-  <section data-variant="muted">
+  <hr>
+  <section>
     <p>Updates the motor controller and adds the new cadence presets.</p>
   </section>
+  <footer data-variant="muted">
+    <p class="card-description">Takes about 5 minutes.</p>
+    <button type="button" class="btn" data-variant="outline" data-size="sm">Later</button>
+    <button type="button" class="btn" data-size="sm">Install</button>
+  </footer>
 </div></div></div><pre class="code-block"><code>&lt;div class=&quot;card&quot;&gt;
   &lt;header&gt;
     &lt;h3 class=&quot;card-title&quot;&gt;Hub firmware&lt;/h3&gt;
     &lt;p class=&quot;card-description&quot;&gt;Version 2.4 is ready to install.&lt;/p&gt;
-    &lt;div class=&quot;card-action&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;btn&quot; data-size=&quot;sm&quot;&gt;Install&lt;/button&gt;&lt;/div&gt;
   &lt;/header&gt;
-  &lt;section data-variant=&quot;muted&quot;&gt;
+  &lt;hr&gt;
+  &lt;section&gt;
     &lt;p&gt;Updates the motor controller and adds the new cadence presets.&lt;/p&gt;
   &lt;/section&gt;
+  &lt;footer data-variant=&quot;muted&quot;&gt;
+    &lt;p class=&quot;card-description&quot;&gt;Takes about 5 minutes.&lt;/p&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn&quot; data-variant=&quot;outline&quot; data-size=&quot;sm&quot;&gt;Later&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn&quot; data-size=&quot;sm&quot;&gt;Install&lt;/button&gt;
+  &lt;/footer&gt;
 &lt;/div&gt;</code></pre></div>
 
     <h3 id="size">Size</h3>

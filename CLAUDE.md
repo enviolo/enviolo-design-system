@@ -14,29 +14,39 @@ Repo = design system itself. `design.md` = single source of rules; no restate el
 
 ## Workflow
 
-- Work on `dev`. `main` hold released versions only. Merge to `main` and tag (`vX.Y.Z`) only when asked. Commit and push only when asked. `release` in chat = asked for all of it (see Release).
+- Work on `dev`. `main` = what's live. Commit, tag, publish only when asked, and only the step asked (see Commit, tag, publish, release).
 - Version bump touch: `design.md` header, `docs/CHANGELOG.md`, header comments in `tokens/tokens.css` and `tokens/components.css`, meta line in root `index.html`, footer line in dashboard sandbox.
-- **Version lines track `dev`, not `main`.** Two places show current version, always at development level (`main` holds the released one): meta line in root `index.html` (`v0.7 (draft) · Updated December 2026`) and `Version:` line in `design.md` header (`v0.7 (draft), December 2026`). Update both when draft starts, draft gets new changelog entry in new month, or release ships: `vX.Y (draft)` while unreleased, `vX.Y` once released, plus current month and year. Other version-bump files (token header comments, dashboard footer) wait for release.
-- Notion mirror backlog and changelog (hub page "Design system & AI"). Add, finish or remove item in `docs/BACKLOG.md` → do same in Notion "(DS) Backlog database" (short action-style Name, Status, current Sprint; Done tasks get Due set to day done, so burn-up chart track them). Version released → add to Notion "Change logs" database (Product: Design system & AI; `[key release]` prefix for minor versions). Notion details in user's memory.
+- **Version lines track `dev`, not `main`.** Two places show current version, always at development level (`main` holds the released one): meta line in root `index.html` (`v0.7 (draft) · Updated December 2026`) and `Version:` line in `design.md` header (`v0.7 (draft), December 2026`). Update both when draft starts, draft gets new changelog entry in new month, or release ships: `vX.Y (draft)` while unreleased, `vX.Y` once published, plus current month and year. Other version-bump files (token header comments, dashboard footer) wait for publish.
+- Notion mirror backlog and changelog (hub page "Design system & AI"). Add, finish or remove item in `docs/BACKLOG.md` → do same in Notion "(DS) Backlog database" (short action-style Name, Status, current Sprint; Done tasks get Due set to day done, so burn-up chart track them). Version published → add to Notion "Change logs" database (Product: Design system & AI; `[key release]` prefix for minor versions). Notion details in user's memory.
 - **Keep `.md` files caveman-compressed, except `README.md`** (human read). Applies to `CLAUDE.md`, `design.md`, `docs/` files. Write new or edited text in caveman style (no articles, filler, hedging; fragments OK; code, paths, tokens, versions exact). Big edits: run `/caveman:compress <file>`, then delete `<file>.original.md` it leaves.
 - Old versions not archived in folders: read from git tag (`git show v0.2:design.md`).
 
 
 
-## Release
+## Commit, tag, publish, release
 
-User types `release` in chat = explicit ask for every step below (merge, tag, push). No extra confirm. Stop and ask only if: tree has unexpected changes, `main` not fast-forwardable, version unclear, or a step fails.
+Do the word user said, nothing further. Each step includes ones above.
 
-1. **Check.** On `dev`. `git status`: only `versions/` may stay untracked. Commit leftover work first as `vX.Y (draft): summary`.
-2. **Pick version.** Take from top `docs/CHANGELOG.md` heading (draft). Minor bump if file paths, structure or token names change (breaking); patch for content-only. Heading wrong → ask.
-3. **Bump on `dev`.** `docs/CHANGELOG.md`: "Draft, not released." → "Released YYYY-MM-DD." `design.md` `Version:` line → `vX.Y, Month YYYY`. Root `index.html` meta line → `vX.Y · Updated Month YYYY`. Header comments in `tokens/tokens.css` and `tokens/components.css` → `(vX.Y)`, drop "draft". Dashboard sandbox footer (`sandboxes/html-dashboard/index.html`, local) → `design.md vX.Y`. Add new tag and date to top of `VERSIONS` in `site/assets/docs.js` (header version selector). Move done items in `docs/BACKLOG.md` to ticked.
-4. **Commit on `dev`.** Message `vX.Y: short summary`.
-5. **Merge.** `git checkout main`, `git merge --ff-only dev`. Not fast-forward → stop, report.
-6. **Tag on `main`.** Annotated, no spaces or prefix: `git tag -a vX.Y -m "design.md vX.Y: short summary"` (summary = key changes, same style as old tags: `git tag -n1`).
-7. **Push.** `git push origin main dev vX.Y`. Never amend or retag after push.
-8. **Back to `dev`.** `git checkout dev`. Next draft starts on first new change: new `## vX.Y+` heading with "Draft, not released.", version lines → `(draft)` (see Version lines rule).
-9. **Notion.** Add release to "Change logs" database (Product: Design system & AI; name `[key release] vX.Y - short list` for minor, no prefix for patch). Sync backlog items done since last release (Status Done, Due = day done). Details in user's memory.
-10. **Report** in 2-3 lines: tag, commit hash, what pushed, Notion done.
+| Word | Do | GitHub | Live |
+|---|---|---|---|
+| `commit` | commit on `dev` | no | no |
+| `tag` | commit, then annotated tag on that `dev` commit. Version stays `(draft)` | no | no |
+| `publish` / `launch` | mark released, merge to `main`, push, Notion | yes | yes |
+| `release` | publish + GitHub Release page. From `v1.0` only; before that, ask | yes | yes |
+
+**Tag.** Version from top `docs/CHANGELOG.md` heading. Minor bump if file paths, structure or token names change (breaking); patch for content-only; heading wrong → ask. `git tag -a vX.Y -m "design.md vX.Y: short summary"`. No push, no merge, no "Released" wording.
+
+**Publish.** `publish` / `launch` = explicit ask for every step below, no extra confirm. Stop and ask only if: tree has unexpected changes, `main` not fast-forwardable, version unclear, or a step fails.
+
+1. **Check.** On `dev`. `git status`: only `versions/` may stay untracked. Commit leftover work first.
+2. **Mark released on `dev`.** `docs/CHANGELOG.md`: "Draft, not released." → "Released YYYY-MM-DD." `design.md` `Version:` line → `vX.Y, Month YYYY`. Root `index.html` meta line → `vX.Y · Updated Month YYYY`. Header comments in `tokens/tokens.css` and `tokens/components.css` → `(vX.Y)`. Dashboard sandbox footer (`sandboxes/html-dashboard/index.html`, local) → `design.md vX.Y`. Add tag and date to top of `VERSIONS` in `site/assets/docs.js`. Move done items in `docs/BACKLOG.md` to ticked. Commit `vX.Y: short summary`.
+3. **Tag** that commit. Local draft tag of same version exists and never pushed → recreate it here.
+4. **Merge and push.** `git checkout main`, `git merge --ff-only dev` (not fast-forward → stop, report), `git push origin main dev vX.Y`. Never amend or retag after push. `git checkout dev`.
+5. **Notion.** Add to "Change logs" database (Product: Design system & AI; name `[key release] vX.Y - short list` for minor, no prefix for patch). Sync backlog items done since last publish (Status Done, Due = day done). Details in user's memory.
+6. **Report** in 2-3 lines: tag, commit hash, what pushed, Notion done.
+
+Next draft starts on first new change: new `## vX.Y+` heading with "Draft, not released.", version lines → `(draft)` (see Version lines rule).
+
 
 
 ## Tokens

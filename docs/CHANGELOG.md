@@ -8,8 +8,9 @@ Planned work in [BACKLOG.md](BACKLOG.md).
 
 Released 2026-12-23.
 
+- **Card page: "Sections".** Example shows a default section divided by an inset `<hr>`, and a muted footer with the action. `tokens/components.css`, `design.md`, Card page.
 - **Dark menus and popovers: no fill.** Dark `--popover` now `var(--background)` (was `--nocturne-900`), like cards and light mode; 1px `--border` and shadow separate. `tokens/tokens.css`, `design.md`.
-- **Shadow tokens.** `--shadow-sm` / `--shadow-md` / `--shadow-lg`, one scale by height. Menus get a tighter shadow than before, dialogs a stronger one. `tokens/tokens.css`, `tokens/components.css`, docs CSS, `design.md` 5.
+- **Shadow tokens.** `--shadow-sm` / `--shadow-md` / `--shadow-lg`, one scale by height, Tailwind's own values. Menus and dialogs get a softer shadow than before. `tokens/tokens.css`, `tokens/components.css`, docs CSS, `design.md` 5.
 - **Effects page: shadows.** Samples on page and muted surfaces, values, rules. `site/foundations/effects.html`, `design.md` 5.
 - **Blur on cards over photos.** Rule and demo: frosted card on a photo. `design.md` 5, Effects page.
 - **Effects page and blur rule.** New token `--blur-md`; blur for sticky bars only, solid under reduced transparency. Docs top nav follows. `tokens/tokens.css`, `design.md` 5, `site/foundations/effects.html`.
