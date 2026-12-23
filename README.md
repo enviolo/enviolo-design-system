@@ -14,7 +14,7 @@ The design language behind Enviolo's digital products: brand colours, neutral ra
 
 It is a token-first system and doesn't ship its own component library. It layers Enviolo's brand on two foundations:
 
-- **[shadcn/ui](https://ui.shadcn.com/)** (Luma style) for React / Tailwind projects.
+- **[shadcn/ui](https://ui.shadcn.com/)** (Rhea style) for React / Tailwind projects.
 - **Enviolo CSS** ([tokens/components.css](tokens/components.css)) for plain HTML / CSS / JS projects, built on the same tokens.
 
 See [docs/CHANGELOG.md](docs/CHANGELOG.md) and github tags for versions.
@@ -23,8 +23,8 @@ See [docs/CHANGELOG.md](docs/CHANGELOG.md) and github tags for versions.
 
 - **Brand, neutrals, status.** Sunset (the brand ramp) is for brand moments: gradients, charts, illustration. Dawn and Nocturne, our own neutral ramps, carry the interface in light and dark mode. Status colours carry meaning only.
 - **Tokens, not values.** No hard-coded hex or radius in application code. Everything goes through a token, so a rebrand is a one-file edit.
-- **shadcn Luma, with our own shape.** We follow its components and defaults, and deviate on purpose where Foundations says so. Where we differ:
-  - **Three radii.** Pills for controls, soft corners for containers (14px) and small containers (10px), nothing in between.
+- **shadcn Rhea, with our own shape.** We follow its components and defaults, and deviate on purpose where Foundations says so. Where we differ:
+  - **Shape.** Radius and spacing are Rhea's; rounded controls, soft containers.
   - **Cards.** A 1px border, no shadow and no ring.
   - **Focus ring.** A solid ring with an offset, not a border plus a faded halo, so it keeps 3:1 contrast.
   - **Colour.** Solid token fills for every state, never opacity or computed mixes. Brand colours stay out of buttons, text and borders.
