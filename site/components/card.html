@@ -92,12 +92,12 @@
       <table>
         <thead><tr><th>Variant</th><th>Enviolo CSS</th><th>What it is</th></tr></thead>
         <tbody>
-          <tr><td>Default</td><td><code>class="card"</code></td><td>The <code>--card</code> surface (white in light mode, a step lifted in dark mode) with a 1px <code>--border</code></td></tr>
-          <tr><td>Panel</td><td><code>data-variant="panel"</code></td><td>A subtle <code>--muted</code> fill with no border, for grouped or linked content. Outline buttons inside it get a solid <code>--background</code> fill.</td></tr>
+          <tr><td>Default</td><td><code>class="card"</code></td><td>The <code>--card</code> surface (same as the page: white in light mode, Pearl Black in dark mode) with a 1px <code>--border</code></td></tr>
+          <tr><td>Muted</td><td><code>data-variant="muted"</code></td><td>A subtle <code>--muted</code> fill with no border, for grouped or linked content. Outline buttons inside it get a solid <code>--background</code> fill.</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="small">Panel is an Enviolo variant. shadcn/ui and Basecoat have none.</p>
+    <p class="small">Muted is an Enviolo variant. shadcn/ui and Basecoat have none.</p>
 
     <h3>Sizes</h3>
     <div class="table-wrap">
@@ -127,7 +127,7 @@
     &lt;Button size=&quot;sm&quot;&gt;Install&lt;/Button&gt;
   &lt;/CardFooter&gt;
 &lt;/Card&gt;</code></pre>
-    <p class="small">To get the Panel look in React, remove the border and add the fill with classes on <code>Card</code> (<code>border-transparent bg-muted</code>).</p>
+    <p class="small">To get the Muted look in React, remove the border and add the fill with classes on <code>Card</code> (<code>border-transparent bg-muted</code>).</p>
 
     <h3>Accessibility</h3>
     <ul class="impl-list">
@@ -171,6 +171,57 @@
   &lt;/footer&gt;
 &lt;/div&gt;</code></pre></div>
 
+    <h3 id="muted">Muted</h3>
+    <p class="small">Use <code>data-variant="muted"</code> for a card with no outline.</p>
+    <div class="example"><div class="example-stage"><div style="width:100%;max-width:380px"><div class="card" data-variant="muted">
+  <header>
+    <h3 class="card-title">Hub firmware</h3>
+    <p class="card-description">Version 2.4 is ready to install.</p>
+    <div class="card-action"><button type="button" class="btn" data-variant="link" data-size="sm">Release notes</button></div>
+  </header>
+  <section>
+    <p>Updates the motor controller and adds the new cadence presets.</p>
+  </section>
+  <footer>
+    <button type="button" class="btn" data-variant="outline" data-size="sm">Later</button>
+    <button type="button" class="btn" data-size="sm">Install</button>
+  </footer>
+</div></div></div><pre class="code-block"><code>&lt;div class=&quot;card&quot; data-variant=&quot;muted&quot;&gt;
+  &lt;header&gt;
+    &lt;h3 class=&quot;card-title&quot;&gt;Hub firmware&lt;/h3&gt;
+    &lt;p class=&quot;card-description&quot;&gt;Version 2.4 is ready to install.&lt;/p&gt;
+    &lt;div class=&quot;card-action&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;btn&quot; data-variant=&quot;link&quot; data-size=&quot;sm&quot;&gt;Release notes&lt;/button&gt;&lt;/div&gt;
+  &lt;/header&gt;
+  &lt;section&gt;
+    &lt;p&gt;Updates the motor controller and adds the new cadence presets.&lt;/p&gt;
+  &lt;/section&gt;
+  &lt;footer&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn&quot; data-variant=&quot;outline&quot; data-size=&quot;sm&quot;&gt;Later&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn&quot; data-size=&quot;sm&quot;&gt;Install&lt;/button&gt;
+  &lt;/footer&gt;
+&lt;/div&gt;</code></pre></div>
+    <h3 id="muted-section">Muted section</h3>
+    <p class="small">A full-width band for the secondary part of a card: details, code, a summary.</p>
+    <div class="example"><div class="example-stage"><div style="width:100%;max-width:380px"><div class="card">
+  <header>
+    <h3 class="card-title">Hub firmware</h3>
+    <p class="card-description">Version 2.4 is ready to install.</p>
+    <div class="card-action"><button type="button" class="btn" data-size="sm">Install</button></div>
+  </header>
+  <section data-variant="muted">
+    <p>Updates the motor controller and adds the new cadence presets.</p>
+  </section>
+</div></div></div><pre class="code-block"><code>&lt;div class=&quot;card&quot;&gt;
+  &lt;header&gt;
+    &lt;h3 class=&quot;card-title&quot;&gt;Hub firmware&lt;/h3&gt;
+    &lt;p class=&quot;card-description&quot;&gt;Version 2.4 is ready to install.&lt;/p&gt;
+    &lt;div class=&quot;card-action&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;btn&quot; data-size=&quot;sm&quot;&gt;Install&lt;/button&gt;&lt;/div&gt;
+  &lt;/header&gt;
+  &lt;section data-variant=&quot;muted&quot;&gt;
+    &lt;p&gt;Updates the motor controller and adds the new cadence presets.&lt;/p&gt;
+  &lt;/section&gt;
+&lt;/div&gt;</code></pre></div>
+
     <h3 id="size">Size</h3>
     <p class="small">Use <code>data-size="sm"</code> for a denser card.</p>
     <div class="example"><div class="example-stage"><div style="width:100%;max-width:380px"><div class="card" data-size="sm">
@@ -201,35 +252,6 @@
   &lt;/footer&gt;
 &lt;/div&gt;</code></pre></div>
 
-    <h3 id="panel">Panel</h3>
-    <p class="small">Use <code>data-variant="panel"</code> for a card with no outline.</p>
-    <div class="example"><div class="example-stage"><div style="width:100%;max-width:380px"><div class="card" data-variant="panel">
-  <header>
-    <h3 class="card-title">Hub firmware</h3>
-    <p class="card-description">Version 2.4 is ready to install.</p>
-    <div class="card-action"><button type="button" class="btn" data-variant="link" data-size="sm">Release notes</button></div>
-  </header>
-  <section>
-    <p>Updates the motor controller and adds the new cadence presets.</p>
-  </section>
-  <footer>
-    <button type="button" class="btn" data-variant="outline" data-size="sm">Later</button>
-    <button type="button" class="btn" data-size="sm">Install</button>
-  </footer>
-</div></div></div><pre class="code-block"><code>&lt;div class=&quot;card&quot; data-variant=&quot;panel&quot;&gt;
-  &lt;header&gt;
-    &lt;h3 class=&quot;card-title&quot;&gt;Hub firmware&lt;/h3&gt;
-    &lt;p class=&quot;card-description&quot;&gt;Version 2.4 is ready to install.&lt;/p&gt;
-    &lt;div class=&quot;card-action&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;btn&quot; data-variant=&quot;link&quot; data-size=&quot;sm&quot;&gt;Release notes&lt;/button&gt;&lt;/div&gt;
-  &lt;/header&gt;
-  &lt;section&gt;
-    &lt;p&gt;Updates the motor controller and adds the new cadence presets.&lt;/p&gt;
-  &lt;/section&gt;
-  &lt;footer&gt;
-    &lt;button type=&quot;button&quot; class=&quot;btn&quot; data-variant=&quot;outline&quot; data-size=&quot;sm&quot;&gt;Later&lt;/button&gt;
-    &lt;button type=&quot;button&quot; class=&quot;btn&quot; data-size=&quot;sm&quot;&gt;Install&lt;/button&gt;
-  &lt;/footer&gt;
-&lt;/div&gt;</code></pre></div>
     <p class="small">Image cards (shadcn/ui and Basecoat both have one) aren't defined here yet.</p>
   </section>
 

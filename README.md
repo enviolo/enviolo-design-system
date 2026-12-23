@@ -31,14 +31,12 @@ See [docs/CHANGELOG.md](docs/CHANGELOG.md) and github tags for versions.
 
 ## Run locally
 
-The docs site is plain HTML, CSS and JS. There is nothing to install or build.
+The docs site is plain HTML, CSS and JS. There is nothing to install or build. Open `index.html` in your computer's browser.
 
-- In a browser, just open `index.html`.
-- In a IDE, run the CLI below inn terminal, then open  [http://localhost:8765/](http://localhost:8765/).
+Browsers built into an IDE may not follow links between local files. Only there, start the local server and open [http://localhost:8765/](http://localhost:8765/):
 
 ```sh
-pkill -f serve.py
-nohup python3 serve.py > serve.log 2>&1 &
+python3 serve.py
 ```
 
 ## What's in this repo

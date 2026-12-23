@@ -2,7 +2,7 @@
 
 Single reference for design/build Enviolo interfaces across **web, app and AI-assisted development**. Written for people and AI tools (Claude, Cursor, Claude Code). Generating UI: follow file before any default habit.
 
-- **Version:** v0.8, December 2026
+- **Version:** v0.8.1, December 2026
 - **Repository:** [github.com/enviolo/enviolo-design-system](https://github.com/enviolo/enviolo-design-system). Latest tokens, components, docs site, changelog; released versions = git tags.
 
 Values (token definitions, hex, ramps) live in `tokens/tokens.css`, only token file products copy (with `tokens/fonts/` folder beside it). Not repeated here. Visual examples on docs site in repository (see section 12).
@@ -155,8 +155,8 @@ Tokens: `--dawn-50…950`, `--nocturne-50…950`. Values: `tokens/tokens.css`.
 | 600 | — | — |
 | 700 | — | `--secondary-hover` |
 | 800 | `--primary-hover` | `--border`, `--input`, `--secondary`, `--accent` |
-| 900 | `--secondary-foreground` | `--card`, `--muted`, `--popover`, `--primary-foreground` |
-| 950 | `--foreground`, `--primary` | `--background` |
+| 900 | `--secondary-foreground` | `--muted`, `--popover`, `--primary-foreground` |
+| 950 | `--foreground`, `--primary` | `--background`, `--card` |
 
 Light mode: `--background`, `--card`, `--popover` white (`#ffffff`), not Dawn step.
 
@@ -351,8 +351,9 @@ Tailwind: `--breakpoint-sm: 37.5rem` (600px), `--breakpoint-md: 55rem` (880px), 
 ### 7.5 Card
 
 - **Structure** (Basecoat's, in shadcn vocabulary): `<div class="card">` with optional `<header>` (`.card-title`, `.card-description`, and `.card-action` top right, a link button), `<section>` for content, optional `<footer>`. shadcn/ui: `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardAction`, `CardContent`, `CardFooter`. Card with only title and description still works.
-- **Look:** `--card` surface (white in light mode, so no visible fill; lifted a step in dark mode), 1px `--border`, `--radius-xl` (14px), 22px padding, 16px between parts. `data-size="sm"` = 16px padding, 12px between parts.
-- **Variants:** default, and **Panel** (`data-variant="panel"`): subtle `--muted` fill, no border, for grouped or linked content. Subtle fill for specific situations; default card has none. Outline button on Panel get solid `--background` fill (hover `--accent`), so it reads as button on muted fill. Panel has no shadcn/ui or Basecoat equivalent.
+- **Look:** `--card` surface = page background in both modes (white; Pearl Black), so no visible fill; border separates, 1px `--border`, `--radius-xl` (14px), 22px padding, 16px between parts. `data-size="sm"` = 16px padding, 12px between parts.
+- **Variants:** default, and **Muted** (`data-variant="muted"`): subtle `--muted` fill, no border, for grouped or linked content. Subtle fill for specific situations; default card has none. Outline button on Muted get solid `--background` fill (hover `--accent`), so it reads as button on muted fill. Muted has no shadcn/ui or Basecoat equivalent.
+- **Muted section:** `data-variant="muted"` on card `<section>` or `<footer>`: full-width band, `--muted` (dark: nocturne-900, lifted), 1px `--border` dividers, padding follows card size. For secondary part: details, code, summary. Card itself stays unfilled. Not `--popover` (floating surfaces only; white in light mode).
 - **Actions:** footer actions right-aligned, primary last. Use outline buttons on card (7.1). Card not interactive itself: to link whole card, make title the one link, stretch over card.
 
 ### 7.6 Alert

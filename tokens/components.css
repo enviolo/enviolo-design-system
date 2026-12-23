@@ -1,5 +1,5 @@
 /*
-  Enviolo components.css (v0.8)
+  Enviolo components.css (v0.8.1)
   Plain-HTML component styles for websites and CMS templates: buttons, inputs, search, status pills, cards, alerts, tables, items, dropdown menus (with enviolo-menu.js), segmented control, calendar.
   Uses semantic tokens only (tokens/tokens.css). No hard-coded colours except the inverted
   `.on-dark` variants, which sit on imagery.
@@ -63,17 +63,17 @@
 .pill:where([data-variant="error"]){background:var(--destructive-bg);color:var(--destructive-text)}
 
 /* ---------- Cards ---------- */
-.card{display:flex;flex-direction:column;gap:16px;padding:22px;background:var(--card);color:var(--card-foreground);border:1px solid var(--border);border-radius:var(--radius-xl)}
+.card{--card-padding:22px;display:flex;flex-direction:column;gap:16px;padding:var(--card-padding);background:var(--card);color:var(--card-foreground);border:1px solid var(--border);border-radius:var(--radius-xl)}
 .card-title{margin:0;font-size:var(--text-base);line-height:var(--text-base--line-height);font-weight:var(--font-weight-semibold)}
 .card-description{margin:4px 0 0;font-size:var(--text-sm);line-height:var(--text-sm--line-height);color:var(--muted-foreground)}
 /* Optional parts, in Basecoat's structure and shadcn's vocabulary (a card without them renders as before):
    <div class="card"><header><h3 class="card-title">…</h3><p class="card-description">…</p><div class="card-action">…</div></header>
    <section>…</section><footer>…</footer></div>
-   data-variant="panel" drops the border; data-size="sm" is denser. */
-.card:where([data-variant="panel"]){border-color:transparent;background:var(--muted)}
-/* Outline buttons on a Panel surface (anything with data-variant="panel") get a solid --background fill, so they read as buttons on the --muted fill. Hover keeps --accent from the button rule. */
-[data-variant="panel"] .btn:where([data-variant="outline"]){background:var(--background)}
-.card:where([data-size="sm"]){gap:12px;padding:16px}
+   data-variant="muted" drops the border; data-size="sm" is denser. */
+.card:where([data-variant="muted"]){border-color:transparent;background:var(--muted)}
+/* Outline buttons on a Muted surface (anything with data-variant="muted") get a solid --background fill, so they read as buttons on the --muted fill. Hover keeps --accent from the button rule. */
+[data-variant="muted"] .btn:where([data-variant="outline"]){background:var(--background)}
+.card:where([data-size="sm"]){--card-padding:16px;gap:12px}
 .card > header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:start}
 .card > header > *{grid-column:1}
 .card > header .card-description{margin:0}
@@ -81,6 +81,10 @@
 .card > section{margin:0}
 .card > section > :last-child{margin-bottom:0}
 .card > footer{display:flex;align-items:center;justify-content:flex-end;gap:8px}
+/* Muted section or footer: a full-width filled band, divided from the rest by a border. */
+.card > :is(section,footer)[data-variant="muted"]{margin-inline:calc(-1 * var(--card-padding));padding:var(--card-padding);border-block:1px solid var(--border);background:var(--muted)}
+.card > :is(section,footer)[data-variant="muted"]:first-child{margin-top:calc(-1 * var(--card-padding));border-top:0;border-radius:calc(var(--radius-xl) - 1px) calc(var(--radius-xl) - 1px) 0 0}
+.card > :is(section,footer)[data-variant="muted"]:last-child{margin-bottom:calc(-1 * var(--card-padding));border-bottom:0;border-radius:0 0 calc(var(--radius-xl) - 1px) calc(var(--radius-xl) - 1px)}
 
 /* ---------- Alert ---------- */
 /* Bordered card, like shadcn's: icon (optional svg), title, description, action (top right, like card-action).

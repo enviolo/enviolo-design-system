@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Enviolo Design System: tokens.css  (v0.8)
+   Enviolo Design System: tokens.css  (v0.8.1)
    Framework-agnostic: works with Enviolo CSS (components.css, web) and shadcn/ui (React).
    Load BEFORE components.css, and AFTER Tailwind base styles if used. Dark mode = `.dark` on <html>.
    Decided tokens only.
@@ -165,7 +165,7 @@
 .dark {
   --background: var(--nocturne-950);
   --foreground: var(--nocturne-50);
-  --card: var(--nocturne-900);
+  --card: var(--background);
   --muted: var(--nocturne-900);
   --muted-foreground: var(--nocturne-400);
   --border: var(--nocturne-800);

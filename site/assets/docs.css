@@ -102,7 +102,7 @@ code{overflow-wrap:anywhere}
 .map .note{grid-column:1/-1;font-size:var(--text-sm);color:var(--muted-foreground);border-top:1px solid var(--border);padding-top:12px;margin-top:4px;line-height:var(--text-sm--line-height)}
 
 .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
-.rule{border:1px solid var(--border);border-radius:var(--radius-xl);padding:16px}
+.card.rule{gap:0}
 .rule p{font-size:var(--text-sm);margin:0;color:var(--muted-foreground);line-height:var(--text-sm--line-height)}
 .rule h3{margin-bottom:6px}
 
@@ -158,7 +158,7 @@ a.ghost-card:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
 .example .code-block[data-collapsed]{max-height:calc(16px + 2.5rem);overflow:hidden;position:relative}
 .example .code-block[data-collapsed]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:28px;background:linear-gradient(to bottom,transparent,var(--muted))}
 .code-toggle{display:flex;justify-content:center;padding:4px 16px 14px;background:var(--muted)}
-.code-toggle .btn[data-variant="outline"]{background:var(--background)}
+.code-toggle .btn:where([data-variant="outline"]){background:var(--background)}
 .choose{list-style:none;counter-reset:q;margin:0;padding:0;display:grid;gap:10px;max-width:760px}
 .choose li{counter-increment:q;display:grid;grid-template-columns:36px 1fr;column-gap:12px;row-gap:2px;border:1px solid var(--border);border-radius:var(--radius-xl);padding:14px 16px}
 .choose li::before{content:counter(q);grid-row:span 2;width:28px;height:28px;border-radius:var(--radius-4xl);background:var(--muted);display:grid;place-items:center;font-weight:var(--font-weight-semibold);font-size:var(--text-sm);line-height:var(--text-sm--line-height)}
@@ -272,8 +272,8 @@ body.has-sidenav>.topnav{grid-column:1/-1}
 @media (max-width:880px){.arch-tier{grid-template-columns:1fr;gap:10px}}
 @media (max-width:600px){.arch-split{grid-template-columns:1fr}}
 .explore{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-/* The Explore cards are Panel cards, not links: a See all link in the header, buttons to specific pages below */
-.explore .card[data-variant="panel"]{padding:22px;gap:12px;grid-template-rows:auto 1fr;border-color:transparent;background:var(--muted)}
+/* The Explore cards are Muted cards, not links: a See all link in the header, buttons to specific pages below */
+.explore .card[data-variant="muted"]{padding:22px;gap:12px;grid-template-rows:auto 1fr;border-color:transparent;background:var(--muted)}
 .explore .card > header{row-gap:12px}
 .explore .card .card-title{display:flex;align-items:center;gap:10px}
 .explore .card .card-title .ic{width:20px;height:20px;flex:none}
@@ -332,7 +332,7 @@ body.has-sidenav>.topnav{grid-column:1/-1}
 .g-night{background:linear-gradient(180deg,var(--brand-800),var(--brand-900) 60%,var(--brand-950))}
 .g-volume{background:radial-gradient(120% 90% at 50% 120%,var(--brand-800),var(--brand-950) 70%);display:grid;place-items:center}
 .g-volume i{display:block;width:112px;height:112px;border-radius:50%;background:radial-gradient(circle at 34% 30%,var(--brand-50) 0,var(--brand-100) 10%,var(--brand-200) 24%,var(--brand-300) 38%,var(--brand-400) 52%,var(--brand-600) 70%,var(--brand-700) 84%,var(--brand-800) 94%,var(--brand-900) 100%);box-shadow:0 18px 40px rgba(0,0,0,.45)}
-.chart{border:1px solid var(--border);border-radius:var(--radius-xl);padding:22px;display:grid;gap:14px}
+.card.chart{display:grid;gap:14px}
 .bar-row{display:grid;grid-template-columns:120px 1fr 44px;gap:12px;align-items:center;font-size:var(--text-sm);line-height:var(--text-sm--line-height)}
 .bar-row .track{height:22px;border-radius:var(--radius-4xl);background:var(--muted)}
 .bar-row .fill{display:block;height:100%;padding:0;border:0;border-radius:var(--radius-4xl);cursor:pointer;transition:transform .12s}
@@ -407,7 +407,7 @@ body.has-sidenav>.topnav{grid-column:1/-1}
 @media (max-width:600px){.weights{grid-template-columns:1fr 1fr}}
 
 /* ---------- Layout ---------- */
-/* Panel look: --muted fill, no outline */
+/* Muted look: --muted fill, no outline */
 .bp-now,.helper-bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border:1px solid transparent;border-radius:var(--radius-xl);padding:16px 18px;background:var(--muted);margin-bottom:22px}
 .bp-now b,.helper-bar b{font-size:var(--text-lg);line-height:var(--text-lg--line-height)}
 .bp-now .w,.helper-bar .w{font:var(--font-weight-semibold) var(--text-sm)/var(--text-sm--line-height) var(--font-mono);color:var(--muted-foreground)}

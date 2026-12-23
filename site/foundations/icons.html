@@ -24,7 +24,7 @@
     <p class="lede">One icon set, Tabler outline, drawn the same way everywhere. Reference icons by their Tabler name.</p>
   </div>
 
-  <div class="helper-bar" data-variant="panel" style="margin-top:32px">
+  <div class="helper-bar" data-variant="muted" style="margin-top:32px">
     <span class="small">Source</span><b>Tabler</b><span class="icons-sample"><svg class="ic" data-icon="bike" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><svg class="ic" data-icon="settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><svg class="ic" data-icon="helmet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></span><span class="small">Outline style · MIT licence</span>
     <div class="row"><a class="btn" href="https://tabler.io/icons" target="_blank" rel="noopener"><svg class="ic" data-icon="brand-tabler" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>Tabler Icons</a><a class="btn" data-variant="outline" href="https://github.com/tabler/tabler-icons" target="_blank" rel="noopener"><svg class="ic" data-icon="brand-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>Tabler GitHub</a></div>
   </div>
@@ -92,12 +92,12 @@ EnvioloIcons.svg(&quot;share&quot;);  // markup string</code></pre>
   <section aria-labelledby="i-rules">
     <div class="section-head"><h2 id="i-rules">Rules</h2></div>
     <div class="rules">
-      <div class="rule"><h3>Tabler only</h3><p>One set, one look. Don't mix in other sets, emoji or hand-drawn icons for the same job.</p></div>
-      <div class="rule"><h3>Use Tabler's names</h3><p>Call it <code>trash</code> or <code>pencil</code>, exactly as the file in Tabler is named, so anyone can find it on tabler.io/icons.</p></div>
-      <div class="rule"><h3>Don't restyle</h3><p>No other stroke widths, fills or colours. Colour comes from the surrounding text.</p></div>
-      <div class="rule"><h3>One icon, one meaning</h3><p>Don't use <code>settings</code> and <code>sliders</code> for the same thing on different screens.</p></div>
-      <div class="rule"><h3>Label icon-only buttons</h3><p>Decorative icons get <code>aria-hidden="true"</code>; icon-only buttons get <code>aria-label</code>.</p></div>
-      <div class="rule"><h3>No arrow glyphs in button text</h3><p>Use a real icon, or nothing.</p></div>
+      <div class="card rule" data-size="sm"><h3>Tabler only</h3><p>One set, one look. Don't mix in other sets, emoji or hand-drawn icons for the same job.</p></div>
+      <div class="card rule" data-size="sm"><h3>Use Tabler's names</h3><p>Call it <code>trash</code> or <code>pencil</code>, exactly as the file in Tabler is named, so anyone can find it on tabler.io/icons.</p></div>
+      <div class="card rule" data-size="sm"><h3>Don't restyle</h3><p>No other stroke widths, fills or colours. Colour comes from the surrounding text.</p></div>
+      <div class="card rule" data-size="sm"><h3>One icon, one meaning</h3><p>Don't use <code>settings</code> and <code>sliders</code> for the same thing on different screens.</p></div>
+      <div class="card rule" data-size="sm"><h3>Label icon-only buttons</h3><p>Decorative icons get <code>aria-hidden="true"</code>; icon-only buttons get <code>aria-label</code>.</p></div>
+      <div class="card rule" data-size="sm"><h3>No arrow glyphs in button text</h3><p>Use a real icon, or nothing.</p></div>
     </div>
   </section>
 
@@ -118,7 +118,7 @@ EnvioloIcons.svg(&quot;share&quot;);  // markup string</code></pre>
 (function(){
   var grid=document.getElementById('iconGrid'), icons=window.EnvioloIcons&&window.EnvioloIcons.icons; if(!grid||!icons) return;
   var html=Object.keys(icons).sort().map(function(n){return '<button type="button" class="icon-tile" data-copy="'+n+'" title="Select to copy '+n+'"><svg class="ic" data-icon="'+n+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><code>'+n+'</code></button>';}).join('');
-  html+='<div class="icon-more" data-variant="panel"><h3>Search 5,000+ more icons</h3><a class="btn" data-variant="outline" href="https://tabler.io/icons" target="_blank" rel="noopener">Visit Tabler</a></div>';
+  html+='<div class="icon-more" data-variant="muted"><h3>Search 5,000+ more icons</h3><a class="btn" data-variant="outline" href="https://tabler.io/icons" target="_blank" rel="noopener">Visit Tabler</a></div>';
   grid.innerHTML=html; window.EnvioloIcons.render(grid);
 })();
 </script>

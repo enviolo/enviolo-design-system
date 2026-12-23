@@ -4,6 +4,17 @@ What changed in repo, newest first: spec, tokens, docs site, sandboxes. Versions
 
 Planned work in [BACKLOG.md](BACKLOG.md).
 
+## v0.8.1
+
+Released 2026-12-23.
+
+- **Fix: "See code" hover.** Docs rule outweighed button hover. `site/assets/docs.css`.
+- **Card: Panel renamed to Muted (breaking).** `data-variant="panel"` → `data-variant="muted"`, same look; matches `.item` and muted section. Update markup when copying new `components.css`. `tokens/components.css`, `design.md`, Card page, Overview, Icons page.
+- **Dark cards: no fill.** Dark `--card` now `var(--background)` (Pearl Black, was `--nocturne-900`), like light mode; 1px `--border` separates. Muted (`--muted`) is the filled surface. `--popover` stays `--nocturne-900`. Affects default cards and alerts in projects that update `tokens.css`. `tokens/tokens.css`, `design.md`, Card page.
+- **Card: muted section.** `data-variant="muted"` on `<section>` or `<footer>`: full-width filled band with border dividers. `tokens/components.css`, `design.md`, Card page.
+- **Run locally:** open `index.html` in browser; `serve.py` only for IDE browsers. `CLAUDE.md`, `README.md`.
+- **Docs site uses `.card`** for rule boxes and Colour page chart frames, replacing its own copies of the style. `site/assets/docs.css`, docs pages.
+
 ## v0.8
 
 Released 2026-12-22.
