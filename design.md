@@ -2,7 +2,7 @@
 
 Single reference for design/build Enviolo interfaces across **web, app and AI-assisted development**. Written for people and AI tools (Claude, Cursor, Claude Code). Generating UI: follow file before any default habit.
 
-- **Version:** v0.8.2, December 2026
+- **Version:** v0.8.3 (draft), December 2026
 - **Repository:** [github.com/enviolo/enviolo-design-system](https://github.com/enviolo/enviolo-design-system). Latest tokens, components, docs site, changelog; released versions = git tags.
 
 Values (token definitions, hex, ramps) live in `tokens/tokens.css`, only token file products copy (with `tokens/fonts/` folder beside it). Not repeated here. Visual examples on docs site in repository (see section 12).
@@ -337,7 +337,7 @@ Tailwind: `--breakpoint-sm: 37.5rem` (600px), `--breakpoint-md: 55rem` (880px), 
 
 ### 7.3 Navigation and menus
 
-- **Dropdown menus:** now a component (7.8). Display and nav menus on docs site keep own 272px pill-row style (docs-only).
+- **Dropdown menus:** now a component (7.8). Display and nav menus on docs site keep own 208px style (docs-only).
 - **Direction:** menus anchored bottom-right open **upward**; submenus open **to side**; narrow screens: submenus overlay parent with Back item.
 - **Keyboard:** ↑/↓ move, Home/End jump, Esc closes and returns focus, ← opens side submenu, → returns.
 - **Disclosure:** secondary info hide behind ghost button with rotating chevron (`aria-expanded`).

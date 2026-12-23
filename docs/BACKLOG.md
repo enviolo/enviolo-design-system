@@ -11,7 +11,7 @@ Work still to do on design system. Rules live in `design.md`; this file track wo
 - [ ] **Dialog policy.** Product owner of compatibility tool prefer no dialogs for help content (serial number helper now inline on tablet and phone). Decide: system recommend inline help first, Dialog only for confirmations and tasks? See `docs/research/shadcn-components-gap.md` section 4.
 - [ ] **Where app components live.** `enviolo-partner-tools` use `ot-` classes shared across tools and `cf-` classes specific to finder. Decide which become `enviolo-` system components, which stay in app.
 - [ ] **How behaviour ships.** System is plain HTML and CSS plus one web component (calendar). Dialog, Menu, Tabs, Tooltip need behaviour: small web components or documented script pattern? Decide before overlay family.
-- [x] **Style: try Rhea against Luma.** Decided stay Luma; 2026-12-23 reversed, Rhea adopted in v0.8.2.
+- [x] **Style: try Rhea against Luma.** Decided stay Luma; 2026-12-23 reversed, Rhea adopted in v0.8.3.
 - [x] **Calendar.** Promoted: `<enviolo-calendar>` now in web component set (`tokens/components.css` plus `tokens/enviolo-calendar.js`), specified in design.md 7.4, docs page at `site/components/calendar.html`. React apps still use react-day-picker.
 
 ## Next
