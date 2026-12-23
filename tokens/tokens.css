@@ -153,8 +153,10 @@
   --chart-5: var(--brand-900);
 
   --radius: 0.625rem;        /* 10px, small containers */
-  --radius-xl: calc(var(--radius) + 14px); /* 24px, cards, menus, dialogs: parallel to pill rows (36px row = 18px + 6px panel padding) */
-  --radius-4xl: 2rem;        /* 32px, a full pill at control heights: buttons, inputs, chips (Luma, standard Tailwind scale) */
+  --radius-xl: calc(var(--radius) * 1.4);  /* 14px: sidebar rows, tooltips */
+  --radius-2xl: calc(var(--radius) * 1.8); /* 18px: menu rows, items, alerts */
+  --radius-3xl: calc(var(--radius) * 2.2); /* 22px: menu panels, frames */
+  --radius-4xl: calc(var(--radius) * 2.6); /* 26px: cards, dialogs; a full pill on controls (buttons, inputs, chips) */
 
   --blur-md: 12px;           /* backdrop blur of sticky bars (Tailwind's blur-md) */
 
@@ -233,7 +235,10 @@
   --color-info-bg: var(--info-bg);                --color-info-text: var(--info-text);
   --color-destructive-border: var(--destructive-border);  --color-success-border: var(--success-border);  --color-warning-border: var(--warning-border);  --color-info-border: var(--info-border);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 14px);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
 }

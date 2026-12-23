@@ -8,6 +8,7 @@ Planned work in [BACKLOG.md](BACKLOG.md).
 
 Released 2026-12-23.
 
+- **Radius and spacing follow shadcn Luma.** New `--radius-2xl`, `--radius-3xl`; `--radius-xl` 14px, `--radius-4xl` 26px (cards). Buttons and inputs 36px (lg 40px), card padding and gap 24px, calendar cells 32px, sheet padding 24px, navigation menu panel 10px. `tokens/tokens.css`, `tokens/components.css`, `design.md`, docs.
 - **Dropdown menu: tall menu stays on screen** on short windows. `tokens/enviolo-menu.js`.
 - **Calendar: stacked range box fits one month, centred**, not left aligned in a wide box. `tokens/components.css`.
 - **Calendar: focus stays in the calendar** when a month button reaches `min` / `max`. `tokens/enviolo-calendar.js`.

@@ -84,7 +84,7 @@
         </tbody>
       </table>
     </div>
-    <p class="small">Radius is <code>calc(var(--radius-xl) - 6px)</code> (18px) at every size, so a row's corners run parallel to a menu panel around it. Luma uses <code>rounded-2xl</code>.</p>
+    <p class="small">Radius is <code>--radius-2xl</code> (18px) at every size, as in Luma.</p>
 
     <h3>React (shadcn/ui)</h3>
     <pre class="code-block"><code>import {
@@ -330,7 +330,7 @@
   &lt;div class=&quot;item-actions&quot;&gt;&lt;svg data-icon=&quot;chevron-right&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;&lt;/div&gt;
 &lt;/a&gt;</code></pre></div>
     <h3 id="dropdown">In a dropdown menu</h3>
-    <p class="small">Items with a description work as rows in a Dropdown menu panel: use <code>data-size="xs"</code> and <code>role="menuitem"</code>. One-line action rows stay pills; two-line rows keep the Item radius.</p>
+    <p class="small">Items with a description work as rows in a Dropdown menu panel: use <code>data-size="xs"</code> and <code>role="menuitem"</code>. One-line action rows stay pills; they share the menu row radius.</p>
     <div class="example"><div class="example-stage"><div style="width:100%;max-width:560px;display:grid;gap:16px;justify-items:center"><div class="dropdown-menu">
   <button type="button" id="im-trigger" class="btn" data-variant="outline" aria-haspopup="menu" aria-controls="im-menu" aria-expanded="false">Components</button>
   <div data-popover aria-hidden="true" data-side="bottom" data-align="start">
