@@ -17,29 +17,38 @@
   function href(p){return TO_DOCS+p;} /* p is relative to site/ */
   var TOPICS=[
     {key:'foundations',label:'Foundations',items:[
-      {path:'foundations/colour.html',label:'Colour',desc:'Brand ramp, gradients, brand neutrals, status'},
-      {path:'foundations/effects.html',label:'Effects',desc:'Blur and shadows'},
-      {path:'foundations/icons.html',label:'Icons',desc:'Tabler set, names, sizes, rules'},
-      {path:'foundations/layout.html',label:'Layout',desc:'Grid, breakpoints, spacing, radius'},
-      {path:'foundations/typography.html',label:'Typography',desc:'Families, roles, scale, weights, rules'}]},
+      {path:'foundations/colour.html', status:'ready',label:'Colour',desc:'Brand ramp, gradients, brand neutrals, status'},
+      {path:'foundations/effects.html', status:'draft',label:'Effects',desc:'Blur and shadows'},
+      {path:'foundations/icons.html', status:'ready',label:'Icons',desc:'Tabler set, names, sizes, rules'},
+      {path:'foundations/layout.html', status:'draft',label:'Layout',desc:'Grid, breakpoints, spacing, radius'},
+      {path:'foundations/typography.html', status:'draft',label:'Typography',desc:'Families, roles, scale, weights, rules'}]},
     {key:'components',label:'Components',items:[
-      {path:'components/alert.html',label:'Alert',desc:'A callout for an error, warning, confirmation or information'},
-      {path:'components/buttons.html',label:'Buttons',desc:'Variants, sizes, states and usage'},
-      {path:'components/calendar.html',label:'Calendar',desc:'Single date, range, and month and year selector'},
-      {path:'components/card.html',label:'Card',desc:'A bordered card or borderless panel with header, content and footer'},
-      {path:'components/dropdown-menu.html',label:'Dropdown menu',desc:'A menu of actions or options opened from a button'},
-      {path:'components/item.html',label:'Item',desc:'A row with media, title, description and actions'},
-      {path:'components/table.html',label:'Table',desc:'Rows of data with thin dividers, optional footer and caption'}]},
+      {path:'components/alert.html', status:'ready',label:'Alert',desc:'A callout for an error, warning, confirmation or information'},
+      {path:'components/buttons.html', status:'ready',label:'Buttons',desc:'Variants, sizes, states and usage'},
+      {path:'components/calendar.html', status:'ready',label:'Calendar',desc:'Single date, range, and month and year selector'},
+      {path:'components/card.html', status:'ready',label:'Card',desc:'A bordered or muted card with header, content and footer'},
+      {path:'components/dropdown-menu.html', status:'ready',label:'Dropdown menu',desc:'A menu of actions or options opened from a button'},
+      {path:'components/item.html', status:'draft',label:'Item',desc:'A row with media, title, description and actions'},
+      {path:'components/navigation-menu.html', status:'draft',label:'Navigation menu',desc:'A top bar of page links, with panels of links and descriptions'},
+      {path:'components/sheet.html', status:'draft',label:'Sheet',desc:'A panel that slides in from the edge of the screen'},
+      {path:'components/sidebar.html', status:'draft',label:'Sidebar',desc:'Navigation beside the page, collapsible to icons'},
+      {path:'components/table.html', status:'ready',label:'Table',desc:'Rows of data with thin dividers, optional footer and caption'},
+      {path:'components/tooltip.html', status:'draft',label:'Tooltip',desc:'A short label on hover or keyboard focus'}]},
     {key:'patterns',label:'Patterns',items:[
-      {path:'patterns/buttons.html',label:'Buttons',desc:'Choosing a variant, in-context examples, rules of thumb'},
-      {path:'patterns/hero.html',label:'Hero',desc:'Sunrise backdrop for the page that introduces the product'}]}
+      {path:'patterns/buttons.html', status:'draft',label:'Buttons',desc:'Choosing a variant, in-context examples, rules of thumb'},
+      {path:'patterns/hero.html', status:'draft',label:'Hero',desc:'Sunrise backdrop for the page that introduces the product'}]}
   ];
   function pageKey(i){return i.path.replace(/\.html$/,'');}
   var CHEV='<svg class="ic nav-chev" data-icon="chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>';
+  /* Page status (status in TOPICS): pill beside the page title. */
+  TOPICS.forEach(function(t){t.items.forEach(function(i){
+    var h1=document.querySelector('h1');
+    if(h1&&pageKey(i)===PAGE)h1.insertAdjacentHTML('beforeend',' <span class="pill page-status" data-variant="'+(i.status==='ready'?'success':'warning')+'">'+(i.status==='ready'?'Ready':'Draft')+'</span>');
+  });});
   var navLinks=TOPICS.map(function(t){
-    return '<a class="btn nav-trigger" data-variant="ghost" data-size="sm" href="'+href(t.key+'/index.html')+'" data-nav="'+t.key+'" data-menu="'+t.key+'" aria-expanded="false" aria-controls="navdd-'+t.key+'">'+t.label+CHEV+'</a>';}).join('');
+    return '<a class="btn navigation-menu-trigger" data-variant="ghost" data-size="sm" href="'+href(t.key+'/index.html')+'" data-nav="'+t.key+'" aria-expanded="false" aria-controls="navdd-'+t.key+'">'+t.label+CHEV+'</a>';}).join('');
   var navPanels=TOPICS.map(function(t){
-    return '<div class="navdd" id="navdd-'+t.key+'" hidden>'+t.items.map(function(i){return '<a href="'+href(i.path)+'" data-sub="'+pageKey(i)+'"><b>'+i.label+'</b>'+(t.key==='components'?'':'<span>'+i.desc+'</span>')+'</a>';}).join('')+'</div>';}).join('');
+    return '<div class="navigation-menu-content" id="navdd-'+t.key+'" hidden>'+t.items.map(function(i){return '<a class="navigation-menu-link" href="'+href(i.path)+'" data-sub="'+pageKey(i)+'"><span class="navigation-menu-title">'+i.label+'</span>'+(t.key==='components'?'':'<span class="navigation-menu-description">'+i.desc+'</span>')+'</a>';}).join('')+'</div>';}).join('');
   var BRAND=`<a class="brandmark" href="{{HOME}}" aria-label="Enviolo Design System, overview"><svg viewBox="0 0 496.06 112.06" fill="currentColor" aria-hidden="true"><path d="M276.93,32.01c-4.39,0-7.98,3.56-7.98,8.02v64.02c0,4.4,3.6,8.02,7.98,8.02s7.98-3.61,7.98-8.02V40.03c-.06-4.46-3.6-8.02-7.98-8.02Z"/><path d="M336.71,32.01c-21.99,0-39.87,17.9-39.87,40.03s17.82,40.03,39.87,40.03,39.87-17.9,39.87-40.03-17.88-40.03-39.87-40.03ZM336.65,96.09c-13.21,0-23.95-10.78-23.95-24.05s10.68-24.05,23.95-24.05,23.95,10.78,23.95,24.05-10.74,24.05-23.95,24.05Z"/><path d="M456.2,32.01c-21.99,0-39.87,17.9-39.87,40.03s17.82,40.03,39.87,40.03,39.87-17.9,39.87-40.03-17.82-40.03-39.87-40.03ZM456.2,96.09c-13.21,0-23.95-10.78-23.95-24.05s10.68-24.05,23.95-24.05,23.95,10.78,23.95,24.05-10.74,24.05-23.95,24.05Z"/><path d="M396.42,0c-4.39,0-7.98,3.56-7.98,8.02v96.03c0,4.4,3.54,8.02,7.98,8.02s7.98-3.61,7.98-8.02V8.02c0-4.4-3.54-8.02-7.98-8.02Z"/><path d="M131.47,32.01c-21.99,0-39.87,17.9-39.87,40.03v32.01c0,4.4,3.6,8.02,7.98,8.02s7.98-3.61,7.98-8.02v-32.01h0c0-13.27,10.68-23.99,23.9-23.99s23.9,10.73,23.95,23.99h0v32.01c0,4.4,3.6,8.02,7.98,8.02s7.98-3.61,7.98-8.02v-32.01c-.11-22.13-17.94-40.03-39.92-40.03Z"/><path d="M252.59,32.86c-3.94-1.98-8.72-.4-10.68,3.56l-24.74,49.68-24.74-49.68c-1.97-3.95-6.75-5.53-10.68-3.56s-5.57,6.77-3.6,10.73l31.88,64.02h0c1.29,2.6,3.99,4.4,7.14,4.4s5.79-1.81,7.14-4.46h0l31.88-64.02c1.91-3.9.34-8.69-3.6-10.67Z"/><path d="M71.52,81.18c-3.77-2.26-8.6-1.02-10.91,2.71-4.1,7.28-11.86,12.19-20.81,12.19-13.21,0-23.95-10.78-23.95-24.05s10.68-24.05,23.95-24.05c8.72,0,16.31,4.69,20.52,11.69l-20.47,12.36h39.87c0-22.07-17.82-40.03-39.87-40.03-22.04,0-39.87,17.9-39.87,40.03s17.82,40.03,39.87,40.03c14.73,0,27.61-8.02,34.53-19.98,2.14-3.84.9-8.69-2.87-10.9Z"/></svg><span>Design System</span></a>`.replace('{{HOME}}',homeHref());
   var INFO_PANEL='<div class="info-panel" id="infoPanel" role="dialog" aria-label="About this site" hidden>'
     +'<h3>About this site</h3>'
@@ -87,7 +96,7 @@
     +'<div data-popover aria-hidden="true" data-side="bottom" data-align="start"><div role="menu" id="versionMenu" aria-labelledby="versionTrigger">'
     +VERSIONS.map(function(v,i){return '<a role="menuitem" href="'+REPO+'/releases/tag/'+v[0]+'" target="_blank" rel="noopener"><span>'+v[0]+(i?'':' · latest')+'</span><span class="version-date">'+v[1]+'</span></a>';}).join('')
     +'<hr role="separator"><a role="menuitem" href="'+REPO+'/blob/main/docs/CHANGELOG.md" target="_blank" rel="noopener">Full changelog</a></div></div></div>';
-  document.body.insertAdjacentHTML('afterbegin','<header class="topnav"><div class="topnav-inner"><div class="brand-group">'+BRAND+VERSION_MENU+'</div><nav class="mainnav" aria-label="Main">'+navLinks+'</nav>'+MENU_TOGGLE+'</div>'+mobileMenu+navPanels+'</header>');
+  document.body.insertAdjacentHTML('afterbegin','<header class="topnav"><div class="topnav-inner"><div class="brand-group">'+BRAND+VERSION_MENU+'</div><nav class="mainnav navigation-menu" aria-label="Main">'+navLinks+'</nav>'+MENU_TOGGLE+'</div>'+mobileMenu+navPanels+'</header>');
   /* The menu's behaviour script: most pages don't include it, so load it here (a plain script tag, works from file://). */
   if(window.EnvioloMenu) window.EnvioloMenu.init(document);
   else { var menuScript=document.createElement('script'); menuScript.src=TO_ROOT+'tokens/enviolo-menu.js'; document.head.appendChild(menuScript); }
@@ -101,12 +110,12 @@
   var topicList=document.querySelector('[data-topic-grid]');
   if(topicList){
     var listTopic=TOPICS.filter(function(t){return t.key===topicList.dataset.topicGrid;})[0];
-    topicList.innerHTML=listTopic.items.map(function(i){return '<li><a class="ghost-card" href="'+href(i.path)+'"><b>'+i.label+'</b><span>'+i.desc+'</span></a></li>';}).join('');
+    topicList.innerHTML=listTopic.items.map(function(i){return '<li><a class="item" href="'+href(i.path)+'"><div class="item-content"><div class="item-title">'+i.label+'</div><div class="item-description">'+i.desc+'</div></div></a></li>';}).join('');
   }
   if(IN_DOCS&&topic){
     document.body.classList.add('has-sidenav');
-    var sidenavHTML='<nav class="sidenav" aria-label="'+topic.label+' pages"><p class="sidenav-label">'+topic.label+'</p><ul class="sidenav-list">'+topic.items.map(function(i){
-      return '<li><a href="'+href(i.path)+'" data-sub="'+pageKey(i)+'"'+(pageKey(i)===PAGE?' aria-current="page"':'')+'>'+i.label+'</a></li>';
+    var sidenavHTML='<nav class="sidenav sidebar" aria-label="'+topic.label+' pages"><p class="sidenav-label">'+topic.label+'</p><ul class="sidenav-list sidebar-menu">'+topic.items.map(function(i){
+      return '<li><a class="sidebar-menu-button" href="'+href(i.path)+'" data-sub="'+pageKey(i)+'"'+(pageKey(i)===PAGE?' aria-current="page"':'')+'>'+i.label+'</a></li>';
     }).join('')+'</ul>'+'</nav>';
     document.querySelector('.topnav').insertAdjacentHTML('afterend',sidenavHTML);
   }
@@ -166,7 +175,7 @@
   setTopnavH(); window.addEventListener('resize',setTopnavH);
   (function(){
     document.querySelectorAll('.mainnav [data-nav]').forEach(function(a){ if(a.dataset.nav===top) a.setAttribute('aria-current','page'); });
-    document.querySelectorAll('.navdd a').forEach(function(a){ if(a.dataset.sub===PAGE) a.setAttribute('aria-current','page'); });
+    document.querySelectorAll('.navigation-menu-link').forEach(function(a){ if(a.dataset.sub===PAGE) a.setAttribute('aria-current','page'); });
     document.querySelectorAll('.mobile-menu a').forEach(function(a){ if(a.dataset.sub===PAGE) a.setAttribute('aria-current','page'); });
   })();
   D.renderIcons(); /* the nav chevrons were just added */
@@ -322,43 +331,6 @@
   var ovBtn=document.getElementById('overlayToggle'), ov=document.getElementById('gridOverlay');
   if(ovBtn) ovBtn.addEventListener('click',function(){var on=ovBtn.getAttribute('aria-pressed')!=='true';ovBtn.setAttribute('aria-pressed',String(on));ov.hidden=!on;ovBtn.textContent=on?'Hide grid overlay':'Show grid overlay';});
 
-  /* ---------- Top nav dropdowns ---------- */
-  var topnav=document.querySelector('.topnav'), navTriggers=[].slice.call(document.querySelectorAll('.nav-trigger')), openDD=null, ddTimer;
-  function ddPanel(t){return document.getElementById('navdd-'+t.dataset.menu);}
-  function placeDD(t,p){
-    var tr=t.getBoundingClientRect(), nr=topnav.getBoundingClientRect();
-    p.style.top=(tr.bottom-nr.top+6)+'px';
-    var w=Math.min(280,window.innerWidth-16), left=Math.min(tr.left,window.innerWidth-w-8);
-    p.style.left=Math.max(8,left)-nr.left+'px';
-  }
-  function showDD(t,focus){
-    clearTimeout(ddTimer);
-    if(openDD&&openDD!==t) hideDD(false);
-    var p=ddPanel(t); placeDD(t,p); p.hidden=false; t.setAttribute('aria-expanded','true'); openDD=t;
-    if(focus){var f=p.querySelector('a'); if(f) f.focus();}
-  }
-  function hideDD(focusBack){
-    if(!openDD) return; var t=openDD; ddPanel(t).hidden=true; t.setAttribute('aria-expanded','false'); openDD=null;
-    if(focusBack) t.focus();
-  }
-  var canHover=window.matchMedia('(hover:hover) and (pointer:fine)');
-  navTriggers.forEach(function(t){
-    var p=ddPanel(t);
-    t.addEventListener('click',function(){ hideDD(false); });
-    t.addEventListener('keydown',function(e){ if(e.key==='ArrowDown'){e.preventDefault();showDD(t,true);} else if(e.key==='Escape'){hideDD(true);} });
-    [t,p].forEach(function(el){
-      el.addEventListener('mouseenter',function(){ if(canHover.matches) showDD(t,false); });
-      el.addEventListener('mouseleave',function(){ if(canHover.matches){clearTimeout(ddTimer);ddTimer=setTimeout(function(){if(openDD===t)hideDD(false);},160);} });
-    });
-    p.addEventListener('keydown',function(e){
-      var links=[].slice.call(p.querySelectorAll('a')), i=links.indexOf(document.activeElement);
-      if(e.key==='ArrowDown'){e.preventDefault();links[(i+1)%links.length].focus();}
-      else if(e.key==='ArrowUp'){e.preventDefault();links[(i-1+links.length)%links.length].focus();}
-      else if(e.key==='Escape'){e.preventDefault();hideDD(true);}
-      else if(e.key==='Tab'){hideDD(false);}
-    });
-    p.addEventListener('click',function(e){ if(e.target.closest('a')) hideDD(false); });
-  });
-  document.addEventListener('click',function(e){ if(openDD&&!e.target.closest('.nav-trigger')&&!e.target.closest('.navdd')) hideDD(false); });
-  window.addEventListener('resize',function(){ if(openDD) placeDD(openDD,ddPanel(openDD)); });
+  /* ---------- Top nav: the Navigation menu component ---------- */
+  var navScript=document.createElement('script'); navScript.src=TO_ROOT+'tokens/enviolo-navigation-menu.js'; document.head.appendChild(navScript);
 })();

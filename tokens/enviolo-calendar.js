@@ -202,7 +202,9 @@
     _render(keepFocus) {
       var months = [];
       for (var i = 0; i < this._months; i++) months.push(this._monthHtml(addMonths(this._view, i), i));
-      this.innerHTML = '<div class="ec-live" aria-live="polite"></div><div class="ec-months">' + months.join("") + "</div>";
+      // The announcer is built once and kept: screen readers only read changes inside a live region that already exists.
+      if (!this.querySelector(".ec-months")) this.innerHTML = '<div class="ec-live" aria-live="polite"></div><div class="ec-months"></div>';
+      this.querySelector(".ec-months").innerHTML = months.join("");
       if (keepFocus) {
         var btn = this.querySelector('.ec-day[data-date="' + toIso(this._focus) + '"]');
         if (btn) btn.focus();
@@ -416,6 +418,10 @@
         : this._fmt(first, { month: "long", year: "numeric" }) + " and " + this._fmt(last, { month: "long", year: "numeric" }));
       var nav = this.querySelector('[data-nav="' + direction + '"]');
       if (nav && !nav.disabled) nav.focus(); // keep the keyboard on the button just used
+      else { // it reached min or max and is disabled: hand focus to the day that holds the tab stop
+        var day = this.querySelector('.ec-day[tabindex="0"]');
+        if (day) day.focus();
+      }
     }
 
     _onSelectChange(e) {

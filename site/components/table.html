@@ -426,7 +426,7 @@
 &lt;/div&gt;</code></pre></div>
 
     <h3 id="actions">Actions</h3>
-    <p class="small">A table with an actions column. Each row has a ghost icon button that opens a Dropdown menu (see Dropdown menu). The menu is fixed-positioned, so the scrolling table container does not clip it.</p>
+    <p class="small">A table with an actions column. Wrap a row's buttons in <code>.row-actions</code>: up to three quick actions, then a "More actions" Dropdown menu (see Dropdown menu) that lists every action, quick ones included, with icons; a divider sets Delete apart. With a mouse, quick actions show on row hover or keyboard focus; on touch screens they always show. The menu is fixed-positioned, so the scrolling table container does not clip it.</p>
     <div class="example"><div class="example-stage"><div style="width:100%"><div class="table-container">
   <table class="table">
     <thead>
@@ -441,16 +441,24 @@
         <th scope="row">Nuvinci N380 hub</th>
         <td data-align="end">&euro;189.00</td>
         <td data-align="end">
+          <div class="row-actions">
+          <button type="button" class="btn" data-variant="ghost" data-size="icon-sm" aria-label="Edit" title="Edit"><svg data-icon="pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></button>
+          <button type="button" class="btn" data-variant="ghost" data-size="icon-sm" aria-label="Duplicate" title="Duplicate"><svg data-icon="copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></button>
+          <button type="button" class="btn" data-variant="ghost" data-size="icon-sm" aria-label="Delete" title="Delete"><svg data-icon="trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></button>
           <div class="dropdown-menu">
-            <button type="button" id="a0-trigger" class="btn" data-variant="ghost" data-size="icon-sm" aria-label="Open menu" aria-haspopup="menu" aria-controls="a0-menu" aria-expanded="false"><svg data-icon="dots" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></button>
+            <button type="button" id="a0-trigger" class="btn" data-variant="ghost" data-size="icon-sm" aria-label="More actions" aria-haspopup="menu" aria-controls="a0-menu" aria-expanded="false"><svg data-icon="dots" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></button>
             <div data-popover aria-hidden="true" data-side="bottom" data-align="end">
               <div role="menu" id="a0-menu" aria-labelledby="a0-trigger">
-                <div role="menuitem">Edit</div>
-                <div role="menuitem">Duplicate</div>
+                <div role="menuitem"><svg data-icon="pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>Edit</div>
+                <div role="menuitem"><svg data-icon="copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>Duplicate</div>
+                <div role="menuitem"><svg data-icon="eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>View details</div>
+                <div role="menuitem"><svg data-icon="share-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>Share</div>
+                <div role="menuitem"><svg data-icon="download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>Download</div>
                 <hr role="separator">
-                <div role="menuitem" data-variant="destructive">Delete</div>
+                <div role="menuitem" data-variant="destructive"><svg data-icon="trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>Delete</div>
               </div>
             </div>
+          </div>
           </div>
         </td>
       </tr>
@@ -458,16 +466,24 @@
         <th scope="row">Shifter, left</th>
         <td data-align="end">&euro;42.50</td>
         <td data-align="end">
+          <div class="row-actions">
+          <button type="button" class="btn" data-variant="ghost" data-size="icon-sm" aria-label="Edit" title="Edit"><svg data-icon="pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></button>
+          <button type="button" class="btn" data-variant="ghost" data-size="icon-sm" aria-label="Duplicate" title="Duplicate"><svg data-icon="copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></button>
+          <button type="button" class="btn" data-variant="ghost" data-size="icon-sm" aria-label="Delete" title="Delete"><svg data-icon="trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></button>
           <div class="dropdown-menu">
-            <button type="button" id="a1-trigger" class="btn" data-variant="ghost" data-size="icon-sm" aria-label="Open menu" aria-haspopup="menu" aria-controls="a1-menu" aria-expanded="false"><svg data-icon="dots" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></button>
+            <button type="button" id="a1-trigger" class="btn" data-variant="ghost" data-size="icon-sm" aria-label="More actions" aria-haspopup="menu" aria-controls="a1-menu" aria-expanded="false"><svg data-icon="dots" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></button>
             <div data-popover aria-hidden="true" data-side="bottom" data-align="end">
               <div role="menu" id="a1-menu" aria-labelledby="a1-trigger">
-                <div role="menuitem">Edit</div>
-                <div role="menuitem">Duplicate</div>
+                <div role="menuitem"><svg data-icon="pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>Edit</div>
+                <div role="menuitem"><svg data-icon="copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>Duplicate</div>
+                <div role="menuitem"><svg data-icon="eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>View details</div>
+                <div role="menuitem"><svg data-icon="share-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>Share</div>
+                <div role="menuitem"><svg data-icon="download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>Download</div>
                 <hr role="separator">
-                <div role="menuitem" data-variant="destructive">Delete</div>
+                <div role="menuitem" data-variant="destructive"><svg data-icon="trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>Delete</div>
               </div>
             </div>
+          </div>
           </div>
         </td>
       </tr>
@@ -475,16 +491,24 @@
         <th scope="row">Cable set</th>
         <td data-align="end">&euro;14.90</td>
         <td data-align="end">
+          <div class="row-actions">
+          <button type="button" class="btn" data-variant="ghost" data-size="icon-sm" aria-label="Edit" title="Edit"><svg data-icon="pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></button>
+          <button type="button" class="btn" data-variant="ghost" data-size="icon-sm" aria-label="Duplicate" title="Duplicate"><svg data-icon="copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></button>
+          <button type="button" class="btn" data-variant="ghost" data-size="icon-sm" aria-label="Delete" title="Delete"><svg data-icon="trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></button>
           <div class="dropdown-menu">
-            <button type="button" id="a2-trigger" class="btn" data-variant="ghost" data-size="icon-sm" aria-label="Open menu" aria-haspopup="menu" aria-controls="a2-menu" aria-expanded="false"><svg data-icon="dots" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></button>
+            <button type="button" id="a2-trigger" class="btn" data-variant="ghost" data-size="icon-sm" aria-label="More actions" aria-haspopup="menu" aria-controls="a2-menu" aria-expanded="false"><svg data-icon="dots" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></button>
             <div data-popover aria-hidden="true" data-side="bottom" data-align="end">
               <div role="menu" id="a2-menu" aria-labelledby="a2-trigger">
-                <div role="menuitem">Edit</div>
-                <div role="menuitem">Duplicate</div>
+                <div role="menuitem"><svg data-icon="pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>Edit</div>
+                <div role="menuitem"><svg data-icon="copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>Duplicate</div>
+                <div role="menuitem"><svg data-icon="eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>View details</div>
+                <div role="menuitem"><svg data-icon="share-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>Share</div>
+                <div role="menuitem"><svg data-icon="download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>Download</div>
                 <hr role="separator">
-                <div role="menuitem" data-variant="destructive">Delete</div>
+                <div role="menuitem" data-variant="destructive"><svg data-icon="trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>Delete</div>
               </div>
             </div>
+          </div>
           </div>
         </td>
       </tr>
@@ -504,16 +528,24 @@
         &lt;th scope=&quot;row&quot;&gt;Nuvinci N380 hub&lt;/th&gt;
         &lt;td data-align=&quot;end&quot;&gt;&amp;euro;189.00&lt;/td&gt;
         &lt;td data-align=&quot;end&quot;&gt;
+          &lt;div class=&quot;row-actions&quot;&gt;
+          &lt;button type=&quot;button&quot; class=&quot;btn&quot; data-variant=&quot;ghost&quot; data-size=&quot;icon-sm&quot; aria-label=&quot;Edit&quot; title=&quot;Edit&quot;&gt;&lt;svg data-icon=&quot;pencil&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;&lt;/button&gt;
+          &lt;button type=&quot;button&quot; class=&quot;btn&quot; data-variant=&quot;ghost&quot; data-size=&quot;icon-sm&quot; aria-label=&quot;Duplicate&quot; title=&quot;Duplicate&quot;&gt;&lt;svg data-icon=&quot;copy&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;&lt;/button&gt;
+          &lt;button type=&quot;button&quot; class=&quot;btn&quot; data-variant=&quot;ghost&quot; data-size=&quot;icon-sm&quot; aria-label=&quot;Delete&quot; title=&quot;Delete&quot;&gt;&lt;svg data-icon=&quot;trash&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;&lt;/button&gt;
           &lt;div class=&quot;dropdown-menu&quot;&gt;
-            &lt;button type=&quot;button&quot; id=&quot;a0-trigger&quot; class=&quot;btn&quot; data-variant=&quot;ghost&quot; data-size=&quot;icon-sm&quot; aria-label=&quot;Open menu&quot; aria-haspopup=&quot;menu&quot; aria-controls=&quot;a0-menu&quot; aria-expanded=&quot;false&quot;&gt;&lt;svg data-icon=&quot;more&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;&lt;/button&gt;
+            &lt;button type=&quot;button&quot; id=&quot;a0-trigger&quot; class=&quot;btn&quot; data-variant=&quot;ghost&quot; data-size=&quot;icon-sm&quot; aria-label=&quot;More actions&quot; aria-haspopup=&quot;menu&quot; aria-controls=&quot;a0-menu&quot; aria-expanded=&quot;false&quot;&gt;&lt;svg data-icon=&quot;dots&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;&lt;/button&gt;
             &lt;div data-popover aria-hidden=&quot;true&quot; data-side=&quot;bottom&quot; data-align=&quot;end&quot;&gt;
               &lt;div role=&quot;menu&quot; id=&quot;a0-menu&quot; aria-labelledby=&quot;a0-trigger&quot;&gt;
-                &lt;div role=&quot;menuitem&quot;&gt;Edit&lt;/div&gt;
-                &lt;div role=&quot;menuitem&quot;&gt;Duplicate&lt;/div&gt;
+                &lt;div role=&quot;menuitem&quot;&gt;&lt;svg data-icon=&quot;pencil&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;Edit&lt;/div&gt;
+                &lt;div role=&quot;menuitem&quot;&gt;&lt;svg data-icon=&quot;copy&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;Duplicate&lt;/div&gt;
+                &lt;div role=&quot;menuitem&quot;&gt;&lt;svg data-icon=&quot;eye&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;View details&lt;/div&gt;
+                &lt;div role=&quot;menuitem&quot;&gt;&lt;svg data-icon=&quot;share-2&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;Share&lt;/div&gt;
+                &lt;div role=&quot;menuitem&quot;&gt;&lt;svg data-icon=&quot;download&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;Download&lt;/div&gt;
                 &lt;hr role=&quot;separator&quot;&gt;
-                &lt;div role=&quot;menuitem&quot; data-variant=&quot;destructive&quot;&gt;Delete&lt;/div&gt;
+                &lt;div role=&quot;menuitem&quot; data-variant=&quot;destructive&quot;&gt;&lt;svg data-icon=&quot;trash&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;Delete&lt;/div&gt;
               &lt;/div&gt;
             &lt;/div&gt;
+          &lt;/div&gt;
           &lt;/div&gt;
         &lt;/td&gt;
       &lt;/tr&gt;
@@ -521,16 +553,24 @@
         &lt;th scope=&quot;row&quot;&gt;Shifter, left&lt;/th&gt;
         &lt;td data-align=&quot;end&quot;&gt;&amp;euro;42.50&lt;/td&gt;
         &lt;td data-align=&quot;end&quot;&gt;
+          &lt;div class=&quot;row-actions&quot;&gt;
+          &lt;button type=&quot;button&quot; class=&quot;btn&quot; data-variant=&quot;ghost&quot; data-size=&quot;icon-sm&quot; aria-label=&quot;Edit&quot; title=&quot;Edit&quot;&gt;&lt;svg data-icon=&quot;pencil&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;&lt;/button&gt;
+          &lt;button type=&quot;button&quot; class=&quot;btn&quot; data-variant=&quot;ghost&quot; data-size=&quot;icon-sm&quot; aria-label=&quot;Duplicate&quot; title=&quot;Duplicate&quot;&gt;&lt;svg data-icon=&quot;copy&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;&lt;/button&gt;
+          &lt;button type=&quot;button&quot; class=&quot;btn&quot; data-variant=&quot;ghost&quot; data-size=&quot;icon-sm&quot; aria-label=&quot;Delete&quot; title=&quot;Delete&quot;&gt;&lt;svg data-icon=&quot;trash&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;&lt;/button&gt;
           &lt;div class=&quot;dropdown-menu&quot;&gt;
-            &lt;button type=&quot;button&quot; id=&quot;a1-trigger&quot; class=&quot;btn&quot; data-variant=&quot;ghost&quot; data-size=&quot;icon-sm&quot; aria-label=&quot;Open menu&quot; aria-haspopup=&quot;menu&quot; aria-controls=&quot;a1-menu&quot; aria-expanded=&quot;false&quot;&gt;&lt;svg data-icon=&quot;more&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;&lt;/button&gt;
+            &lt;button type=&quot;button&quot; id=&quot;a1-trigger&quot; class=&quot;btn&quot; data-variant=&quot;ghost&quot; data-size=&quot;icon-sm&quot; aria-label=&quot;More actions&quot; aria-haspopup=&quot;menu&quot; aria-controls=&quot;a1-menu&quot; aria-expanded=&quot;false&quot;&gt;&lt;svg data-icon=&quot;dots&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;&lt;/button&gt;
             &lt;div data-popover aria-hidden=&quot;true&quot; data-side=&quot;bottom&quot; data-align=&quot;end&quot;&gt;
               &lt;div role=&quot;menu&quot; id=&quot;a1-menu&quot; aria-labelledby=&quot;a1-trigger&quot;&gt;
-                &lt;div role=&quot;menuitem&quot;&gt;Edit&lt;/div&gt;
-                &lt;div role=&quot;menuitem&quot;&gt;Duplicate&lt;/div&gt;
+                &lt;div role=&quot;menuitem&quot;&gt;&lt;svg data-icon=&quot;pencil&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;Edit&lt;/div&gt;
+                &lt;div role=&quot;menuitem&quot;&gt;&lt;svg data-icon=&quot;copy&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;Duplicate&lt;/div&gt;
+                &lt;div role=&quot;menuitem&quot;&gt;&lt;svg data-icon=&quot;eye&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;View details&lt;/div&gt;
+                &lt;div role=&quot;menuitem&quot;&gt;&lt;svg data-icon=&quot;share-2&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;Share&lt;/div&gt;
+                &lt;div role=&quot;menuitem&quot;&gt;&lt;svg data-icon=&quot;download&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;Download&lt;/div&gt;
                 &lt;hr role=&quot;separator&quot;&gt;
-                &lt;div role=&quot;menuitem&quot; data-variant=&quot;destructive&quot;&gt;Delete&lt;/div&gt;
+                &lt;div role=&quot;menuitem&quot; data-variant=&quot;destructive&quot;&gt;&lt;svg data-icon=&quot;trash&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;Delete&lt;/div&gt;
               &lt;/div&gt;
             &lt;/div&gt;
+          &lt;/div&gt;
           &lt;/div&gt;
         &lt;/td&gt;
       &lt;/tr&gt;
@@ -538,16 +578,24 @@
         &lt;th scope=&quot;row&quot;&gt;Cable set&lt;/th&gt;
         &lt;td data-align=&quot;end&quot;&gt;&amp;euro;14.90&lt;/td&gt;
         &lt;td data-align=&quot;end&quot;&gt;
+          &lt;div class=&quot;row-actions&quot;&gt;
+          &lt;button type=&quot;button&quot; class=&quot;btn&quot; data-variant=&quot;ghost&quot; data-size=&quot;icon-sm&quot; aria-label=&quot;Edit&quot; title=&quot;Edit&quot;&gt;&lt;svg data-icon=&quot;pencil&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;&lt;/button&gt;
+          &lt;button type=&quot;button&quot; class=&quot;btn&quot; data-variant=&quot;ghost&quot; data-size=&quot;icon-sm&quot; aria-label=&quot;Duplicate&quot; title=&quot;Duplicate&quot;&gt;&lt;svg data-icon=&quot;copy&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;&lt;/button&gt;
+          &lt;button type=&quot;button&quot; class=&quot;btn&quot; data-variant=&quot;ghost&quot; data-size=&quot;icon-sm&quot; aria-label=&quot;Delete&quot; title=&quot;Delete&quot;&gt;&lt;svg data-icon=&quot;trash&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;&lt;/button&gt;
           &lt;div class=&quot;dropdown-menu&quot;&gt;
-            &lt;button type=&quot;button&quot; id=&quot;a2-trigger&quot; class=&quot;btn&quot; data-variant=&quot;ghost&quot; data-size=&quot;icon-sm&quot; aria-label=&quot;Open menu&quot; aria-haspopup=&quot;menu&quot; aria-controls=&quot;a2-menu&quot; aria-expanded=&quot;false&quot;&gt;&lt;svg data-icon=&quot;more&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;&lt;/button&gt;
+            &lt;button type=&quot;button&quot; id=&quot;a2-trigger&quot; class=&quot;btn&quot; data-variant=&quot;ghost&quot; data-size=&quot;icon-sm&quot; aria-label=&quot;More actions&quot; aria-haspopup=&quot;menu&quot; aria-controls=&quot;a2-menu&quot; aria-expanded=&quot;false&quot;&gt;&lt;svg data-icon=&quot;dots&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;&lt;/button&gt;
             &lt;div data-popover aria-hidden=&quot;true&quot; data-side=&quot;bottom&quot; data-align=&quot;end&quot;&gt;
               &lt;div role=&quot;menu&quot; id=&quot;a2-menu&quot; aria-labelledby=&quot;a2-trigger&quot;&gt;
-                &lt;div role=&quot;menuitem&quot;&gt;Edit&lt;/div&gt;
-                &lt;div role=&quot;menuitem&quot;&gt;Duplicate&lt;/div&gt;
+                &lt;div role=&quot;menuitem&quot;&gt;&lt;svg data-icon=&quot;pencil&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;Edit&lt;/div&gt;
+                &lt;div role=&quot;menuitem&quot;&gt;&lt;svg data-icon=&quot;copy&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;Duplicate&lt;/div&gt;
+                &lt;div role=&quot;menuitem&quot;&gt;&lt;svg data-icon=&quot;eye&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;View details&lt;/div&gt;
+                &lt;div role=&quot;menuitem&quot;&gt;&lt;svg data-icon=&quot;share-2&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;Share&lt;/div&gt;
+                &lt;div role=&quot;menuitem&quot;&gt;&lt;svg data-icon=&quot;download&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;Download&lt;/div&gt;
                 &lt;hr role=&quot;separator&quot;&gt;
-                &lt;div role=&quot;menuitem&quot; data-variant=&quot;destructive&quot;&gt;Delete&lt;/div&gt;
+                &lt;div role=&quot;menuitem&quot; data-variant=&quot;destructive&quot;&gt;&lt;svg data-icon=&quot;trash&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;Delete&lt;/div&gt;
               &lt;/div&gt;
             &lt;/div&gt;
+          &lt;/div&gt;
           &lt;/div&gt;
         &lt;/td&gt;
       &lt;/tr&gt;

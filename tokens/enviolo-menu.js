@@ -21,7 +21,7 @@
     if(side==='top'&&top<m&&r.bottom+gap+h<window.innerHeight-m) top=r.bottom+gap; /* flip below */
     var left=align==='end'?r.right-w:align==='center'?r.left+(r.width-w)/2:r.left;
     left=Math.max(m,Math.min(left,window.innerWidth-w-m));
-    pop.style.top=Math.max(m,top)+'px'; pop.style.left=left+'px';
+    pop.style.top=Math.max(m,Math.min(top,window.innerHeight-h-m))+'px'; /* stay on screen, over the trigger if needed */ pop.style.left=left+'px';
   }
   function show(root,focus){
     if(open&&open!==root) hide(open,false);
@@ -40,7 +40,7 @@
       root._trigger=t; root._popover=p;
       var menu=p.querySelector('[role="menu"]'); if(menu&&!menu.hasAttribute('tabindex')) menu.setAttribute('tabindex','-1');
       [].slice.call(p.querySelectorAll(ITEMS)).forEach(function(i){i.setAttribute('tabindex','-1');});
-      t.addEventListener('click',function(){ if(open===root) hide(root,false); else show(root); });
+      t.addEventListener('click',function(e){ if(open===root) hide(root,false); else show(root,e.detail===0?'first':undefined); }); /* detail 0 = Enter or Space, not a pointer */
       t.addEventListener('keydown',function(e){
         if(e.key==='ArrowDown'){e.preventDefault(); show(root,'first');}
         else if(e.key==='ArrowUp'){e.preventDefault(); show(root,'last');}

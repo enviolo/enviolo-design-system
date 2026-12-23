@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<title>Navigation menu · Enviolo Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/docs-base.css">
+<link rel="stylesheet" href="../../tokens/components.css">
+<link rel="stylesheet" href="../assets/display.css">
+<link rel="stylesheet" href="../assets/docs.css">
+<script src="../assets/theme-init.js"></script>
+</head>
+<body data-page="components/navigation-menu">
+<main class="wrap" id="main">
+<div class="view" data-view="components/navigation-menu">
+
+  <div class="view-head">
+    <h1>Navigation menu</h1>
+    <p class="lede">A collection of links for moving around a website: a top bar whose entries open panels of links.</p>
+  </div>
+
+  <div class="example"><div class="example-stage" style="min-height:260px;align-items:flex-start"><nav class="navigation-menu" aria-label="Example">
+  <button type="button" class="btn navigation-menu-trigger" data-variant="ghost" data-size="sm" aria-controls="nm-products" aria-expanded="false">Products<svg data-icon="chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></button>
+  <button type="button" class="btn navigation-menu-trigger" data-variant="ghost" data-size="sm" aria-controls="nm-support" aria-expanded="false">Support<svg data-icon="chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></button>
+  <a class="btn" data-variant="ghost" data-size="sm" href="#">Dealers</a>
+</nav>
+<div class="navigation-menu-content" id="nm-products" hidden>
+    <a class="navigation-menu-link" href="#">
+      <span class="navigation-menu-title">Hubs</span>
+      <span class="navigation-menu-description">Stepless shifting hubs for city and cargo bikes</span>
+    </a>
+    <a class="navigation-menu-link" href="#">
+      <span class="navigation-menu-title">Controllers</span>
+      <span class="navigation-menu-description">Manual and automatic shifting</span>
+    </a>
+</div>
+<div class="navigation-menu-content" id="nm-support" hidden>
+    <a class="navigation-menu-link" href="#">
+      <span class="navigation-menu-title">Manuals</span>
+      <span class="navigation-menu-description">Installation and service documents</span>
+    </a>
+    <a class="navigation-menu-link" href="#">
+      <span class="navigation-menu-title">Compatibility</span>
+      <span class="navigation-menu-description">Check which parts fit your bike</span>
+    </a>
+</div></div><pre class="code-block"><code>&lt;nav class=&quot;navigation-menu&quot; aria-label=&quot;Example&quot;&gt;
+  &lt;button type=&quot;button&quot; class=&quot;btn navigation-menu-trigger&quot; data-variant=&quot;ghost&quot; data-size=&quot;sm&quot; aria-controls=&quot;nm-products&quot; aria-expanded=&quot;false&quot;&gt;Products&lt;svg data-icon=&quot;chevron-down&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;btn navigation-menu-trigger&quot; data-variant=&quot;ghost&quot; data-size=&quot;sm&quot; aria-controls=&quot;nm-support&quot; aria-expanded=&quot;false&quot;&gt;Support&lt;svg data-icon=&quot;chevron-down&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;&lt;/button&gt;
+  &lt;a class=&quot;btn&quot; data-variant=&quot;ghost&quot; data-size=&quot;sm&quot; href=&quot;#&quot;&gt;Dealers&lt;/a&gt;
+&lt;/nav&gt;
+&lt;div class=&quot;navigation-menu-content&quot; id=&quot;nm-products&quot; hidden&gt;
+    &lt;a class=&quot;navigation-menu-link&quot; href=&quot;#&quot;&gt;
+      &lt;span class=&quot;navigation-menu-title&quot;&gt;Hubs&lt;/span&gt;
+      &lt;span class=&quot;navigation-menu-description&quot;&gt;Stepless shifting hubs for city and cargo bikes&lt;/span&gt;
+    &lt;/a&gt;
+    &lt;a class=&quot;navigation-menu-link&quot; href=&quot;#&quot;&gt;
+      &lt;span class=&quot;navigation-menu-title&quot;&gt;Controllers&lt;/span&gt;
+      &lt;span class=&quot;navigation-menu-description&quot;&gt;Manual and automatic shifting&lt;/span&gt;
+    &lt;/a&gt;
+&lt;/div&gt;
+&lt;div class=&quot;navigation-menu-content&quot; id=&quot;nm-support&quot; hidden&gt;
+    &lt;a class=&quot;navigation-menu-link&quot; href=&quot;#&quot;&gt;
+      &lt;span class=&quot;navigation-menu-title&quot;&gt;Manuals&lt;/span&gt;
+      &lt;span class=&quot;navigation-menu-description&quot;&gt;Installation and service documents&lt;/span&gt;
+    &lt;/a&gt;
+    &lt;a class=&quot;navigation-menu-link&quot; href=&quot;#&quot;&gt;
+      &lt;span class=&quot;navigation-menu-title&quot;&gt;Compatibility&lt;/span&gt;
+      &lt;span class=&quot;navigation-menu-description&quot;&gt;Check which parts fit your bike&lt;/span&gt;
+    &lt;/a&gt;
+&lt;/div&gt;</code></pre></div>
+
+  <section aria-labelledby="usage">
+    <div class="section-head"><h2 id="usage">Usage</h2><p class="small">Plain HTML uses <code>.navigation-menu</code> plus one small script. React uses shadcn/ui's <code>NavigationMenu</code>. For actions on a thing (edit, delete) use Dropdown menu instead.</p></div>
+
+    <h3>Include CSS and script</h3>
+    <pre class="code-block"><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;tokens/tokens.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;tokens/components.css&quot;&gt;
+&lt;script src=&quot;tokens/enviolo-navigation-menu.js&quot;&gt;&lt;/script&gt;</code></pre>
+
+    <h3>HTML structure</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Element</th><th>Enviolo CSS</th><th>shadcn/ui</th></tr></thead>
+        <tbody>
+          <tr><td>Bar</td><td><code>class="navigation-menu"</code> on <code>nav</code></td><td><code>NavigationMenu</code>, <code>NavigationMenuList</code></td></tr>
+          <tr><td>Trigger</td><td>ghost <code>.btn</code> with <code>navigation-menu-trigger</code>, <code>aria-controls</code>, <code>aria-expanded</code></td><td><code>NavigationMenuTrigger</code></td></tr>
+          <tr><td>Panel</td><td><code>class="navigation-menu-content"</code>, <code>hidden</code></td><td><code>NavigationMenuContent</code></td></tr>
+          <tr><td>Link</td><td><code>class="navigation-menu-link"</code>; <code>aria-current="page"</code> marks the current page</td><td><code>NavigationMenuLink</code></td></tr>
+          <tr><td>Title and description</td><td><code>navigation-menu-title</code>, <code>navigation-menu-description</code></td><td>your own markup</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Keyboard and accessibility</h3>
+    <ul class="impl-list">
+      <li>With a mouse, hover opens a panel. A button trigger also opens on click or tap; a link trigger follows its link.</li>
+      <li>ArrowDown on a trigger opens and focuses the first link. ArrowUp and ArrowDown move, Home and End jump, Esc closes and returns focus, Tab closes.</li>
+      <li>These are links, not menu items: don't add <code>role="menu"</code>.</li>
+    </ul>
+
+    <h3>Not covered yet</h3>
+    <p class="small">shadcn also has an animated shared viewport and a small-screen layout. On small screens, swap the bar for your own menu button.</p>
+  </section>
+
+</div>
+</main>
+<script src="../../tokens/icons.js"></script>
+<script src="../assets/display.js"></script>
+<script src="../assets/docs.js"></script>
+</body>
+</html>

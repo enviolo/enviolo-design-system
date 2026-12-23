@@ -39,7 +39,7 @@
   &lt;button type=&quot;button&quot; id=&quot;hero-trigger&quot; class=&quot;btn&quot; data-variant=&quot;outline&quot; aria-haspopup=&quot;menu&quot; aria-controls=&quot;hero-menu&quot; aria-expanded=&quot;false&quot;&gt;Open menu&lt;/button&gt;
   &lt;div data-popover aria-hidden=&quot;true&quot; data-side=&quot;bottom&quot; data-align=&quot;start&quot;&gt;
     &lt;div role=&quot;menu&quot; id=&quot;hero-menu&quot; aria-labelledby=&quot;hero-trigger&quot;&gt;
-      &lt;div role=&quot;menuitem&quot;&gt;&lt;svg data-icon=&quot;edit&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;Edit&lt;/div&gt;
+      &lt;div role=&quot;menuitem&quot;&gt;&lt;svg data-icon=&quot;pencil&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;Edit&lt;/div&gt;
       &lt;div role=&quot;menuitem&quot;&gt;&lt;svg data-icon=&quot;copy&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;Duplicate&lt;/div&gt;
       &lt;hr role=&quot;separator&quot;&gt;
       &lt;div role=&quot;menuitem&quot; data-variant=&quot;destructive&quot;&gt;&lt;svg data-icon=&quot;trash&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;Delete&lt;/div&gt;
@@ -89,7 +89,7 @@
 
     <h3>Look</h3>
     <ul class="impl-list">
-      <li>Panel: minimum 12rem wide, 6px padding, <code>--popover</code> surface, 1px <code>--border</code>, menu shadow, <code>--radius-xl</code> (14px). shadcn Luma draws a 5% ring and a 24px radius; we keep our own radius tiers (Foundations › Layout › Radius).</li>
+      <li>Panel: minimum 12rem wide, 6px padding, <code>--popover</code> surface, 1px <code>--border</code>, menu shadow, <code>--radius-xl</code> (24px, as shadcn Luma), parallel to the pill rows inside.</li>
       <li>Items: pill rows (<code>--radius-4xl</code>), 12px by 8px padding, 10px between icon and label, medium weight. Focus and hover use the solid <code>--accent</code>. Destructive items use <code>--destructive-text</code> and <code>--destructive-bg</code> (shadcn mixes <code>destructive/10</code>).</li>
       <li>Group labels are <code>text-xs</code> muted. The separator is a 1px <code>--border</code> line.</li>
       <li>The popover is fixed-positioned and flips above when there isn't room below, so a scrolling table container can't clip it.</li>
@@ -216,7 +216,7 @@
   &lt;button type=&quot;button&quot; id=&quot;d-trigger&quot; class=&quot;btn&quot; data-variant=&quot;outline&quot; aria-haspopup=&quot;menu&quot; aria-controls=&quot;d-menu&quot; aria-expanded=&quot;false&quot;&gt;Open&lt;/button&gt;
   &lt;div data-popover aria-hidden=&quot;true&quot; data-side=&quot;bottom&quot; data-align=&quot;start&quot;&gt;
     &lt;div role=&quot;menu&quot; id=&quot;d-menu&quot; aria-labelledby=&quot;d-trigger&quot;&gt;
-      &lt;div role=&quot;menuitem&quot;&gt;&lt;svg data-icon=&quot;edit&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;Edit&lt;/div&gt;
+      &lt;div role=&quot;menuitem&quot;&gt;&lt;svg data-icon=&quot;pencil&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;Edit&lt;/div&gt;
       &lt;div role=&quot;menuitem&quot;&gt;&lt;svg data-icon=&quot;copy&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;Duplicate&lt;/div&gt;
       &lt;hr role=&quot;separator&quot;&gt;
       &lt;div role=&quot;menuitem&quot; data-variant=&quot;destructive&quot;&gt;&lt;svg data-icon=&quot;trash&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;Delete&lt;/div&gt;
@@ -239,7 +239,7 @@
   &lt;button type=&quot;button&quot; id=&quot;a-trigger&quot; class=&quot;btn&quot; data-variant=&quot;outline&quot; aria-haspopup=&quot;menu&quot; aria-controls=&quot;a-menu&quot; aria-expanded=&quot;false&quot;&gt;Open above, aligned end&lt;/button&gt;
   &lt;div data-popover aria-hidden=&quot;true&quot; data-side=&quot;top&quot; data-align=&quot;end&quot;&gt;
     &lt;div role=&quot;menu&quot; id=&quot;a-menu&quot; aria-labelledby=&quot;a-trigger&quot;&gt;
-      &lt;div role=&quot;menuitem&quot;&gt;&lt;svg data-icon=&quot;edit&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;Edit&lt;/div&gt;
+      &lt;div role=&quot;menuitem&quot;&gt;&lt;svg data-icon=&quot;pencil&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;Edit&lt;/div&gt;
       &lt;div role=&quot;menuitem&quot;&gt;&lt;svg data-icon=&quot;copy&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;Duplicate&lt;/div&gt;
       &lt;hr role=&quot;separator&quot;&gt;
       &lt;div role=&quot;menuitem&quot; data-variant=&quot;destructive&quot;&gt;&lt;svg data-icon=&quot;trash&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;Delete&lt;/div&gt;

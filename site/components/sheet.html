@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<title>Sheet · Enviolo Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/docs-base.css">
+<link rel="stylesheet" href="../../tokens/components.css">
+<link rel="stylesheet" href="../assets/display.css">
+<link rel="stylesheet" href="../assets/docs.css">
+<script src="../assets/theme-init.js"></script>
+</head>
+<body data-page="components/sheet">
+<main class="wrap" id="main">
+<div class="view" data-view="components/sheet">
+
+  <div class="view-head">
+    <h1>Sheet</h1>
+    <p class="lede">A panel that slides in from the edge of the screen, over the page.</p>
+  </div>
+
+  <div class="example"><div class="example-stage"><button type="button" class="btn" data-variant="outline" data-sheet-open="demo-sheet">Open sheet</button>
+<dialog class="sheet" id="demo-sheet" aria-labelledby="demo-sheet-title">
+  <header><h3 class="card-title" id="demo-sheet-title">Bike details</h3><button type="button" class="btn" data-variant="ghost" data-size="icon-sm" data-sheet-close aria-label="Close"><svg data-icon="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></button></header>
+  <section><p>Hub firmware 2.4 is ready to install.</p></section>
+  <footer><button type="button" class="btn" data-variant="outline" data-sheet-close>Later</button><button type="button" class="btn">Install</button></footer>
+</dialog></div><pre class="code-block"><code>&lt;button type=&quot;button&quot; class=&quot;btn&quot; data-variant=&quot;outline&quot; data-sheet-open=&quot;demo-sheet&quot;&gt;Open sheet&lt;/button&gt;
+&lt;dialog class=&quot;sheet&quot; id=&quot;demo-sheet&quot; aria-labelledby=&quot;demo-sheet-title&quot;&gt;
+  &lt;header&gt;&lt;h3 class=&quot;card-title&quot; id=&quot;demo-sheet-title&quot;&gt;Bike details&lt;/h3&gt;&lt;button type=&quot;button&quot; class=&quot;btn&quot; data-variant=&quot;ghost&quot; data-size=&quot;icon-sm&quot; data-sheet-close aria-label=&quot;Close&quot;&gt;&lt;svg data-icon=&quot;x&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/header&gt;
+  &lt;section&gt;&lt;p&gt;Hub firmware 2.4 is ready to install.&lt;/p&gt;&lt;/section&gt;
+  &lt;footer&gt;&lt;button type=&quot;button&quot; class=&quot;btn&quot; data-variant=&quot;outline&quot; data-sheet-close&gt;Later&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;btn&quot;&gt;Install&lt;/button&gt;&lt;/footer&gt;
+&lt;/dialog&gt;</code></pre></div>
+
+  <section aria-labelledby="usage">
+    <div class="section-head"><h2 id="usage">Usage</h2><p class="small">Plain HTML uses a native <code>dialog.sheet</code>. React uses shadcn/ui's <code>Sheet</code>. Use it for details or navigation that shouldn't take over the page.</p></div>
+
+    <h3>Include CSS and script</h3>
+    <pre class="code-block"><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;tokens/tokens.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;tokens/components.css&quot;&gt;
+&lt;script src=&quot;tokens/enviolo-sheet.js&quot;&gt;&lt;/script&gt;</code></pre>
+
+    <h3>HTML structure</h3>
+    <div class="table-wrap"><table><thead><tr><th>Element</th><th>Enviolo CSS</th><th>shadcn/ui</th></tr></thead><tbody><tr><td>Panel</td><td><code>dialog.sheet</code>, <code>data-side="right | left"</code></td><td><code>SheetContent</code></td></tr><tr><td>Parts</td><td><code>header</code>, <code>section</code>, <code>footer</code></td><td><code>SheetHeader</code>, <code>SheetFooter</code></td></tr><tr><td>Open</td><td><code>data-sheet-open="id"</code></td><td><code>SheetTrigger</code></td></tr><tr><td>Close</td><td><code>data-sheet-close</code></td><td><code>SheetClose</code></td></tr></tbody></table></div>
+
+    <h3>Keyboard and accessibility</h3>
+    <ul class="impl-list"><li>Focus stays inside while open; Esc or a click on the backdrop closes; focus returns to the opener.</li><li>Name it with <code>aria-labelledby</code> or <code>aria-label</code>.</li></ul>
+
+    <h3>Not covered yet</h3>
+    <p class="small">Top and bottom sides, closing animation.</p>
+  </section>
+
+</div>
+</main>
+<script src="../../tokens/icons.js"></script>
+<script src="../../tokens/enviolo-sheet.js"></script>
+<script src="../assets/display.js"></script>
+<script src="../assets/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<title>Tooltip · Enviolo Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/docs-base.css">
+<link rel="stylesheet" href="../../tokens/components.css">
+<link rel="stylesheet" href="../assets/display.css">
+<link rel="stylesheet" href="../assets/docs.css">
+<script src="../assets/theme-init.js"></script>
+</head>
+<body data-page="components/tooltip">
+<main class="wrap" id="main">
+<div class="view" data-view="components/tooltip">
+
+  <div class="view-head">
+    <h1>Tooltip</h1>
+    <p class="lede">A short label that appears on hover or keyboard focus.</p>
+  </div>
+
+  <div class="example"><div class="example-stage"><button type="button" class="btn" data-variant="outline" data-size="icon" aria-label="Edit" data-tooltip="Edit"><svg data-icon="pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></button>
+<button type="button" class="btn" data-variant="outline" data-size="icon" aria-label="Duplicate" data-tooltip="Duplicate" data-side="bottom"><svg data-icon="copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></button>
+<button type="button" class="btn" data-variant="outline" data-size="icon" aria-label="Delete" data-tooltip="Delete" data-side="right"><svg data-icon="trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></button></div><pre class="code-block"><code>&lt;button type=&quot;button&quot; class=&quot;btn&quot; data-variant=&quot;outline&quot; data-size=&quot;icon&quot; aria-label=&quot;Edit&quot; data-tooltip=&quot;Edit&quot;&gt;&lt;svg data-icon=&quot;pencil&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;btn&quot; data-variant=&quot;outline&quot; data-size=&quot;icon&quot; aria-label=&quot;Duplicate&quot; data-tooltip=&quot;Duplicate&quot; data-side=&quot;bottom&quot;&gt;&lt;svg data-icon=&quot;copy&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;btn&quot; data-variant=&quot;outline&quot; data-size=&quot;icon&quot; aria-label=&quot;Delete&quot; data-tooltip=&quot;Delete&quot; data-side=&quot;right&quot;&gt;&lt;svg data-icon=&quot;trash&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;&lt;/button&gt;</code></pre></div>
+
+  <section aria-labelledby="usage">
+    <div class="section-head"><h2 id="usage">Usage</h2><p class="small">Add <code>data-tooltip="Text"</code> to a control. React uses shadcn/ui's <code>Tooltip</code>. Only for names and short hints: nothing essential, nothing to click.</p></div>
+
+    <h3>Include CSS and script</h3>
+    <pre class="code-block"><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;tokens/tokens.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;tokens/components.css&quot;&gt;
+&lt;script src=&quot;tokens/enviolo-tooltip.js&quot;&gt;&lt;/script&gt;</code></pre>
+
+    <h3>HTML structure</h3>
+    <div class="table-wrap"><table><thead><tr><th>Element</th><th>Enviolo CSS</th><th>shadcn/ui</th></tr></thead><tbody><tr><td>Control</td><td><code>data-tooltip</code>, <code>data-side</code></td><td><code>TooltipTrigger</code></td></tr><tr><td>Label</td><td><code>.tooltip</code> (created by the script)</td><td><code>TooltipContent</code></td></tr></tbody></table></div>
+
+    <h3>Keyboard and accessibility</h3>
+    <ul class="impl-list"><li>Shows on hover and keyboard focus; Esc hides.</li><li>Not available on touch screens, so the control still needs its own name, for example <code>aria-label</code>.</li></ul>
+
+    <h3>Not covered yet</h3>
+    <p class="small">Arrow, delay, rich content.</p>
+  </section>
+
+</div>
+</main>
+<script src="../../tokens/icons.js"></script>
+<script src="../../tokens/enviolo-tooltip.js"></script>
+<script src="../assets/display.js"></script>
+<script src="../assets/docs.js"></script>
+</body>
+</html>

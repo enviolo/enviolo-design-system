@@ -6,8 +6,24 @@ Planned work in [BACKLOG.md](BACKLOG.md).
 
 ## v0.8.2
 
-Released 2026-12-23.
+Draft, not released.
 
+- **Dropdown menu: tall menu stays on screen** on short windows. `tokens/enviolo-menu.js`.
+- **Calendar: stacked range box fits one month, centred**, not left aligned in a wide box. `tokens/components.css`.
+- **Calendar: focus stays in the calendar** when a month button reaches `min` / `max`. `tokens/enviolo-calendar.js`.
+- **Calendar: screen reader announcer kept across renders.** Not yet checked with a real screen reader. `tokens/enviolo-calendar.js`.
+- **Dropdown menu snippets use `pencil`** (`edit` is no icon name). `site/components/dropdown-menu.html`.
+- **Card description on Components index** says muted card, not borderless panel. `site/assets/docs.js`.
+- **Container radius 14px to 24px** (`--radius-xl`, same name): cards, menus, dialogs, alerts, frames curve parallel to pill rows and buttons. `tokens/tokens.css`, `design.md` 5, Layout and Dropdown pages.
+- **Table: row quick actions.** `.row-actions`: three icon buttons on row hover; "More actions" menu lists every action with icons. Snippet icon name fixed (`dots`). `tokens/components.css`, `design.md` 7.7, Table page.
+- **Two-line rows 18px** (`--radius-xl` minus 6px): Item, Item in menus, top nav rows, with 2px gap. `tokens/components.css`, `design.md` 5 and 7.9, docs CSS.
+- **Docs index grids use `.item`** (`.ghost-card` removed). `site/assets/docs.js`, `site/assets/docs.css`.
+- **New component: Navigation menu** (shadcn name), draft. `.navigation-menu`, `tokens/enviolo-navigation-menu.js`, `design.md` 7.10, docs page; docs top bar uses it, `.navdd` removed.
+- **New components: Sidebar, Sheet, Tooltip**, all draft. `tokens/components.css`, `tokens/enviolo-sidebar.js`, `-sheet.js`, `-tooltip.js`, `design.md` 7.11-7.13, docs pages; docs side list uses `.sidebar-menu-button` (rows now pills).
+- **Docs top nav: focus ring no longer clipped.** `site/assets/docs.css`.
+- **Dropdown menu: Enter and Space focus the first item**, as design.md 7.8 says. `tokens/enviolo-menu.js`.
+- **Page status on docs site.** Ready / Draft pill beside each page title, set by `status` in `TOPICS`. `site/assets/docs.js`, `site/assets/docs.css`, `CLAUDE.md`.
+- **Colour page gradient cards and Icons source bar and "more icons" tile use the muted card.** `site/foundations/colour.html`, `site/foundations/icons.html`, `site/assets/docs.css`.
 - **Card page: "Sections".** Example shows a default section divided by an inset `<hr>`, and a muted footer with the action. `tokens/components.css`, `design.md`, Card page.
 - **Dark menus and popovers: no fill.** Dark `--popover` now `var(--background)` (was `--nocturne-900`), like cards and light mode; 1px `--border` and shadow separate. `tokens/tokens.css`, `design.md`.
 - **Shadow tokens.** `--shadow-sm` / `--shadow-md` / `--shadow-lg`, one scale by height, Tailwind's own values. Menus and dialogs get a softer shadow than before. `tokens/tokens.css`, `tokens/components.css`, docs CSS, `design.md` 5.

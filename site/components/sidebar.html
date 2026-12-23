@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<title>Sidebar · Enviolo Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/docs-base.css">
+<link rel="stylesheet" href="../../tokens/components.css">
+<link rel="stylesheet" href="../assets/display.css">
+<link rel="stylesheet" href="../assets/docs.css">
+<script src="../assets/theme-init.js"></script>
+</head>
+<body data-page="components/sidebar">
+<main class="wrap" id="main">
+<div class="view" data-view="components/sidebar">
+
+  <div class="view-head">
+    <h1>Sidebar</h1>
+    <p class="lede">A column of navigation beside the page, which can collapse to icons.</p>
+  </div>
+
+  <div class="example"><div class="example-stage" style="padding:0"><div style="display:flex;width:100%;height:360px">
+<aside class="sidebar" id="demo-sidebar" data-state="expanded">
+  <div class="sidebar-header">
+    <button type="button" class="btn" data-variant="ghost" data-size="icon-sm" data-sidebar-trigger aria-controls="demo-sidebar" aria-expanded="true" aria-label="Toggle sidebar" data-tooltip="Toggle sidebar" data-side="right"><svg data-icon="menu-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></button>
+    <span><b>Partner tools</b></span>
+  </div>
+  <nav class="sidebar-content" aria-label="Main">
+    <div>
+      <div class="sidebar-group-label">Workshop</div>
+      <ul class="sidebar-menu">
+      <li><a class="sidebar-menu-button" href="#" aria-current="page" data-tooltip="Overview" data-side="right"><svg data-icon="dashboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><span>Overview</span></a></li>
+      <li><a class="sidebar-menu-button" href="#" data-tooltip="Bikes" data-side="right"><svg data-icon="bike" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><span>Bikes</span></a></li>
+      <li><a class="sidebar-menu-button" href="#" data-tooltip="Customers" data-side="right"><svg data-icon="users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><span>Customers</span></a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="sidebar-group-label">Account</div>
+      <ul class="sidebar-menu">
+      <li><a class="sidebar-menu-button" href="#" data-tooltip="Settings" data-side="right"><svg data-icon="settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><span>Settings</span></a></li>
+      <li><a class="sidebar-menu-button" href="#" data-tooltip="Help" data-side="right"><svg data-icon="help-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><span>Help</span></a></li>
+      </ul>
+    </div>
+  </nav>
+</aside>
+<div style="flex:1;padding:16px;min-width:0"><p class="small">Page content. Use the button in the sidebar to collapse it to icons.</p></div>
+</div></div><pre class="code-block"><code>&lt;div style=&quot;display:flex;width:100%;height:360px&quot;&gt;
+&lt;aside class=&quot;sidebar&quot; id=&quot;demo-sidebar&quot; data-state=&quot;expanded&quot;&gt;
+  &lt;div class=&quot;sidebar-header&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn&quot; data-variant=&quot;ghost&quot; data-size=&quot;icon-sm&quot; data-sidebar-trigger aria-controls=&quot;demo-sidebar&quot; aria-expanded=&quot;true&quot; aria-label=&quot;Toggle sidebar&quot; data-tooltip=&quot;Toggle sidebar&quot; data-side=&quot;right&quot;&gt;&lt;svg data-icon=&quot;menu-2&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;&lt;/button&gt;
+    &lt;span&gt;&lt;b&gt;Partner tools&lt;/b&gt;&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;nav class=&quot;sidebar-content&quot; aria-label=&quot;Main&quot;&gt;
+    &lt;div&gt;
+      &lt;div class=&quot;sidebar-group-label&quot;&gt;Workshop&lt;/div&gt;
+      &lt;ul class=&quot;sidebar-menu&quot;&gt;
+      &lt;li&gt;&lt;a class=&quot;sidebar-menu-button&quot; href=&quot;#&quot; aria-current=&quot;page&quot; data-tooltip=&quot;Overview&quot; data-side=&quot;right&quot;&gt;&lt;svg data-icon=&quot;dashboard&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;&lt;span&gt;Overview&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a class=&quot;sidebar-menu-button&quot; href=&quot;#&quot; data-tooltip=&quot;Bikes&quot; data-side=&quot;right&quot;&gt;&lt;svg data-icon=&quot;bike&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;&lt;span&gt;Bikes&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a class=&quot;sidebar-menu-button&quot; href=&quot;#&quot; data-tooltip=&quot;Customers&quot; data-side=&quot;right&quot;&gt;&lt;svg data-icon=&quot;users&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;&lt;span&gt;Customers&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+    &lt;div&gt;
+      &lt;div class=&quot;sidebar-group-label&quot;&gt;Account&lt;/div&gt;
+      &lt;ul class=&quot;sidebar-menu&quot;&gt;
+      &lt;li&gt;&lt;a class=&quot;sidebar-menu-button&quot; href=&quot;#&quot; data-tooltip=&quot;Settings&quot; data-side=&quot;right&quot;&gt;&lt;svg data-icon=&quot;settings&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;&lt;span&gt;Settings&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a class=&quot;sidebar-menu-button&quot; href=&quot;#&quot; data-tooltip=&quot;Help&quot; data-side=&quot;right&quot;&gt;&lt;svg data-icon=&quot;help-circle&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;&lt;span&gt;Help&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/nav&gt;
+&lt;/aside&gt;
+&lt;div style=&quot;flex:1;padding:16px;min-width:0&quot;&gt;&lt;p class=&quot;small&quot;&gt;Page content. Use the button in the sidebar to collapse it to icons.&lt;/p&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+
+  <section aria-labelledby="usage">
+    <div class="section-head"><h2 id="usage">Usage</h2><p class="small">Plain HTML uses <code>.sidebar</code>. React uses shadcn/ui's <code>Sidebar</code>. It needs <a href="tooltip.html">Tooltip</a> for names when collapsed and <a href="sheet.html">Sheet</a> on small screens.</p></div>
+
+    <h3>Include CSS and script</h3>
+    <pre class="code-block"><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;tokens/tokens.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;tokens/components.css&quot;&gt;
+&lt;script src=&quot;tokens/enviolo-sidebar.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;tokens/enviolo-tooltip.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;tokens/enviolo-sheet.js&quot;&gt;&lt;/script&gt;</code></pre>
+
+    <h3>HTML structure</h3>
+    <div class="table-wrap"><table><thead><tr><th>Element</th><th>Enviolo CSS</th><th>shadcn/ui</th></tr></thead><tbody><tr><td>Column</td><td><code>class="sidebar"</code>, <code>data-state="expanded | collapsed"</code></td><td><code>Sidebar</code></td></tr><tr><td>Parts</td><td><code>sidebar-header</code>, <code>sidebar-content</code>, <code>sidebar-footer</code></td><td><code>SidebarHeader</code>, <code>SidebarContent</code>, <code>SidebarFooter</code></td></tr><tr><td>Group</td><td><code>sidebar-group-label</code>, <code>ul.sidebar-menu</code></td><td><code>SidebarGroupLabel</code>, <code>SidebarMenu</code></td></tr><tr><td>Row</td><td><code>sidebar-menu-button</code> on <code>a</code> or <code>button</code>; text in a <code>span</code></td><td><code>SidebarMenuButton</code></td></tr><tr><td>Toggle</td><td><code>data-sidebar-trigger</code>, <code>aria-controls</code></td><td><code>SidebarTrigger</code></td></tr></tbody></table></div>
+
+    <h3>Keyboard and accessibility</h3>
+    <ul class="impl-list"><li>Rows are ordinary links: Tab moves through them.</li><li>Current page: <code>aria-current="page"</code>.</li><li>Collapsed, the text stays readable to screen readers, and each row needs <code>data-tooltip</code>.</li></ul>
+
+    <h3>Not covered yet</h3>
+    <p class="small">Submenus, collapsible groups, badges, search field, floating and inset variants, remembering the collapsed state, keyboard shortcut.</p>
+  </section>
+
+  <section aria-labelledby="examples">
+    <div class="section-head"><h2 id="examples">Examples</h2></div>
+    <h3 id="small-screens">Small screens</h3>
+    <p class="small">Hide the column and put the same content in a Sheet from the left.</p>
+    <div class="example"><div class="example-stage"><button type="button" class="btn" data-variant="outline" data-sheet-open="demo-nav"><svg data-icon="menu-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>Open navigation</button>
+<dialog class="sheet" id="demo-nav" data-side="left" aria-label="Navigation">
+  <header><b>Partner tools</b><button type="button" class="btn" data-variant="ghost" data-size="icon-sm" data-sheet-close aria-label="Close"><svg data-icon="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></button></header>
+  <aside class="sidebar">
+  <nav class="sidebar-content" aria-label="Main">
+    <div>
+      <div class="sidebar-group-label">Workshop</div>
+      <ul class="sidebar-menu">
+      <li><a class="sidebar-menu-button" href="#" aria-current="page" data-tooltip="Overview" data-side="right"><svg data-icon="dashboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><span>Overview</span></a></li>
+      <li><a class="sidebar-menu-button" href="#" data-tooltip="Bikes" data-side="right"><svg data-icon="bike" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><span>Bikes</span></a></li>
+      <li><a class="sidebar-menu-button" href="#" data-tooltip="Customers" data-side="right"><svg data-icon="users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><span>Customers</span></a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="sidebar-group-label">Account</div>
+      <ul class="sidebar-menu">
+      <li><a class="sidebar-menu-button" href="#" data-tooltip="Settings" data-side="right"><svg data-icon="settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><span>Settings</span></a></li>
+      <li><a class="sidebar-menu-button" href="#" data-tooltip="Help" data-side="right"><svg data-icon="help-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><span>Help</span></a></li>
+      </ul>
+    </div>
+  </nav>
+  </aside>
+</dialog></div><pre class="code-block"><code>&lt;button type=&quot;button&quot; class=&quot;btn&quot; data-variant=&quot;outline&quot; data-sheet-open=&quot;demo-nav&quot;&gt;&lt;svg data-icon=&quot;menu-2&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;Open navigation&lt;/button&gt;
+&lt;dialog class=&quot;sheet&quot; id=&quot;demo-nav&quot; data-side=&quot;left&quot; aria-label=&quot;Navigation&quot;&gt;
+  &lt;header&gt;&lt;b&gt;Partner tools&lt;/b&gt;&lt;button type=&quot;button&quot; class=&quot;btn&quot; data-variant=&quot;ghost&quot; data-size=&quot;icon-sm&quot; data-sheet-close aria-label=&quot;Close&quot;&gt;&lt;svg data-icon=&quot;x&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/header&gt;
+  &lt;aside class=&quot;sidebar&quot;&gt;
+  &lt;nav class=&quot;sidebar-content&quot; aria-label=&quot;Main&quot;&gt;
+    &lt;div&gt;
+      &lt;div class=&quot;sidebar-group-label&quot;&gt;Workshop&lt;/div&gt;
+      &lt;ul class=&quot;sidebar-menu&quot;&gt;
+      &lt;li&gt;&lt;a class=&quot;sidebar-menu-button&quot; href=&quot;#&quot; aria-current=&quot;page&quot; data-tooltip=&quot;Overview&quot; data-side=&quot;right&quot;&gt;&lt;svg data-icon=&quot;dashboard&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;&lt;span&gt;Overview&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a class=&quot;sidebar-menu-button&quot; href=&quot;#&quot; data-tooltip=&quot;Bikes&quot; data-side=&quot;right&quot;&gt;&lt;svg data-icon=&quot;bike&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;&lt;span&gt;Bikes&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a class=&quot;sidebar-menu-button&quot; href=&quot;#&quot; data-tooltip=&quot;Customers&quot; data-side=&quot;right&quot;&gt;&lt;svg data-icon=&quot;users&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;&lt;span&gt;Customers&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+    &lt;div&gt;
+      &lt;div class=&quot;sidebar-group-label&quot;&gt;Account&lt;/div&gt;
+      &lt;ul class=&quot;sidebar-menu&quot;&gt;
+      &lt;li&gt;&lt;a class=&quot;sidebar-menu-button&quot; href=&quot;#&quot; data-tooltip=&quot;Settings&quot; data-side=&quot;right&quot;&gt;&lt;svg data-icon=&quot;settings&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;&lt;span&gt;Settings&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a class=&quot;sidebar-menu-button&quot; href=&quot;#&quot; data-tooltip=&quot;Help&quot; data-side=&quot;right&quot;&gt;&lt;svg data-icon=&quot;help-circle&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;&lt;span&gt;Help&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/nav&gt;
+  &lt;/aside&gt;
+&lt;/dialog&gt;</code></pre></div>
+  </section>
+</div>
+</main>
+<script src="../../tokens/icons.js"></script>
+<script src="../../tokens/enviolo-sidebar.js"></script>
+<script src="../../tokens/enviolo-tooltip.js"></script>
+<script src="../../tokens/enviolo-sheet.js"></script>
+<script src="../assets/display.js"></script>
+<script src="../assets/docs.js"></script>
+</body>
+</html>

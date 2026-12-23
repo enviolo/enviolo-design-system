@@ -2,7 +2,7 @@
 
 Single reference for design/build Enviolo interfaces across **web, app and AI-assisted development**. Written for people and AI tools (Claude, Cursor, Claude Code). Generating UI: follow file before any default habit.
 
-- **Version:** v0.8.2, December 2026
+- **Version:** v0.8.2 (draft), December 2026
 - **Repository:** [github.com/enviolo/enviolo-design-system](https://github.com/enviolo/enviolo-design-system). Latest tokens, components, docs site, changelog; released versions = git tags.
 
 Values (token definitions, hex, ramps) live in `tokens/tokens.css`, only token file products copy (with `tokens/fonts/` folder beside it). Not repeated here. Visual examples on docs site in repository (see section 12).
@@ -240,10 +240,12 @@ Two secondary fonts add character in small doses: Volte Rounded for product and 
 | Token | Value | Applies to |
 |---|---|---|
 | `--radius-4xl` | 2rem (32px; full pill at our control heights, as in Basecoat Luma `.btn`) | Buttons, inputs, segmented controls, menu items, chips |
-| `--radius` | 10px | Small containers, multi-line rows (title + description) |
-| `--radius-xl` | 14px (`--radius` + 4px, shadcn `rounded-xl`) | Cards, menus, dialogs, frames |
+| `--radius` | 10px | Small containers |
+| `--radius-xl` | 24px (`--radius` + 14px; size of Tailwind `rounded-3xl`, name stays for shadcn `rounded-xl`) | Cards, menus, dialogs, frames |
 
-**Differs from Luma on purpose:** card 14px `--radius-xl` (Luma `rounded-4xl`, 32px, shadow and ring; ours 1px border, no shadow), dropdown menu panel 14px `--radius-xl` (Luma `rounded-3xl`, 24px), alert 14px (Luma `rounded-2xl`, 16px), menu rows pills (Luma `rounded-2xl`). New component: containers `--radius-xl` or `--radius`, controls and rows `--radius-4xl`; never add a tier for one component. Docs: Foundations › Layout › Radius.
+**Rows inside containers:** multi-line rows (title + description; Item, menu and nav rows) = `calc(var(--radius-xl) - 6px)` (18px): container radius minus 6px panel padding, so curves run parallel. Derived, not a fourth token. Single-line rows stay pills. 2px gap between stacked rows.
+
+**Containers 24px:** parallel to pills inside (36px row = 18px + 6px panel padding). Matches Luma dropdown panel (`rounded-3xl`). **Differs from Luma on purpose:** card 24px (Luma `rounded-4xl`, 32px, shadow and ring; ours 1px border, no shadow), alert 24px (Luma `rounded-2xl`, 16px), menu rows pills (Luma `rounded-2xl`). New component: containers `--radius-xl` or `--radius`, controls and rows `--radius-4xl`; never add a tier for one component. Docs: Foundations › Layout › Radius.
 
 Off-tier on purpose: tiny marks (colour chips 3px, spacing bars and focus-ring corners 4px, inline `code` .25rem), device mockup (30px phone frame), Overview hero (18px). Everything else uses a tier token, never a raw px value.
 | — | 18px | Hero blocks |
@@ -353,7 +355,7 @@ Tailwind: `--breakpoint-sm: 37.5rem` (600px), `--breakpoint-md: 55rem` (880px), 
 ### 7.5 Card
 
 - **Structure** (Basecoat's, in shadcn vocabulary): `<div class="card">` with optional `<header>` (`.card-title`, `.card-description`, and `.card-action` top right, a link button), `<section>` for content, optional `<footer>`. shadcn/ui: `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardAction`, `CardContent`, `CardFooter`. Card with only title and description still works.
-- **Look:** `--card` surface = page background in both modes (white; Pearl Black), so no visible fill; border separates, 1px `--border`, `--radius-xl` (14px), 22px padding, 16px between parts. `data-size="sm"` = 16px padding, 12px between parts.
+- **Look:** `--card` surface = page background in both modes (white; Pearl Black), so no visible fill; border separates, 1px `--border`, `--radius-xl` (24px), 22px padding, 16px between parts. `data-size="sm"` = 16px padding, 12px between parts.
 - **Variants:** default, and **Muted** (`data-variant="muted"`): subtle `--muted` fill, no border, for grouped or linked content. Subtle fill for specific situations; default card has none. Outline button on Muted get solid `--background` fill (hover `--accent`), so it reads as button on muted fill. Muted has no shadcn/ui or Basecoat equivalent.
 - **Divider:** `<hr>` as direct child of card, inset by card padding (not full width), 1px `--border`; between default parts only, muted section draws own edges. shadcn/ui: `Separator`.
 - **Muted section:** `data-variant="muted"` on card `<section>` or `<footer>`: full-width band, `--muted` (dark: nocturne-900, lifted), 1px `--border` dividers, padding follows card size. For secondary part: details, code, summary. Card itself stays unfilled. Not `--popover` (floating surfaces; page background in both modes).
@@ -372,12 +374,13 @@ Tailwind: `--breakpoint-sm: 37.5rem` (600px), `--breakpoint-md: 55rem` (880px), 
 - **Look:** no frame. `text-sm`; header cells semibold (shadcn: medium; Source Sans 3 at `text-sm` needs one step more), 48px high, 12px side padding; body cells 12px padding; first column is a row header (`th scope="row"`, semibold; shadcn `font-medium` on first cell); 1px `--border` under every row, none under last body row. Footer: line above, `--muted` fill, medium weight. Cells don't wrap.
 - **States:** hover and `data-state="selected"` rows = solid `--muted` (shadcn mixes `bg-muted/50`; we use solid token, rule 7.1).
 - **Numbers:** right-align with `data-align="end"` on `th`/`td` (shadcn: `text-right`; Enviolo CSS has no utility classes). Caption shows centred below, as in shadcn.
+- **Row actions:** `.row-actions` in end-aligned cell: max three quick ghost icon buttons (`data-size="icon-sm"`, `aria-label`, `title`), then "More actions" Dropdown menu (7.8) listing every action, quick ones repeated, icons matching; one separator before destructive. (Quick actions hover-only, so menu is complete list.) With mouse, quick actions show on row hover, focus or open menu; touch: always shown.
 - **Accessibility:** `th scope`, `caption` when table needs a name, scrolling container gets `tabindex="0"`, `role="region"`, `aria-label`.
 
 ### 7.8 Dropdown menu
 
 - **Structure** (Basecoat's markup): `.dropdown-menu` wrapper, trigger `button` (`aria-haspopup="menu"`, `aria-expanded`), `[data-popover]` (`aria-hidden`, `data-side` top/bottom, `data-align` start/center/end) holding `role="menu"` with `role="menuitem"`, `role="group"` + `data-group-label`, `hr role="separator"`, `kbd` shortcut. Behaviour: `tokens/enviolo-menu.js` (no dependencies). Docs page: `site/components/dropdown-menu.html`.
-- **Look** (shadcn Luma): panel min 12rem, 6px padding, `--popover`, 1px `--border`, `--shadow-md`, radius `--radius-xl` (Luma 24px; we keep our tier, 5). Rows = pills (`--radius-4xl`), 12px 8px padding, 10px icon gap, medium weight; hover/focus solid `--accent`; destructive item `--destructive-text` on `--destructive-bg` (shadcn mixes `destructive/10`). Popover fixed-positioned, flips above when no room.
+- **Look** (shadcn Luma): panel min 12rem, 6px padding, `--popover`, 1px `--border`, `--shadow-md`, radius `--radius-xl` (24px, as Luma; 5). Rows = pills (`--radius-4xl`), 12px 8px padding, 10px icon gap, medium weight; hover/focus solid `--accent`; destructive item `--destructive-text` on `--destructive-bg` (shadcn mixes `destructive/10`). Popover fixed-positioned, flips above when no room.
 - **Keyboard:** trigger Enter/Space/↓ opens first item, ↑ last; ↑/↓ move, Home/End jump, Enter/Space activate, Esc closes and returns focus, Tab closes. Outside click, scroll, resize close. Activated item fires bubbling `select` event.
 - **Not covered yet:** submenus, checkbox and radio items, type-ahead (shadcn has them).
 
@@ -385,9 +388,37 @@ Tailwind: `--breakpoint-sm: 37.5rem` (600px), `--breakpoint-md: 55rem` (880px), 
 
 - **Structure** (shadcn Item, Basecoat-style classes): `.item` on `div` or `a`; optional `.item-media` (`data-variant="icon"` 16px or `"image"` 40px, 32 sm, 24 xs, `--radius`), `.item-content` with `.item-title` (one line, medium) and `.item-description` (muted, two lines max), optional `.item-actions`. `.item-group` + `hr.item-separator` for lists. Docs page: `site/components/item.html`. No header/footer parts yet.
 - **Variants:** default (no border), `outline` (1px `--border`), `muted` (solid `--muted`; shadcn mixes `bg-muted/50`). **Sizes:** default 16px 14px, `sm` 14px 12px, `xs` 12px 10px (gap 10px).
-- **Radius:** `--radius` at every size (multi-line row, 5). Luma `rounded-2xl` 16px.
+- **Radius:** `calc(var(--radius-xl) - 6px)` (18px) at every size (multi-line row, 5). Luma `rounded-2xl`.
 - **Hover:** only when item is `a`: solid `--muted` (`--secondary-hover` on muted variant, else invisible in light). Plain `div` has none.
 - **In menus:** item with description in a Dropdown menu panel (7.8): `data-size="xs"` + `role="menuitem"`. One-line action rows stay pills; two-line rows keep Item radius. Header nav rows should use this.
+
+### 7.10 Navigation menu
+
+- **Structure** (shadcn Navigation Menu): `nav.navigation-menu` with ghost `.btn.navigation-menu-trigger` (`aria-controls`, `aria-expanded`); `.navigation-menu-content[hidden]` panel of `a.navigation-menu-link` (`.navigation-menu-title`, `.navigation-menu-description`). Behaviour: `tokens/enviolo-navigation-menu.js`. Docs page: `site/components/navigation-menu.html`. Docs site top bar uses it.
+- **Look:** panel 280px, 6px padding, 2px gap, `--popover`, 1px `--border`, `--shadow-md`, `--radius-xl`; rows 18px (5). Hover/focus solid `--accent`; current page `--secondary`.
+- **Keyboard:** mouse hover opens; button trigger toggles on click, link trigger follows link. ↓ opens first link; ↑/↓, Home/End move; Esc closes, returns focus; Tab closes. Links, not `role="menu"`.
+- **Not covered yet:** shared animated viewport, small-screen layout.
+
+### 7.11 Sidebar
+
+- **Structure** (shadcn Sidebar): `.sidebar[data-state="expanded|collapsed"]` with `.sidebar-header`, `.sidebar-content`, `.sidebar-footer`; groups = `.sidebar-group-label` + `ul.sidebar-menu`; rows `a|button.sidebar-menu-button` (icon + `span`). Toggle `data-sidebar-trigger` (`tokens/enviolo-sidebar.js`). Docs page: `site/components/sidebar.html`.
+- **Look:** 240px, collapsed 53px; `--background` + 1px `--border` (no separate sidebar tokens). Rows = pills 36px (5); hover `--accent`, current `--secondary`.
+- **Collapsed:** text visually hidden, stays for screen readers; rows need `data-tooltip` (7.13).
+- **Small screens:** same content in Sheet from left (7.12).
+- **Not covered yet:** submenus, collapsible groups, badges, search, floating/inset variants, remembered state, shortcut.
+
+### 7.12 Sheet
+
+- **Structure** (shadcn Sheet): native `dialog.sheet` (`data-side` right default, left) with `header`, `section`, `footer`. `data-sheet-open="id"`, `data-sheet-close` (`tokens/enviolo-sheet.js`). Docs page: `site/components/sheet.html`.
+- **Look:** min(320px, 85vw), full height, `--background`, 1px `--border`, `--shadow-lg`, black 50% backdrop, square edge.
+- **Behaviour:** focus trapped, Esc and backdrop close, focus returns, page scroll locked. Needs `aria-label` or `aria-labelledby`.
+- **Not covered yet:** top/bottom sides, exit animation.
+
+### 7.13 Tooltip
+
+- **Structure** (shadcn Tooltip): `data-tooltip="Text"` + optional `data-side`; `tokens/enviolo-tooltip.js` makes `.tooltip[role="tooltip"]`. Docs page: `site/components/tooltip.html`.
+- **Look:** pill, `--foreground` fill, `--background` text, `text-xs`.
+- **Rules:** hover and keyboard focus; Esc hides. Names and short hints only; never essential or interactive content (no touch). Control keeps own accessible name.
 
 ---
 
