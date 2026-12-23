@@ -11,6 +11,8 @@ Released 2026-12-23.
 - **Style is shadcn Rhea** (compact Luma), replaces Luma. Buttons and inputs 32px (sm 28px, lg 36px), radius 18px; card radius 24px, padding and gap 20px; menu panel 18px, rows 14px; sidebar rows 32px; table cells 8px; navigation menu tighter. Radius scale tokens same. `tokens/components.css`, `design.md`, README, docs.
 - **Slider** (draft): 4px track, round thumb, on native range input. New `tokens/enviolo-slider.js`, tokens `--slider-thumb`, `--slider-thumb-border`. `tokens/components.css`, `design.md` 7.14, Slider page.
 - **Display menu 208px** (was 272px). Docs site. `site/assets/display.css`.
+- **Closer to shadcn Rhea.** Buttons: icons 16px, less padding on icon side (`data-inline="start"` / `"end"` on svg), large text `text-sm`, 1px press. Input: `--muted` fill, no border. Card: `text-sm`, header gap 6px. Dropdown: min 8rem, normal weight rows. Sidebar: rows `--foreground`, normal weight (current medium), group label 32px. Sheet: min(384px, 75vw). Tooltip normal weight. Item image radius 14px. Pill padding 8px. `tokens/components.css`, `design.md`, docs.
+- **Corner buttons default size** (32px) on docs site. `site/assets/display.js`, `site/assets/docs.js`.
 
 ## v0.8.2
 

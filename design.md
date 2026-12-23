@@ -308,7 +308,7 @@ Tailwind: `--breakpoint-sm: 37.5rem` (600px), `--breakpoint-md: 55rem` (880px), 
 4. Primary go last: right-aligned on desktop, top of stack on mobile.
 5. Destructive never default focus.
 
-**Sizes** (`data-size`): sm 28px / 12px padding · default 32px / 12px · lg 36px / 16px · icon, icon-sm, icon-lg square at same heights. Icons 18px (16px in sm). Mobile stacks use lg; tablet may step lg down to default.
+**Sizes** (`data-size`): sm 28px / 12px padding · default 32px / 12px · lg 36px / 16px · icon, icon-sm, icon-lg square at same heights. Icons 16px. Icon beside label: `data-inline="start"` / `"end"` on svg, that side padding 10px (sm 8px, lg 12px). Active: 1px press down (not on menu triggers). Mobile stacks use lg; tablet may step lg down to default.
 
 **States.** Hover = solid fill from token, never opacity change or computed mix: primary `--primary-hover`, secondary `--secondary-hover`, outline and ghost `--accent`, destructive `--destructive-hover`, link underlines on hover (no underline at rest, no colour change). Focus-visible is `2px solid var(--ring)` with 2px offset. Disabled = 45% opacity.
 
@@ -329,7 +329,7 @@ Tailwind: `--breakpoint-sm: 37.5rem` (600px), `--breakpoint-md: 55rem` (880px), 
 
 ### 7.2 Inputs and controls
 
-- **Input:** rounded (`--radius-2xl`), 32px (sm 28px), 1px `--border`, `--background` fill, 10px padding; on focus ring replace border.
+- **Input:** rounded (`--radius-2xl`), 32px (sm 28px), no border, `--muted` fill (on muted surface `--background`), 10px padding; focus = ring.
 - **Search:** leading icon 10px from left, padding-left 32px.
 - **Segmented control:** rounded track (`--radius-2xl`) in `--muted`, 4px inset; selected segment get `--background`, foreground text, `--shadow-sm` (`aria-pressed` or `aria-current`). For view switches and filters, not actions. Segments share width evenly when tight, or track scrolls.
 - **Status pill:** `<span class="pill" data-variant="success">` (also `warning`, `info`, `error`); `--radius-2xl` (pill), `text-xs`, medium; `--{status}-bg` with `--{status}-text` (3.3).
@@ -380,7 +380,7 @@ Tailwind: `--breakpoint-sm: 37.5rem` (600px), `--breakpoint-md: 55rem` (880px), 
 ### 7.8 Dropdown menu
 
 - **Structure** (Basecoat's markup): `.dropdown-menu` wrapper, trigger `button` (`aria-haspopup="menu"`, `aria-expanded`), `[data-popover]` (`aria-hidden`, `data-side` top/bottom, `data-align` start/center/end) holding `role="menu"` with `role="menuitem"`, `role="group"` + `data-group-label`, `hr role="separator"`, `kbd` shortcut. Behaviour: `tokens/enviolo-menu.js` (no dependencies). Docs page: `site/components/dropdown-menu.html`.
-- **Look** (shadcn Rhea): panel min 12rem, 4px padding, `--popover`, 1px `--border`, `--shadow-md`, radius `--radius-2xl` (18px; 5). Rows `--radius-xl`, 6px 8px padding, 8px icon gap, medium weight; hover/focus solid `--accent`; destructive item `--destructive-text` on `--destructive-bg` (shadcn mixes `destructive/10`). Popover fixed-positioned, flips above when no room.
+- **Look** (shadcn Rhea): panel min 8rem, 4px padding, `--popover`, 1px `--border`, `--shadow-md`, radius `--radius-2xl` (18px; 5). Rows `--radius-xl`, 6px 8px padding, 8px icon gap, normal weight; hover/focus solid `--accent`; destructive item `--destructive-text` on `--destructive-bg` (shadcn mixes `destructive/10`). Popover fixed-positioned, flips above when no room.
 - **Keyboard:** trigger Enter/Space/↓ opens first item, ↑ last; ↑/↓ move, Home/End jump, Enter/Space activate, Esc closes and returns focus, Tab closes. Outside click, scroll, resize close. Activated item fires bubbling `select` event.
 - **Not covered yet:** submenus, checkbox and radio items, type-ahead (shadcn has them).
 
@@ -410,7 +410,7 @@ Tailwind: `--breakpoint-sm: 37.5rem` (600px), `--breakpoint-md: 55rem` (880px), 
 ### 7.12 Sheet
 
 - **Structure** (shadcn Sheet): native `dialog.sheet` (`data-side` right default, left) with `header`, `section`, `footer`. `data-sheet-open="id"`, `data-sheet-close` (`tokens/enviolo-sheet.js`). Docs page: `site/components/sheet.html`.
-- **Look:** min(320px, 85vw), full height, 24px header and footer padding, `--background`, 1px `--border`, `--shadow-lg`, black 50% backdrop, square edge.
+- **Look:** min(384px, 75vw), full height, 24px header and footer padding, `--background`, 1px `--border`, `--shadow-lg`, black 50% backdrop, square edge.
 - **Behaviour:** focus trapped, Esc and backdrop close, focus returns, page scroll locked. Needs `aria-label` or `aria-labelledby`.
 - **Not covered yet:** top/bottom sides, exit animation.
 
